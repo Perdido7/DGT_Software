@@ -50,7 +50,8 @@ else
   failures=$((failures + 1))
 fi
 
-if request --head "$url/" | grep -qi '^content-security-policy:'; then
+headers=$(request --head "$url/" || true)
+if grep -qi '^content-security-policy:' <<< "$headers"; then
   echo "ok    / sends a content security policy"
 else
   echo "FAIL  / sends no content security policy"
