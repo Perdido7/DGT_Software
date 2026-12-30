@@ -14,6 +14,8 @@ Nothing has to be rotated: there are no stored credentials, and certificates and
 
 Dependabot updates the Terraform providers and the actions, but not the version of Terraform itself. It is written in `ci.yml` and `deploy.yml`.
 
+Dependabot also skips new major versions of .NET and Node in the `Dockerfile`. Change them by hand, together with `global.json`, `Directory.Build.props`, `package.json` and `ci.yml`.
+
 Azure [deletes a Container Apps environment](https://learn.microsoft.com/en-us/azure/container-apps/environment) that is idle for more than 90 days. A public site normally receives some traffic, but do not leave the platform deployed without a visit for months. A new environment has a new address: apply both stacks and build a new image with the new `site_url`.
 
 ## Is it healthy?

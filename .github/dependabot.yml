@@ -19,6 +19,12 @@ updates:
     directory: /
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
+    # A new major version of .NET or Node has to move together with global.json, the target framework and ci.yml.
+    ignore:
+      - dependency-name: dotnet/*
+        update-types: [version-update:semver-major]
+      - dependency-name: node
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
