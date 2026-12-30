@@ -2,7 +2,7 @@
 
 Last updated: 30 December 2026.
 
-**State:** complete and tested locally. Not deployed. Nothing in Azure, Entra ID or GitHub has been created.
+**State:** complete and tested locally. Not deployed. Nothing in Azure or Entra ID has been created. The code is on [GitHub](https://github.com/Perdido7/DGT_Software).
 
 To continue work, read [README.md](README.md) for the commands, then "Pending" below.
 
@@ -27,7 +27,7 @@ Nothing is in progress. The next step belongs to the owner.
 
 These steps need the owner's decision or account:
 
-1. Answer questions 1 to 5 in [MISSING_INFORMATION.md](MISSING_INFORMATION.md).
+1. Answer questions 2 to 5 in [MISSING_INFORMATION.md](MISSING_INFORMATION.md).
 2. Approve the deployment and follow [production.md](docs/deployment/production.md).
 3. After the first deployment, measure the cold start and compare the first bill with [cost-estimate.md](docs/deployment/cost-estimate.md).
 
@@ -37,7 +37,7 @@ The architecture decisions are in [docs/adr](docs/adr). Smaller ones that are ea
 
 - **AI is shown as an interest and a direction.** The CV has no AI project, so the site claims none.
 - **C# is marked as commercial** although the CV names only .NET. Question 15 asks for confirmation.
-- **Client names are shown** because the source CV shows them. One switch hides them all.
+- **Client names are shown.** The owner confirmed that they may be public. One switch hides them all.
 - **The phone number and the photo stay out of the repository.**
 - **Client diagrams are simplified illustrations** and are labelled so on the page.
 - **The dashboard is in English only.** It has one user.
@@ -94,4 +94,4 @@ Local production container. The performance score varies strongly between runs o
 
 ## Missing information
 
-18 open questions are in [MISSING_INFORMATION.md](MISSING_INFORMATION.md).
+17 open questions are in [MISSING_INFORMATION.md](MISSING_INFORMATION.md).

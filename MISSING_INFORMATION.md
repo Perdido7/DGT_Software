@@ -8,7 +8,7 @@ After an answer, edit the YAML file in the table and run `npm run content && npm
 
 | # | Question | Where to change it | Until then |
 | --- | --- | --- | --- |
-| 1 | May the client names Hitachi, Aon, BlackBerry, MARS and RL360 be public? Check your contracts. | `publication.discloseClientNames` in `content/profile/profile.yaml` | Names are shown, as in the source CV. `false` replaces all of them with general descriptions. |
+| 1 | Answered on 30 December 2026: the owner confirmed that the client names may be public. | `publication.discloseClientNames` in `content/profile/profile.yaml` | Names are shown. `false` replaces all of them with general descriptions. |
 | 2 | Is the LinkedIn address `linkedin.com/in/dawidjaloszynski` correct? The PDF breaks it across two lines. | `contact.linkedin` in `profile.yaml` | The joined address is used. |
 | 3 | What is the domain of the site? | `VITE_SITE_URL` at build time, see [production.md](docs/deployment/production.md) | No canonical URLs, link previews or sitemap. |
 | 4 | Do you accept launching analytics without a consent banner? Polish law has no exemption for audience measurement. | [privacy.md](docs/architecture/privacy.md); `VITE_ANALYTICS=off` builds the site without it | Built in and switched on. Nothing is deployed. |
