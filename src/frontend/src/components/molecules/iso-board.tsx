@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import type { EdgeKind, NodeKind } from '@portfolio/content';
 
 import { IsoNode } from '@/components/atoms/iso-node';
@@ -144,31 +144,41 @@ function gridPath({ x0, x1, y0, y1 }: { x0: number; x1: number; y0: number; y1: 
   return lines.join('');
 }
 
+/** Moves the tokens without React: rendering the tree sixty times a second is what a slow phone would notice first. */
 function TokenLayer({ engine, routes }: { engine: Engine; routes: Map<string, Point[]> }) {
-  const [, draw] = useReducer((n: number) => n + 1, 0);
+  const ref = useRef<SVGGElement>(null);
   useEffect(() => {
-    let frame = requestAnimationFrame(function tick() {
-      draw();
-      frame = requestAnimationFrame(tick);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  return (
-    <g>
-      {[...engine.tokens.values()].map((token) => {
+    const layer = ref.current!;
+    const shapes = new Map<number, SVGGElement>();
+    let frame = requestAnimationFrame(function draw() {
+      for (const [id, shape] of shapes)
+        if (!engine.tokens.has(id)) {
+          shape.remove();
+          shapes.delete(id);
+        }
+      for (const token of engine.tokens.values()) {
         const forward = routes.get(`${token.from}>${token.to}`);
         const points = forward ?? routes.get(`${token.to}>${token.from}`);
-        if (!points) return null;
+        if (!points) continue;
+        let shape = shapes.get(token.id);
+        if (!shape) {
+          shape = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          shape.setAttribute('fill', `var(--${token.kind})`);
+          shape.innerHTML = '<ellipse rx="13" ry="7.5" opacity="0.22"/><path d="M0-5.5 9 0 0 5.5-9 0Z"/>';
+          layer.append(shape);
+          shapes.set(token.id, shape);
+        }
         const progress = (engine.now - token.start) / (token.end - token.start);
         const [x, y] = project(...along(points, forward ? progress : 1 - progress), 0.08);
-        return (
-          <g key={token.id} transform={`translate(${x} ${y})`} fill={`var(--${token.kind})`}>
-            <ellipse rx={13} ry={7.5} opacity={0.22} />
-            <path d="M0-5.5 9 0 0 5.5-9 0Z" />
-          </g>
-        );
-      })}
-    </g>
-  );
+        shape.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      }
+      frame = requestAnimationFrame(draw);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      layer.replaceChildren();
+    };
+  }, [engine, routes]);
+
+  return <g ref={ref} />;
 }
