@@ -33,7 +33,7 @@ export const ui: Ui = {
     themeToLight: 'Włącz jasny motyw',
     themeToDark: 'Włącz ciemny motyw',
     language: 'English',
-    languageLabel: 'Switch language to English',
+    languageLabel: 'EN: switch language to English',
   },
   cv: {
     download: 'Pobierz CV',

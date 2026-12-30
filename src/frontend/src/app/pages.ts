@@ -1,7 +1,7 @@
 import type { Bundle } from './bundle';
 import { localize } from './bundle';
 
-/** Set at build time from SITE_URL. Without it, absolute URLs (canonical, sitemap, Open Graph) are left out. */
+/** Set at build time from VITE_SITE_URL. Without it, absolute URLs (canonical, sitemap, Open Graph) are left out. */
 export const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '');
 
 export interface PageMeta {

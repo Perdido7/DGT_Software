@@ -33,13 +33,16 @@ export function CareerBar({ active, onSelect }: Props) {
             style={place(p.start, p.end ?? p.start)}
             onClick={() => onSelect(p.id)}
             title={`${p.role}, ${p.company}`}
-            aria-label={`${p.role}, ${p.company}, ${formatPeriod(p.start, p.end, locale, ui.present)}`}
+            aria-label={`${p.company}, ${p.role}, ${formatPeriod(p.start, p.end, locale, ui.present)}`}
             className={cn(
               'absolute inset-y-0 overflow-hidden border-l-2 border-background bg-secondary px-2.5 text-left text-xs leading-tight transition-colors hover:bg-accent focus-visible:z-10',
+              // A role of a few months is narrower than a finger-sized target, so it may cover the edge of its neighbour.
+              'min-w-6',
+              monthIndex(p.end ?? p.start) - monthIndex(p.start) < 8 && 'z-1',
               active !== 'all' && (p.tags.includes(active) ? 'bg-request/25 hover:bg-request/35' : 'opacity-45'),
             )}
           >
-            <span className="block truncate font-semibold max-lg:hidden">{p.company}</span>
+            <span className="block truncate font-semibold max-lg:hidden">{p.company}</span>{' '}
             <span className="block truncate text-muted-foreground max-xl:hidden">{p.role}</span>
           </button>
         ))}

@@ -13,7 +13,7 @@ export function TrafficChart({ points, metric, label, interval }: { points: Time
     <figure>
       <div className="h-72" aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={points} margin={{ top: 12, right: 4, bottom: 0, left: 0 }}>
+          <AreaChart accessibilityLayer={false} data={points} margin={{ top: 12, right: 4, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis dataKey="date" tickFormatter={(d: string) => (interval === 'month' ? formatMonth(d, 'en') : formatDay(d))} minTickGap={36} tickMargin={10} {...axis} />
             <YAxis allowDecimals={false} width={36} {...axis} />

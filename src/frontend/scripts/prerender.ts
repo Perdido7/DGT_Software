@@ -39,7 +39,7 @@ if (siteUrl) {
   const urls = indexable.map((p) => `  <url><loc>${siteUrl}${p.url === '/' ? '/' : p.url}</loc></url>`).join('\n');
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 } else {
-  console.warn('prerender: SITE_URL is not set, so canonical URLs, Open Graph images and sitemap.xml are skipped.');
+  console.warn('prerender: VITE_SITE_URL is not set, so canonical URLs, Open Graph images and sitemap.xml are skipped.');
 }
 
 const cv = join(root, '../../cv/output');
