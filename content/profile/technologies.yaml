@@ -80,7 +80,7 @@ items:
   - { id: endpoint-security, label: { en: "Endpoint security products", pl: "Produkty endpoint security" }, domain: security, evidence: commercial, note: { en: "Feature work on Cylance-based and unified endpoint security products.", pl: "Rozwój funkcji w produktach Cylance i unified endpoint security." } }
   - { id: entra-id, label: Microsoft Entra ID, domain: security, evidence: this-site, note: { en: "Protects this site's private dashboard.", pl: "Chroni prywatny panel tej strony." } }
 
-  - { id: ai-engineering, label: { en: "AI-assisted engineering", pl: "Praca inżynierska z AI" }, domain: ai, evidence: direction, note: { en: "Applied in daily work. A direction, not a commercial specialization.", pl: "Stosowane w codziennej pracy. Kierunek, nie komercyjna specjalizacja." } }
+  - { id: ai-engineering, label: { en: "AI-assisted engineering", pl: "Praca inżynierska z AI" }, domain: ai, evidence: direction, note: { en: "An interest, with a focus on daily work. A direction, not a commercial specialization.", pl: "Zainteresowanie praktycznym użyciem w codziennej pracy. Kierunek, nie komercyjna specjalizacja." } }
 
 # Conceptual relations. Shared positions add further links automatically.
 relations:

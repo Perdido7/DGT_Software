@@ -69,11 +69,11 @@ summary:
         zespołach z architektami, zespołami platformowymi i interesariuszami produktu.
   direction:
     en: >-
-      Growing towards Software Architect and Technical Lead roles. AI integration is a current area of practice and
-      interest, not a claimed specialization.
+      Growing towards Software Architect and Technical Lead roles. AI integration is an area of interest, not a
+      claimed specialization.
     pl: >-
-      Rozwija się w kierunku ról Software Architect i Technical Lead. Integracja AI to obszar bieżącej praktyki
-      i zainteresowań, a nie deklarowana specjalizacja.
+      Rozwija się w kierunku ról Software Architect i Technical Lead. Integracja AI to obszar zainteresowań,
+      a nie deklarowana specjalizacja.
 
 targetRoles:
   - Senior Software Engineer
