@@ -64,5 +64,5 @@ This is a position, not a certainty. Reasons 1 to 4 describe a low risk of harm;
 ## To confirm before launch
 
 - [ ] The position on Article 5(3) above.
-- [ ] The privacy page (`content/translations/en.ts` and `pl.ts`) matches this document.
+- [ ] The privacy page (`content/translations/en.json` and `pl.json`) matches this document.
 - [ ] Microsoft's [data protection addendum](https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA) covers the subscription used.

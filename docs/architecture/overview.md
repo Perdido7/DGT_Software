@@ -65,6 +65,30 @@ flowchart LR
 
 The application reaches storage with a user-assigned managed identity. Shared keys are disabled on the account, so no connection string exists in production.
 
+## Pages and texts
+
+The home page tells one story in a fixed order: `hero`, `about`, `roadmap`, `work`, `practice`, `contact`. Details have their own pages: `/experience` and `/lab`. Old links such as `/#playground` and `/#role-link-group` are redirected in the browser, because a server never sees the part after `#`.
+
+Every page is prerendered in both languages and complete without JavaScript, including the whole tree of the roadmap. Sections below the first screen hydrate when they come near.
+
+**The tree** is drawn by code from `src/frontend/src/lib/tree`, with a fixed random seed, so the server and the browser draw the same one. The reading position decides its age; the drawing is changed directly in the document, and React only learns which stage is being read. With reduced motion the tree is complete from the start.
+
+**Texts** travel separately from the code:
+
+```mermaid
+flowchart LR
+    yaml["content/*.yaml"] --> build["content/scripts/build.ts<br/>schema, parity of languages"]
+    json["content/translations/*.json"] --> build
+    build --> site["site.en.json, site.pl.json"]
+    build --> lab["playground.en.json, playground.pl.json"]
+    build --> types["TypeScript types of all keys<br/>and parameters"]
+    site --> html["Prerendered HTML"]
+    site -- "preloaded with the page,<br/>hashed name, cached for a year" --> browser["Browser"]
+    lab -- "only on /lab" --> browser
+```
+
+A page downloads its own language only. The other file is fetched when the visitor points at the language switch or focuses it. The switch then changes the text in place: the address changes, the page is not loaded again and the same section stays on the screen. If the file cannot be fetched, the switch becomes a normal link to the prerendered page.
+
 ## Analytics module
 
 ```mermaid

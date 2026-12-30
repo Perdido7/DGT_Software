@@ -8,7 +8,9 @@ A bilingual portfolio (English and Polish) for a Senior Software Engineer, with 
 
 | Part | Address |
 | --- | --- |
-| Portfolio: live 3D system model, experience, case studies, architecture playground, technology map | `/`, `/pl` |
+| Home page, one story: who I am today, the career as a growing tree, selected systems, how I work, contact | `/`, `/pl` |
+| Every role in detail, areas of practice, education | `/experience`, `/pl/experience` |
+| Lab: live 3D system model, architecture playground, technology map | `/lab`, `/pl/lab` |
 | One-page summary for recruiters, without 3D | `/recruiter`, `/pl/recruiter` |
 | CVs: Premium and ATS, in both languages, as PDF, DOCX and HTML | `/cv/...` |
 | Private analytics dashboard, signed in with Microsoft Entra ID | `/admin/analytics` |
@@ -37,7 +39,10 @@ All text lives in `content/`. It is checked against a strict schema, and both th
 npm run content                                  # validate
 npm run build -w cv && npm run validate -w cv    # generate and check the 12 CV files
 npm run build -w src/frontend                    # rebuild the site
+npm run photo -w content                         # cut the portrait again from the source CV
 ```
+
+When the address of the site is known, set `contact.website` in `content/profile/profile.yaml` and run these commands. The link then appears in all CVs. While it is empty, the CVs say nothing about a website.
 
 Original documents belong in `source-materials/`, which Git and Docker ignore.
 
@@ -54,15 +59,17 @@ docs/              architecture, decisions (ADR), deployment
 .github/           CI, CodeQL, deployment, Dependabot
 ```
 
+Interface texts are plain JSON in `content/translations`, one file per language. `{name}` marks a value, and an object with `one`, `few`, `many`, `other` marks a plural. A missing key, a different parameter or a missing plural form stops the build. How the browser loads them is in the [architecture overview](docs/architecture/overview.md#pages-and-texts).
+
 The frontend follows atomic design:
 
 | Layer in `src/frontend/src` | Contains | Example |
 | --- | --- | --- |
 | `components/atoms` | Single controls and shapes, including the shadcn/ui primitives | `button`, `iso-node` |
 | `components/molecules` | A few atoms with one purpose, no page knowledge | `iso-board`, `cv-table` |
-| `components/organisms` | Complete sections with state | `hero`, `playground`, `analytics-dashboard` |
+| `components/organisms` | Complete sections with state | `roadmap`, `playground`, `analytics-dashboard` |
 | `components/templates` | Page frames | `site-layout`, `admin-layout` |
-| `pages` | Routes that combine organisms | `home-page`, `recruiter-page` |
+| `pages` | Routes that combine organisms | `home-page`, `lab-page` |
 
 Simulations and calculations are in `lib/` and contain no React, so they are tested without a browser.
 
