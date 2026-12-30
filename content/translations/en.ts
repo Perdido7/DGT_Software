@@ -179,7 +179,7 @@ export const ui = {
     education: 'Education',
     languages: 'Languages',
     direction: 'Direction',
-    roles: 'Suitable roles',
+    roles: 'Target roles',
     earlier: 'Earlier roles',
   },
   privacy: {
@@ -196,7 +196,7 @@ export const ui = {
       },
       {
         h: 'What is not collected',
-        p: ['No name, no email, no IP address in the statistics, no device fingerprint, no identifier that would connect two of your visits, no full referring address and no profile of you.'],
+        p: ['No name, no email, no IP address in the statistics, no device fingerprint, no identifier that would connect two of your visits, no full referring address and no profile of you.', 'If your browser sends the Do Not Track or Global Privacy Control signal, nothing is counted at all.'],
       },
       {
         h: 'Technical processing',

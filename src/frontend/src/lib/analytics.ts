@@ -62,7 +62,7 @@ class Analytics {
     const url = new URL(window.location.href);
     this.#attribution = readAttribution(url, document.referrer);
     const signals = navigator as Navigator & { globalPrivacyControl?: boolean };
-    this.#enabled = navigator.doNotTrack !== '1' && !signals.globalPrivacyControl;
+    this.#enabled = import.meta.env.VITE_ANALYTICS !== 'off' && navigator.doNotTrack !== '1' && !signals.globalPrivacyControl;
 
     // Without the labels, an address copied from the browser is not counted under someone else's campaign.
     if (CAMPAIGN_PARAMS.some((p) => url.searchParams.has(p))) {

@@ -25,7 +25,7 @@ export function Playground() {
   return (
     <Section id="playground" title={ui.playground.title} intro={ui.playground.intro} className="border-t bg-plane/60">
       <Tabs value={active} onValueChange={(value) => setActive(value as string)}>
-        <TabsList aria-label={ui.playground.scenario} className="mb-6 h-auto max-w-full flex-wrap justify-start gap-1 bg-transparent p-0">
+        <TabsList aria-label={ui.playground.scenario} className="mb-6 h-auto! max-w-full flex-wrap justify-start gap-1 bg-transparent p-0">
           {scenarios.map((s) => (
             <TabsTrigger key={s.id} value={s.id} className="h-10 flex-none border border-border bg-background px-3.5 data-active:border-request/70 data-active:bg-request/12 dark:data-active:border-request/60 dark:data-active:bg-request/12">
               {playground[s.id]!.name}

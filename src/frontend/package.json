@@ -11,7 +11,8 @@
     "typecheck": "tsc -b",
     "lint": "oxlint",
     "pretest": "node ../../content/scripts/build.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "og": "node scripts/og-images.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -42,6 +43,7 @@
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
     "oxlint": "^1.98.0",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
     "typescript": "~7.1.2",

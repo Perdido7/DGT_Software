@@ -32,12 +32,15 @@ interface Props {
   /** Accessible name of the button placed over a node. */
   actionLabel?: (node: IsoBoardNode, state?: NodeState) => string;
   isSelectable?: (id: string) => boolean;
+  /** Moves the nodes apart to make room for labels on the connections. */
+  spread?: number;
   className?: string;
 }
 
 const PAD = { x: UNIT * 1.9, top: UNIT * 2.1, bottom: UNIT * 1.2 };
 
-export function IsoBoard({ title, nodes, edges, states, engine, selected, onSelect, actionLabel, isSelectable, className }: Props) {
+export function IsoBoard({ title, nodes: placed, edges, spread = 1, states, engine, selected, onSelect, actionLabel, isSelectable, className }: Props) {
+  const nodes = useMemo(() => (spread === 1 ? placed : placed.map((n) => ({ ...n, x: n.x * spread, y: n.y * spread }))), [placed, spread]);
   const layout = useMemo(() => {
     const byId = new Map(nodes.map((n) => [n.id, n]));
     const points = nodes.map((n) => project(n.x, n.y));

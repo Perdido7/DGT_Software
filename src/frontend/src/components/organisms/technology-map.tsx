@@ -73,11 +73,11 @@ export function TechnologyMap() {
             )}
           </div>
         ) : (
-          <div className="columns-1 gap-x-10 xs:columns-2 xl:columns-3">
+          <div className="gap-x-10 sm:columns-2 xl:columns-3">
             {domains.map((d) => (
-              <div key={d.id} className="mb-8 break-inside-avoid">
+              <div key={d.id} className="mb-6 break-inside-avoid sm:mb-8">
                 <h3 className="mb-1.5 text-base">{d.title}</h3>
-                <ul>
+                <ul className="flex flex-wrap gap-1.5 max-sm:mt-2.5 sm:block">
                   {items
                     .filter((i) => i.domain === d.id)
                     .map((i) => {
@@ -89,7 +89,7 @@ export function TechnologyMap() {
                             aria-pressed={i.id === selected}
                             onClick={() => select(i.id)}
                             className={cn(
-                              'flex w-full items-center gap-2.5 rounded-md px-2 py-1 -mx-2 text-left transition-[opacity,background-color] hover:bg-muted',
+                              'flex items-center gap-2.5 rounded-md px-2 py-1 text-left max-sm:border max-sm:text-sm sm:-mx-2 sm:w-full transition-[opacity,background-color] hover:bg-muted',
                               i.id === selected && 'bg-accent font-medium',
                               (!visible.has(i.id) || (selected && !related)) && 'opacity-45',
                             )}

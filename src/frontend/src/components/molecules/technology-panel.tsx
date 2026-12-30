@@ -27,7 +27,7 @@ export function TechnologyPanel({ floating, technology, related, onSelect }: Pro
     <aside
       aria-live="polite"
       className={cn(
-        'self-start',
+        'self-start max-lg:sticky max-lg:bottom-3 max-lg:max-h-[55svh] max-lg:overflow-y-auto max-lg:rounded-lg max-lg:border max-lg:bg-background max-lg:p-5',
         floating ? 'lg:absolute lg:top-3 lg:right-3 lg:max-h-[calc(100%-1.5rem)] lg:w-80 lg:overflow-y-auto lg:rounded-lg lg:border lg:bg-background lg:p-5' : 'lg:sticky lg:top-24',
       )}
     >

@@ -46,7 +46,7 @@ export function CasePage() {
 
       <figure className="mt-12">
         <div className="grid place-items-center overflow-hidden rounded-xl bg-plane px-2 py-6 sm:px-8">
-          <IsoBoard className="max-w-3xl" title={project.diagram.caption} nodes={project.diagram.nodes} edges={project.diagram.edges} />
+          <IsoBoard className="max-w-4xl" spread={1.45} title={project.diagram.caption} nodes={project.diagram.nodes} edges={project.diagram.edges} />
         </div>
         <figcaption className="mt-3 text-sm text-muted-foreground">
           {project.diagram.caption}. {project.kind === 'commercial' ? ui.work.illustrative : ui.work.own}

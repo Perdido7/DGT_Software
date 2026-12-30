@@ -11,9 +11,9 @@ export function CvTable() {
       <ul className="mt-4 divide-y border-y">
         {(['premium', 'ats'] as const).flatMap((variant) =>
           (['en', 'pl'] as const).map((locale) => (
-            <li key={variant + locale} className="flex flex-wrap items-baseline gap-x-5 gap-y-1 py-3">
+            <li key={variant + locale} className="flex items-baseline gap-x-3 py-3 sm:gap-x-5">
               <span className="mr-auto">
-                {ui.cv[variant]}, {languages[locale]}
+                {ui.cv[variant]}, <span className="whitespace-nowrap">{languages[locale]}</span>
               </span>
               {(['pdf', 'docx', 'html'] as const).map((format) => (
                 <a

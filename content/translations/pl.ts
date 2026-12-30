@@ -42,8 +42,8 @@ export const ui: Ui = {
     premiumHint: 'Dla ludzi',
     ats: 'CV ATS',
     atsHint: 'Dla systemów rekrutacyjnych',
-    english: 'Angielski',
-    polish: 'Polski',
+    english: 'angielski',
+    polish: 'polski',
     other: 'Inne języki i formaty',
   },
   hero: {
@@ -188,7 +188,7 @@ export const ui: Ui = {
     education: 'Wykształcenie',
     languages: 'Języki',
     direction: 'Kierunek rozwoju',
-    roles: 'Odpowiednie role',
+    roles: 'Docelowe role',
     earlier: 'Wcześniejsze stanowiska',
   },
   privacy: {
@@ -205,7 +205,7 @@ export const ui: Ui = {
       },
       {
         h: 'Czego strona nie zbiera',
-        p: ['Imienia, adresu e-mail, adresu IP w statystykach, odcisku urządzenia, identyfikatora łączącego Twoje wizyty, pełnego adresu strony odsyłającej ani Twojego profilu.'],
+        p: ['Imienia, adresu e-mail, adresu IP w statystykach, odcisku urządzenia, identyfikatora łączącego Twoje wizyty, pełnego adresu strony odsyłającej ani Twojego profilu.', 'Jeśli Twoja przeglądarka wysyła sygnał Do Not Track lub Global Privacy Control, nic nie jest liczone.'],
       },
       {
         h: 'Przetwarzanie techniczne',
