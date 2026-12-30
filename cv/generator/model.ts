@@ -80,11 +80,21 @@ const commonNouns = new Set([
 // These start with a common noun only in Polish: "architektura MACH", but "MACH architecture".
 const polishNouns = new Set(['mach', 'stryker']);
 
-export const techSentence = (cv: Cv, ids: string[]) =>
+const listed = (cv: Cv, ids: string[]) =>
   ids
     .flatMap((id) => techLabels(cv, [id]).map((label) => ({ id, label })))
     .map(({ id, label }, i) => (i > 0 && (commonNouns.has(id) || (cv.locale === 'pl' && polishNouns.has(id))) ? label.charAt(0).toLowerCase() + label.slice(1) : label))
     .join(', ');
+
+/** One area of skills. What was last used in an older role comes at the end and says so. */
+export function techSentence(cv: Cv, ids: string[]): string {
+  const earlier = new Set(cv.content.technologies.items.filter((t) => t.usage === 'earlier').map((t) => t.id));
+  const [now, before] = [ids.filter((id) => !earlier.has(id)), ids.filter((id) => earlier.has(id))].map((part) => listed(cv, part));
+  return [now, before && `${labels[cv.locale].earlier}: ${before}`].filter(Boolean).join('; ');
+}
+
+/** What the two pages of the Premium version have room for. */
+export const mainTechnologies = (c: Cv['content']['profile']['competencies'][number]) => c.technologies.filter((id) => !c.minor?.includes(id));
 
 export function formatMonth(locale: Locale, value: string): string {
   const [year = '', month = ''] = value.split('-');

@@ -17,7 +17,7 @@ export interface Block {
 
 export function atsBlocks(cv: Cv): Block[] {
   const { locale, content } = cv;
-  const { profile, positions, technologies } = content;
+  const { profile, positions } = content;
   const l = labels[locale];
   const plain = (type: Block['type'], text: string, keep = false): Block => ({ type, runs: [{ text }], keep });
   const labelled = (type: Block['type'], label: string, text: string): Block => ({
@@ -25,10 +25,7 @@ export function atsBlocks(cv: Cv): Block[] {
     runs: [{ text: `${label}: `, bold: true }, { text }],
   });
 
-  const skills = technologies.domains.flatMap((d) => {
-    const items = techLabels(cv, technologies.items.filter((t) => t.domain === d.id).map((t) => t.id));
-    return items.length ? [labelled('text', d.title, items.join(', '))] : [];
-  });
+  const skills = profile.competencies.map((c) => labelled('text', c.title, techLabels(cv, c.technologies).join(', ')));
 
   const roles = positions.flatMap((p) => [
     plain('role', [p.role, p.company, formatPeriod(locale, p.start, p.end), p.location].join(' | '), true),

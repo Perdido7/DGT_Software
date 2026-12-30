@@ -23,6 +23,19 @@ test('technologies without professional evidence never reach a CV', () => {
 
 test('technology lists read as a sentence', () => {
   assert.equal(techSentence(loadCv('en'), ['github-actions', 'trunk-based']), 'GitHub Actions, trunk-based delivery');
+  assert.equal(techSentence(loadCv('pl'), ['angular', 'react', 'typescript']), 'React; wcześniej: Angular');
+});
+
+test('both versions group the skills by the same areas, and only the ATS version lists all of them', () => {
+  for (const locale of locales) {
+    const cv = loadCv(locale);
+    const ats = atsBlocks(cv).map((b) => b.runs.map((r) => r.text).join('')).join('\n');
+    const premium = renderPremiumHtml(cv, '', [1, 1]);
+    for (const area of cv.content.profile.competencies) {
+      assert.ok(ats.includes(`${area.title}: ${techLabels(cv, area.technologies).join(', ')}`));
+      assert.ok(premium.includes(`<dt>${area.title}</dt>`));
+    }
+  }
 });
 
 test('the ATS version carries every bullet and engagement', () => {

@@ -1,5 +1,5 @@
 import type { Position } from '../../content/schema/index.ts';
-import { formatMonth, formatPeriod, techSentence, type Cv } from '../generator/model.ts';
+import { formatMonth, formatPeriod, mainTechnologies, techSentence, type Cv } from '../generator/model.ts';
 import { contactLink, each, esc, htmlDocument, typeset } from './html.ts';
 import { labels } from './labels.ts';
 import { premiumCss, type Density } from './premium.css.ts';
@@ -72,7 +72,7 @@ ${section(
   'competencies',
   l.premium.competencies,
   `<dl class="competencies">
-${each(profile.competencies, (c) => `<div><dt>${esc(c.title)}</dt> <dd>${t(techSentence(cv, c.technologies))}</dd></div>`)}
+${each(profile.competencies, (c) => `<div><dt>${esc(c.title)}</dt> <dd>${t(techSentence(cv, mainTechnologies(c)))}</dd></div>`)}
 </dl>`,
 )}
 <section class="experience" aria-labelledby="experience">

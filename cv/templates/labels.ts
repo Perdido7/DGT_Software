@@ -10,6 +10,7 @@ interface Labels {
   domain: string;
   project: string;
   technologies: string;
+  earlier: string;
   email: string;
   phone: string;
   linkedin: string;
@@ -35,6 +36,7 @@ export const labels: Record<Locale, Labels> = {
     domain: 'Domain',
     project: 'Project',
     technologies: 'Technologies',
+    earlier: 'earlier',
     email: 'Email',
     phone: 'Phone',
     linkedin: 'LinkedIn',
@@ -73,6 +75,7 @@ export const labels: Record<Locale, Labels> = {
     domain: 'Obszar',
     project: 'Projekt',
     technologies: 'Technologie',
+    earlier: 'wcześniej',
     email: 'E-mail',
     phone: 'Telefon',
     linkedin: 'LinkedIn',

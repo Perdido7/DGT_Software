@@ -1,6 +1,6 @@
 import { HeadingLevel, HorizontalPositionRelativeFrom, ImageRun, Paragraph, Tab, TabStopType, TextRun, TextWrappingType, VerticalPositionRelativeFrom, type Document, type IParagraphOptions, type ParagraphChild } from 'docx';
 import type { Position } from '../../content/schema/index.ts';
-import { formatMonth, formatPeriod, photoRatio, techSentence, type Cv, type Photo } from '../generator/model.ts';
+import { formatMonth, formatPeriod, mainTechnologies, photoRatio, techSentence, type Cv, type Photo } from '../generator/model.ts';
 import { createDocument, link, mm } from './docx.ts';
 import { curly } from './html.ts';
 import { labels } from './labels.ts';
@@ -106,7 +106,7 @@ export function premiumDocument(cv: Cv): Document {
     ...profile.achievements.map((a) => paragraph([run(`${a.title}. `, { bold: true, color: accent }), run(a.text)], { ...inColumn, keepLines: true })),
     section(premium.competencies),
     ...profile.competencies.map((c) =>
-      paragraph([run(c.title, { bold: true, color: navy }), tab(), run(techSentence(cv, c.technologies))], {
+      paragraph([run(c.title, { bold: true, color: navy }), tab(), run(techSentence(cv, mainTechnologies(c)))], {
         ...hanging(column + term, term),
         style: 'Compact',
       }),
