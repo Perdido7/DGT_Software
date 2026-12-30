@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "Portfolio.Api": {
+      "commandName": "Project",
+      "applicationUrl": "http://127.0.0.1:5187",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_WEBROOT": "../../frontend/dist"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/backend/Portfolio.Api/Portfolio.Api.csproj" />
+    <Project Path="src/backend/tools/Portfolio.Seed/Portfolio.Seed.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/unit/Portfolio.UnitTests/Portfolio.UnitTests.csproj" />
+    <Project Path="tests/integration/Portfolio.IntegrationTests/Portfolio.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
