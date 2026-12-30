@@ -59,6 +59,17 @@ Run on 30 December 2026 on a shared Linux machine without a GPU.
 | Terraform format, validation, TFLint, Trivy (HIGH and CRITICAL), actionlint, shellcheck | clean |
 | Terraform tests with mocked providers | 13 passed |
 
+### GitHub
+
+First runs of the workflows, 30 December 2026.
+
+| Commit | CI | CodeQL |
+| --- | --- | --- |
+| `e56847f`, first push | [all 7 jobs passed](https://github.com/Perdido7/DGT_Software/actions/runs/52790678705) | [all 3 jobs passed](https://github.com/Perdido7/DGT_Software/actions/runs/52790678494) |
+| `c3ee575`, Terraform | [all 7 jobs passed](https://github.com/Perdido7/DGT_Software/actions/runs/52800489327) | [all 3 jobs passed](https://github.com/Perdido7/DGT_Software/actions/runs/52800489531) |
+
+A passed CodeQL job means that the analysis ran, not that it found nothing. The findings are visible to the owner under **Security → Code scanning**.
+
 ### Lighthouse
 
 Local production container. The performance score varies strongly between runs on this machine.
@@ -80,7 +91,7 @@ Local production container. The performance score varies strongly between runs o
 
 - Azure: deployment, managed identity, scaling, custom domain, real cold start, real cost
 - Sign-in with a real Entra ID tenant. The OpenID Connect flow and the policy are covered by integration tests.
-- The GitHub workflows. The first CI and CodeQL runs were created on 30 December 2026 for commit `e56847f`, but GitHub assigned no runner to any of their ten jobs in the first 38 minutes, so there is no result yet. Dependabot's runs waited in the same way. The CI steps passed by hand in a fresh clone on the test machine, with Playwright's own Chromium for the browser tests; CodeQL has not run anywhere. `deploy.yml` has only been checked with actionlint.
+- The Deploy workflow. `deploy.yml` has never run; it has only been checked with actionlint.
 - Terraform against real Azure. Even `plan` needs a login, so only the code itself was checked. The custom domain and the first move of the state are the least certain parts.
 - `docker compose up --build` exactly as written, because containers cannot reach each other on the test machine. The same images passed on a shared network.
 - DOCX files in Microsoft Word. They were checked in LibreOffice.
