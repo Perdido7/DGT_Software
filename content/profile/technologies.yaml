@@ -42,11 +42,11 @@ items:
   - { id: container-apps, label: Azure Container Apps, domain: cloud, evidence: this-site, note: { en: "Target host for this site.", pl: "Docelowy hosting tej strony." } }
 
   - { id: kubernetes, label: Kubernetes, domain: distributed, evidence: commercial, note: { en: "Deployments, configuration and troubleshooting of clusters.", pl: "Wdrożenia, konfiguracja i diagnostyka klastrów." } }
-  - { id: microservices, label: Microservices, domain: distributed, evidence: commercial, note: { en: "Developed in .NET, Python and Java.", pl: "Rozwijane w .NET, Pythonie i Javie." } }
+  - { id: microservices, label: { en: "Microservices", pl: "Mikroserwisy" }, domain: distributed, evidence: commercial, note: { en: "Developed in .NET, Python and Java.", pl: "Rozwijane w .NET, Pythonie i Javie." } }
 
-  - { id: soa, label: Service-oriented architecture, domain: architecture, evidence: commercial, note: { en: "Target architecture of a SmartIQ migration.", pl: "Docelowa architektura migracji SmartIQ." } }
-  - { id: mach, label: MACH architecture, domain: architecture, evidence: commercial, note: { en: "Microservices, API-first, cloud-native, headless e-commerce.", pl: "Mikroserwisy, API-first, cloud-native, headless w e-commerce." } }
-  - { id: cloud-native, label: Cloud-native design, domain: architecture, evidence: commercial, note: { en: "Design approach on retail and e-commerce platforms.", pl: "Podejście projektowe na platformach retail i e-commerce." } }
+  - { id: soa, label: { en: "Service-oriented architecture", pl: "Architektura usługowa (SOA)" }, domain: architecture, evidence: commercial, note: { en: "Target architecture of a SmartIQ migration.", pl: "Docelowa architektura migracji SmartIQ." } }
+  - { id: mach, label: { en: "MACH architecture", pl: "Architektura MACH" }, domain: architecture, evidence: commercial, note: { en: "Microservices, API-first, cloud-native, headless e-commerce.", pl: "Mikroserwisy, API-first, cloud-native, headless w e-commerce." } }
+  - { id: cloud-native, label: { en: "Cloud-native design", pl: "Projektowanie cloud-native" }, domain: architecture, evidence: commercial, note: { en: "Design approach on retail and e-commerce platforms.", pl: "Podejście projektowe na platformach handlowych i e-commerce." } }
 
   - { id: sql-server, label: SQL Server, domain: databases, evidence: commercial, note: { en: "Schemas, relationships, triggers, migrations and data transformations.", pl: "Schematy, relacje, triggery, migracje i transformacje danych." } }
   - { id: contentful, label: Contentful, domain: databases, evidence: commercial, note: { en: "Headless content models on two projects.", pl: "Modele treści headless w dwóch projektach." } }
@@ -54,8 +54,8 @@ items:
 
   - { id: rest, label: REST, domain: messaging, evidence: commercial, note: { en: "Web API endpoints and enterprise integrations.", pl: "Endpointy Web API i integracje enterprise." } }
   - { id: soap, label: SOAP, domain: messaging, evidence: commercial, note: { en: "Contracts with enveloped payloads for enterprise clients.", pl: "Kontrakty z kopertami komunikatów dla klientów enterprise." } }
-  - { id: webhooks, label: Webhooks, domain: messaging, evidence: commercial, note: { en: "Event-driven communication between systems.", pl: "Komunikacja zdarzeniowa między systemami." } }
-  - { id: event-driven, label: Event-driven design, domain: messaging, evidence: commercial, note: { en: "Practised through webhooks. The CV names no message broker, so none is claimed.", pl: "Praktykowane przez webhooki. CV nie wymienia brokera komunikatów, więc nie jest deklarowany." } }
+  - { id: webhooks, label: { en: "Webhooks", pl: "Webhooki" }, domain: messaging, evidence: commercial, note: { en: "Event-driven communication between systems.", pl: "Komunikacja zdarzeniowa między systemami." } }
+  - { id: event-driven, label: { en: "Event-driven design", pl: "Komunikacja zdarzeniowa" }, domain: messaging, evidence: commercial, note: { en: "Practised through webhooks. The CV names no message broker, so none is claimed.", pl: "Praktykowane przez webhooki. CV nie wymienia brokera komunikatów, więc nie jest deklarowany." } }
   - { id: graphql, label: GraphQL, domain: messaging, evidence: commercial, note: { en: "Queries against Contentful.", pl: "Zapytania do Contentful." } }
   - { id: smartiq, label: Intelledox SmartIQ, domain: messaging, evidence: commercial, note: { en: "Set up and configured during a migration.", pl: "Uruchomienie i konfiguracja w ramach migracji." } }
   - { id: inspire, label: Quadient Inspire, domain: messaging, evidence: commercial, note: { en: "Customer-communication projects for the financial sector.", pl: "Projekty komunikacji z klientem dla sektora finansowego." } }
@@ -68,19 +68,19 @@ items:
   - { id: docker, label: Docker, domain: devops, evidence: this-site, note: { en: "This site ships as a container. The source CV does not name Docker.", pl: "Ta strona działa jako kontener. Źródłowe CV nie wymienia Dockera." } }
   - { id: bicep, label: Bicep, domain: devops, evidence: this-site, note: { en: "Describes this site's Azure resources.", pl: "Opisuje zasoby Azure tej strony." } }
 
-  - { id: unit-testing, label: Unit testing, domain: testing, evidence: commercial, note: { en: "Part of delivery since 2018.", pl: "Część dostarczania od 2018 roku." } }
-  - { id: integration-testing, label: Integration testing, domain: testing, evidence: commercial, note: { en: "Included in the roughly 90% coverage target.", pl: "Objęte celem około 90% pokrycia." } }
-  - { id: stryker, label: Stryker mutation testing, domain: testing, evidence: commercial, note: { en: "Checks whether tests can detect a broken change.", pl: "Sprawdza, czy testy wykryją błędną zmianę." } }
+  - { id: unit-testing, label: { en: "Unit testing", pl: "Testy jednostkowe" }, domain: testing, evidence: commercial, note: { en: "Part of delivery since 2018.", pl: "Część dostarczania od 2018 roku." } }
+  - { id: integration-testing, label: { en: "Integration testing", pl: "Testy integracyjne" }, domain: testing, evidence: commercial, note: { en: "Included in the roughly 90% coverage target.", pl: "Objęte celem około 90% pokrycia." } }
+  - { id: stryker, label: { en: "Stryker mutation testing", pl: "Testy mutacyjne Stryker" }, domain: testing, evidence: commercial, note: { en: "Checks whether tests can detect a broken change.", pl: "Sprawdza, czy testy wykryją błędną zmianę." } }
   - { id: playwright, label: Playwright, domain: testing, evidence: this-site, note: { en: "End-to-end and accessibility tests of this site.", pl: "Testy end-to-end i dostępności tej strony." } }
 
-  - { id: health-checks, label: Logs and health checks, domain: observability, evidence: this-site, note: { en: "How this site reports its state. Monitoring tools used commercially are not named in the CV.", pl: "Tak ta strona raportuje swój stan. CV nie wymienia narzędzi monitoringu z projektów komercyjnych." } }
-  - { id: production-support, label: Production support, domain: observability, evidence: commercial, note: { en: "Environment configuration, troubleshooting and production stability.", pl: "Konfiguracja środowisk, diagnostyka i stabilność produkcji." } }
+  - { id: health-checks, label: { en: "Logs and health checks", pl: "Logi i health checks" }, domain: observability, evidence: this-site, note: { en: "How this site reports its state. Monitoring tools used commercially are not named in the CV.", pl: "Tak ta strona raportuje swój stan. CV nie wymienia narzędzi monitoringu z projektów komercyjnych." } }
+  - { id: production-support, label: { en: "Production support", pl: "Wsparcie produkcyjne" }, domain: observability, evidence: commercial, note: { en: "Environment configuration, troubleshooting and production stability.", pl: "Konfiguracja środowisk, diagnostyka i stabilność produkcji." } }
 
   - { id: okta, label: Okta, domain: security, evidence: commercial, note: { en: "Authentication and authorization in an enterprise integration.", pl: "Uwierzytelnianie i autoryzacja w integracji enterprise." } }
-  - { id: endpoint-security, label: Endpoint security products, domain: security, evidence: commercial, note: { en: "Feature work on Cylance-based and unified endpoint security products.", pl: "Rozwój funkcji w produktach Cylance i unified endpoint security." } }
+  - { id: endpoint-security, label: { en: "Endpoint security products", pl: "Produkty endpoint security" }, domain: security, evidence: commercial, note: { en: "Feature work on Cylance-based and unified endpoint security products.", pl: "Rozwój funkcji w produktach Cylance i unified endpoint security." } }
   - { id: entra-id, label: Microsoft Entra ID, domain: security, evidence: this-site, note: { en: "Protects this site's private dashboard.", pl: "Chroni prywatny panel tej strony." } }
 
-  - { id: ai-engineering, label: AI-assisted engineering, domain: ai, evidence: direction, note: { en: "Applied in daily work. A direction, not a commercial specialization.", pl: "Stosowane w codziennej pracy. Kierunek, nie komercyjna specjalizacja." } }
+  - { id: ai-engineering, label: { en: "AI-assisted engineering", pl: "Praca inżynierska z AI" }, domain: ai, evidence: direction, note: { en: "Applied in daily work. A direction, not a commercial specialization.", pl: "Stosowane w codziennej pracy. Kierunek, nie komercyjna specjalizacja." } }
 
 # Conceptual relations. Shared positions add further links automatically.
 relations:

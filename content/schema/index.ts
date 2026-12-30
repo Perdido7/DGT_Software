@@ -51,7 +51,7 @@ const practice = z.strictObject({
 const technologies = z.strictObject({
   domains: z.array(z.strictObject({ id: slug, title: text })),
   items: z.array(
-    z.strictObject({ id: slug, label: z.string(), domain: slug, evidence: z.enum(evidenceLevels), note: text }),
+    z.strictObject({ id: slug, label: text, domain: slug, evidence: z.enum(evidenceLevels), note: text }),
   ),
   relations: z.array(z.tuple([slug, slug])),
 });
