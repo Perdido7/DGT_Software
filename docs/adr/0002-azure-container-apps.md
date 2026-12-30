@@ -23,13 +23,13 @@ Two replicas are enough to survive the loss of one under load, and they limit wh
 ## Consequences
 
 - At 1,000 visits a month the compute stays inside the free grant ([estimate](../deployment/cost-estimate.md)).
-- The image runs anywhere that runs containers. Only the infrastructure templates depend on the platform.
+- The image runs anywhere that runs containers. Only the infrastructure code depends on the platform.
 - **Negative:** the first visitor after an idle period waits for a cold start.
 - **Negative:** the process can stop at any time, so background work and memory cannot be relied on. This shaped the write path of analytics and the retention job.
 - **Negative:** Microsoft [deletes environments that are idle for more than 90 days](https://learn.microsoft.com/en-us/azure/container-apps/environment).
 
 ## Revisit when
 
-- the cold start matters more than about 4 USD a month: set `minReplicas` to 1, no other change is needed;
+- the cold start matters more than about 4 USD a month: set `min_replicas` to 1, no other change is needed;
 - the Express plan supports custom domains and logs;
 - traffic keeps a replica awake for more than about half of the month, because an idle permanent replica is then cheaper.
