@@ -61,7 +61,7 @@ compute        = seconds awake × (0.25 vCPU × 0.000024 + 0.5 GiB × 0.000003)
 | Assumption | Value | Reason |
 | --- | --- | --- |
 | Length of a visit | 180 s | Guess. Includes reading time between requests. |
-| Start of the container | 10 s | Guess, to be replaced by a measurement. |
+| Start of the container | 10 s | Guess. Locally the container answers after about 3.7 s with 0.25 CPU; the image is 65 MB, and Azure adds scheduling and the download. Replace it after the first deployment. |
 | Requests per visit | 50 | Files of a few pages and the event requests. |
 | Traffic per visit | 1.5 MB | All scripts, styles and fonts of the site are 0.8 MB compressed; the rest is pages and a CV. Nothing is cached. |
 | Events per visit | 20 | Upper end: a visitor who scrolls through everything. |
