@@ -1,0 +1,121 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: what-if stops after the preview
+        type: choice
+        options: [what-if, deploy]
+        default: what-if
+      image:
+        description: Digest to redeploy (sha256:...), for a rollback. Empty builds the selected commit.
+        type: string
+        default: ''
+
+permissions: {}
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  REGISTRY_IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  ci:
+    if: ${{ inputs.image == '' }}
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+    with:
+      keep-image: true
+
+  publish:
+    name: Publish image
+    needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: image }
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Push the image that passed CI
+        id: push
+        run: |
+          target="${REGISTRY_IMAGE,,}:$GITHUB_SHA"
+          docker load --input image.tar.gz
+          docker tag "portfolio-platform:$GITHUB_SHA" "$target"
+          docker push "$target"
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$target")
+          echo "digest=${digest#*@}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: ${{ inputs.mode }}
+    needs: [ci, publish]
+    # On a rollback the first two jobs are skipped, which is neither a failure nor a cancellation.
+    if: ${{ !cancelled() && !failure() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      ENTRA_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ENTRA_CLIENT_ID: ${{ vars.ENTRA_CLIENT_ID }}
+      BUDGET_START_DATE: ${{ vars.BUDGET_START_DATE }}
+      CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+      CUSTOM_DOMAIN_VALIDATION: ${{ vars.CUSTOM_DOMAIN_VALIDATION || 'CNAME' }}
+      # Not credentials. They are secrets only so that public logs mask them.
+      ADMIN_OBJECT_IDS: ${{ secrets.ADMIN_OBJECT_IDS }}
+      BUDGET_EMAIL: ${{ secrets.BUDGET_EMAIL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Resolve image
+        env:
+          DIGEST: ${{ inputs.image || needs.publish.outputs.digest }}
+        run: |
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::Expected sha256:<64 hex digits>"; exit 1; }
+          image="${REGISTRY_IMAGE,,}@$DIGEST"
+          docker manifest inspect "$image" > /dev/null \
+            || { echo "::error::$image cannot be pulled anonymously. Make the package public, see docs/deployment/production.md."; exit 1; }
+          echo "CONTAINER_IMAGE=$image" >> "$GITHUB_ENV"
+          echo "Image: \`$image\`" >> "$GITHUB_STEP_SUMMARY"
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Preview changes
+        run: >-
+          az deployment group what-if
+          --resource-group "$RESOURCE_GROUP"
+          --parameters infrastructure/bicep/main.bicepparam
+      - name: Deploy
+        id: deploy
+        if: ${{ inputs.mode == 'deploy' }}
+        run: |
+          url=$(az deployment group create \
+            --name "portfolio-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --resource-group "$RESOURCE_GROUP" \
+            --parameters infrastructure/bicep/main.bicepparam \
+            --query properties.outputs.siteUrl.value --output tsv)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Smoke test
+        if: ${{ inputs.mode == 'deploy' }}
+        env:
+          SITE_URL: ${{ steps.deploy.outputs.url }}
+        run: bash infrastructure/scripts/smoke-test.sh "$SITE_URL"
