@@ -17,7 +17,7 @@ ARG VITE_SITE_URL=
 ARG VITE_ANALYTICS=on
 RUN npm run content && npm run build -w src/frontend
 
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS backend
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS backend
 ARG TARGETARCH
 WORKDIR /repo
 COPY global.json Directory.Build.props Directory.Packages.props ./
