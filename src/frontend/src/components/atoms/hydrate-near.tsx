@@ -1,5 +1,5 @@
 import { Suspense, use, type ReactNode } from 'react';
-import { useLocation } from 'react-router';
+import { useLocation, type Location } from 'react-router';
 
 interface Props {
   /** Id of an element inside the prerendered children. */
@@ -13,33 +13,33 @@ interface Props {
  * work waits. Anything rendered in the browser from the beginning appears at once.
  */
 export function HydrateNear({ id, children }: Props) {
-  const { pathname } = useLocation();
+  const location = useLocation();
   return (
     <Suspense>
-      <Gate id={id} pathname={pathname}>
+      <Gate id={id} location={location}>
         {children}
       </Gate>
     </Suspense>
   );
 }
 
-function Gate({ id, pathname, children }: Props & { pathname: string }) {
-  const pending = whenNear(id, pathname);
+function Gate({ id, location, children }: Props & { location: Location }) {
+  const pending = whenNear(id, location);
   if (pending) use(pending);
   return children;
 }
 
-let firstPath: string | undefined;
+let first: Location | undefined;
 let navigated = false;
 const near = new Set<string>();
 const waiting = new Map<string, Promise<void>>();
 
-function whenNear(id: string, pathname: string) {
+function whenNear(id: string, location: Location) {
   if (typeof IntersectionObserver === 'undefined') return null;
-  // Only the markup of the first page came from the server. After a navigation, in particular to the other language, it
-  // is outdated and must not wait any longer.
-  firstPath ??= pathname;
-  navigated ||= pathname !== firstPath;
+  // A navigation ends the waiting, also one to another part of the same page: React removes server markup that gets an
+  // update and is still suspended. The page would collapse, and the link would lead nowhere.
+  first ??= location;
+  navigated ||= location !== first;
   const element = navigated || near.has(id) ? null : document.getElementById(id);
   if (!element) return null;
   let promise = waiting.get(id);
