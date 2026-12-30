@@ -176,21 +176,23 @@ function readRange(params: URLSearchParams): { range: DateRange; preset: string 
 }
 
 function useDashboard({ from, to }: DateRange, interval: Interval, onUnauthorized: (status: number) => void) {
-  const [state, setState] = useState<{ data: Dashboard | null; error: string | null; loading: boolean }>({ data: null, error: null, loading: true });
   const [attempt, setAttempt] = useState(0);
+  const request = [from, to, interval, attempt].join();
+  // The previous numbers stay on screen until the answer for the current request arrives.
+  const [result, setResult] = useState<{ request: string; data: Dashboard | null; error: string | null }>({ request: '', data: null, error: null });
+  const loading = result.request !== request;
   useEffect(() => {
     const controller = new AbortController();
-    setState((s) => ({ ...s, error: null, loading: true }));
     fetchDashboard({ from, to }, interval, controller.signal)
-      .then((data) => setState({ data, error: null, loading: false }))
+      .then((data) => setResult({ request, data, error: null }))
       .catch((e: Error & { status?: number }) => {
         if (controller.signal.aborted) return;
         if (e.status === 401 || e.status === 403) onUnauthorized(e.status);
-        else setState((s) => ({ ...s, error: e.status ? e.message : 'Check the connection.', loading: false }));
+        else setResult((r) => ({ ...r, request, error: e.status ? e.message : 'Check the connection.' }));
       });
     return () => controller.abort();
-  }, [from, to, interval, attempt, onUnauthorized]);
-  return { ...state, retry: () => setAttempt((n) => n + 1) };
+  }, [from, to, interval, request, onUnauthorized]);
+  return { data: result.data, error: loading ? null : result.error, loading, retry: () => setAttempt((n) => n + 1) };
 }
 
 function Kpi({ label, value, previous, active, onSelect }: { label: string; value: number; previous: number; active: boolean; onSelect?: () => void }) {

@@ -21,7 +21,7 @@ export function CaseStudies() {
                   className="w-[min(100%-1rem,calc((100cqh-1rem)*var(--aspect)))] transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none"
                   title={p.diagram.caption}
                   nodes={p.diagram.nodes}
-                  edges={p.diagram.edges.map(({ label: _, ...edge }) => edge)}
+                  edges={p.diagram.edges.map(({ from, to, kind }) => ({ from, to, kind }))}
                 />
               </div>
               <div className="mt-5">

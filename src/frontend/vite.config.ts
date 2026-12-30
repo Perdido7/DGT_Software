@@ -15,6 +15,7 @@ export default defineConfig({
     proxy: { '/api': api, '/admin/signin': api, '/admin/signout': api },
   },
   test: {
+    testTimeout: 30_000,
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],

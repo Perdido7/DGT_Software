@@ -7,7 +7,7 @@ import type { Evidence, Technology } from '@portfolio/content';
 
 import { useUi } from '@/app/bundle';
 import { Button } from '@/components/atoms/button';
-import { useIsDark } from '@/components/molecules/theme-toggle';
+import { useIsDark } from '@/hooks/use-theme';
 import { useReducedMotion, useVisible } from '@/hooks/use-media';
 import { CHARACTER, layoutTechnologies, type District, type TechnologyLayout } from '@/lib/tech-graph';
 import { labelTexture, palettes, type Palette } from '@/lib/three-theme';

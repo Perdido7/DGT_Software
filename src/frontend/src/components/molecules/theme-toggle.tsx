@@ -1,17 +1,8 @@
 import { MoonIcon, SunIcon } from 'lucide-react';
-import { useSyncExternalStore } from 'react';
 
 import { useUi } from '@/app/bundle';
 import { Button } from '@/components/atoms/button';
-
-const subscribe = (notify: () => void) => {
-  const observer = new MutationObserver(notify);
-  observer.observe(document.documentElement, { attributeFilter: ['class'] });
-  return () => observer.disconnect();
-};
-const isDark = () => document.documentElement.classList.contains('dark');
-
-export const useIsDark = () => useSyncExternalStore(subscribe, isDark, () => true);
+import { useIsDark } from '@/hooks/use-theme';
 
 export function ThemeToggle() {
   const ui = useUi();

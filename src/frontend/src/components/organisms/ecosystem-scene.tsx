@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 
-import { useIsDark } from '@/components/molecules/theme-toggle';
+import { useIsDark } from '@/hooks/use-theme';
 import { along, heightOf, partsByKind, route, type Point } from '@/lib/iso/geometry';
 import { ecosystemBoard, type Ecosystem, type EcosystemNode } from '@/lib/sim/ecosystem';
 import { labelTexture, palettes, type Palette } from '@/lib/three-theme';
@@ -259,10 +259,11 @@ function Component({ model, id, label, palette, onToggle }: { model: Ecosystem; 
 }
 
 function Solid({ size, position, material, edge }: { size: [number, number, number]; position: [number, number, number]; material: THREE.Material; edge: THREE.LineBasicMaterial | null }) {
+  const [w, h, d] = size;
   const [geometry, edges] = useMemo(() => {
-    const box = new THREE.BoxGeometry(...size);
+    const box = new THREE.BoxGeometry(w, h, d);
     return [box, new THREE.EdgesGeometry(box)];
-  }, [size[0], size[1], size[2]]);
+  }, [w, h, d]);
   return (
     <group position={position}>
       <mesh geometry={geometry} material={material} />

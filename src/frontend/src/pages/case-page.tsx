@@ -33,15 +33,17 @@ export function CasePage() {
           <h1 className="text-[clamp(2.1rem,1.5rem+2.4vw,3.6rem)]">{project.title}</h1>
           <p className="text-lead mt-5 max-w-2xl text-muted-foreground">{project.teaser}</p>
         </div>
-        <dl className="grid content-end gap-3 text-sm">
-          <div className="font-medium">{project.kind === 'commercial' ? ui.work.commercial : ui.work.personal}</div>
-          {facts?.map(([term, value]) => (
-            <div key={term} className="grid grid-cols-[5rem_1fr] gap-3">
-              <dt className="text-muted-foreground">{term}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="self-end text-sm">
+          <p className="mb-3 font-medium">{project.kind === 'commercial' ? ui.work.commercial : ui.work.personal}</p>
+          <dl className="grid gap-3">
+            {facts?.map(([term, value]) => (
+              <div key={term} className="grid grid-cols-[5rem_1fr] gap-3">
+                <dt className="text-muted-foreground">{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </header>
 
       <figure className="mt-12">
