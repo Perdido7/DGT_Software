@@ -6,7 +6,7 @@ import { Button, buttonVariants } from '@/components/atoms/button';
 import { CvMenu } from '@/components/molecules/cv-menu';
 import { IsoBoard } from '@/components/molecules/iso-board';
 import { useEngineClock } from '@/hooks/use-engine-clock';
-import { supportsWebGL, useHydrated, useIdle, useMedia, useReducedMotion, useVisible } from '@/hooks/use-media';
+import { supports3D, useHydrated, useIdle, useMedia, useReducedMotion, useVisible } from '@/hooks/use-media';
 import { analytics } from '@/lib/analytics';
 import { Ecosystem, ecosystemBoard, type EcosystemNode } from '@/lib/sim/ecosystem';
 import { cn } from '@/lib/utils';
@@ -142,15 +142,5 @@ function use3dScene(idle: boolean) {
   const wide = useMedia('(min-width: 64rem)');
   const reduced = useReducedMotion();
   const eligible = hydrated && wide && !reduced && idle;
-  return useMemo(() => eligible && supportsWebGL() && !hasSoftwareRendering(), [eligible]);
-}
-
-/** Without a GPU the scene would run at a few frames per second, so the SVG board is the better experience. */
-function hasSoftwareRendering() {
-  if (new URLSearchParams(window.location.search).has('force3d')) return false;
-  const gl = document.createElement('canvas').getContext('webgl2');
-  const info = gl?.getExtension('WEBGL_debug_renderer_info');
-  const renderer = info ? String(gl!.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
-  gl?.getExtension('WEBGL_lose_context')?.loseContext();
-  return /swiftshader|llvmpipe|software|basic render/i.test(renderer);
+  return useMemo(() => eligible && supports3D(), [eligible]);
 }

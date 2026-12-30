@@ -46,12 +46,19 @@ export function useVisible<T extends Element>(rootMargin = '0px') {
 }
 
 let webgl: boolean | undefined;
-export function supportsWebGL() {
+/**
+ * WebGL on a real graphics card. Software renderers, common on remote desktops, reach a few frames per second and
+ * Chrome misplaces a partly visible canvas there, so those visitors get the SVG board and the list. `?force3d` skips this check.
+ */
+export function supports3D() {
   if (webgl === undefined) {
     try {
-      const context = document.createElement('canvas').getContext('webgl2');
-      webgl = Boolean(context);
-      context?.getExtension('WEBGL_lose_context')?.loseContext();
+      const gl = document.createElement('canvas').getContext('webgl2');
+      const info = gl?.getExtension('WEBGL_debug_renderer_info');
+      const renderer = info ? String(gl!.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+      const software = /swiftshader|llvmpipe|software|basic render/i.test(renderer);
+      webgl = Boolean(gl) && (!software || new URLSearchParams(window.location.search).has('force3d'));
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
     } catch {
       webgl = false;
     }

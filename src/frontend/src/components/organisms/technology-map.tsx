@@ -5,7 +5,7 @@ import { useBundle } from '@/app/bundle';
 import { Section } from '@/components/atoms/section';
 import { ToggleGroup, ToggleGroupItem } from '@/components/atoms/toggle-group';
 import { TechnologyPanel } from '@/components/molecules/technology-panel';
-import { supportsWebGL, useHydrated, useMedia, useReducedMotion, useVisible } from '@/hooks/use-media';
+import { supports3D, useHydrated, useMedia, useReducedMotion, useVisible } from '@/hooks/use-media';
 import { analytics } from '@/lib/analytics';
 import { evidenceColor, neighbours } from '@/lib/tech-graph';
 import { cn } from '@/lib/utils';
@@ -24,7 +24,7 @@ export function TechnologyMap() {
   const hydrated = useHydrated();
   const wide = useMedia('(min-width: 48rem)');
   const reduced = useReducedMotion();
-  const can3d = hydrated && supportsWebGL();
+  const can3d = hydrated && supports3D();
   const view = can3d ? (choice ?? (wide && !reduced ? '3d' : 'list')) : 'list';
 
   const links = useMemo(() => neighbours(relations), [relations]);
