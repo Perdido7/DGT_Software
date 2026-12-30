@@ -19,7 +19,7 @@ interface Props {
   actionLabel: (id: string) => string;
 }
 
-const CENTER = new THREE.Vector3(5.4, 0, 3.6);
+const CENTER = new THREE.Vector3(5.8, 0, 3.6);
 const place = (x: number, y: number): [number, number, number] => [x - CENTER.x, 0, y - CENTER.z];
 
 export default function EcosystemScene({ model, labels, running, title, onToggle, onReady, actionLabel }: Props) {
@@ -88,7 +88,7 @@ function FitCamera() {
   const size = useThree((s) => s.size);
   const invalidate = useThree((s) => s.invalidate);
   useLayoutEffect(() => {
-    camera.zoom = Math.min(size.width / 15.6, size.height / 9.4);
+    camera.zoom = Math.min(size.width / 16.2, size.height / 10);
     camera.updateProjectionMatrix();
     invalidate();
   }, [camera, size, invalidate]);
@@ -124,8 +124,8 @@ function Plane({ palette }: { palette: Palette }) {
         <lineBasicMaterial color={palette.grid} transparent opacity={0.75} />
       </lineSegments>
       {/* Platform under the workloads that run in the cluster. */}
-      <mesh renderOrder={-1} position={[...place(8.4, 3.5)].map((v, i) => (i === 1 ? -0.07 : v)) as [number, number, number]}>
-        <boxGeometry args={[7.9, 0.1, 7.2]} />
+      <mesh renderOrder={-1} position={[...place(8.4, 3.8)].map((v, i) => (i === 1 ? -0.07 : v)) as [number, number, number]}>
+        <boxGeometry args={[8, 0.1, 9.6]} />
         <meshStandardMaterial color={palette.platform} roughness={0.9} transparent opacity={0.72} />
       </mesh>
     </>
@@ -275,9 +275,11 @@ function Solid({ size, position, material, edge }: { size: [number, number, numb
 const MAX_ITEMS = 40;
 const matrix = new THREE.Matrix4();
 
+const brokerNode = ecosystemBoard.nodes.find((n) => n.id === 'broker')!;
+
 function Queue({ model, palette }: { model: Ecosystem; palette: Palette }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
-  const [x, , z] = place(8.4, 1);
+  const [x, , z] = place(brokerNode.x, brokerNode.y);
   useFrame(() => {
     if (!mesh.current) return;
     const count = Math.min(model.queue, MAX_ITEMS);

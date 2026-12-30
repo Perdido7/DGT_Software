@@ -10,12 +10,12 @@ export const ecosystemBoard: Board = {
   nodes: [
     { id: 'clients', kind: 'client', x: 0, y: 3 },
     { id: 'gateway', kind: 'gateway', x: 2.8, y: 3 },
-    { id: 'ordersA', kind: 'service', x: 5.6, y: 1 },
+    { id: 'ordersA', kind: 'service', x: 5.6, y: 0.2 },
     { id: 'ordersB', kind: 'service', x: 5.6, y: 3 },
     { id: 'catalog', kind: 'service', x: 5.6, y: 6 },
-    { id: 'cache', kind: 'cache', x: 8.2, y: 7.4 },
-    { id: 'broker', kind: 'broker', x: 8.4, y: 1 },
-    { id: 'worker', kind: 'worker', x: 11.2, y: 1 },
+    { id: 'cache', kind: 'cache', x: 8.4, y: 7.2 },
+    { id: 'broker', kind: 'broker', x: 8.4, y: 0.2 },
+    { id: 'worker', kind: 'worker', x: 11.2, y: 0.2 },
     { id: 'database', kind: 'database', x: 11.2, y: 4.6 },
   ],
   edges: [
