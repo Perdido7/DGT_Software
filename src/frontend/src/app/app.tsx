@@ -70,15 +70,17 @@ function RouteEffects({ bundle }: { bundle: Bundle }) {
   const { pathname, hash, state, key } = useLocation();
   const action = useNavigationType();
   const navigate = useNavigate();
-  const first = useRef(true);
+  const shown = useRef<string>(null);
   const places = useRef(new Map<string, number>());
+  // Plain links to a part of the page have no key of their own.
+  const entry = `${key} ${pathname}${hash}`;
 
   // A layout effect, because a shorter next page moves the scroll position before other effects run.
   useLayoutEffect(() => {
-    const remember = () => places.current.set(key, window.scrollY);
+    const remember = () => places.current.set(entry, window.scrollY);
     window.addEventListener('scroll', remember, { passive: true });
     return () => window.removeEventListener('scroll', remember);
-  }, [key]);
+  }, [entry]);
 
   useLayoutEffect(() => {
     if (localeOf(pathname) === bundle.locale) languageApplied();
@@ -101,12 +103,12 @@ function RouteEffects({ bundle }: { bundle: Bundle }) {
       void navigate(localize(localeOf(pathname), moved), { replace: true });
       return;
     }
-    if (first.current) {
-      first.current = false;
-      return;
-    }
+    const before = shown.current;
+    shown.current = pathname;
+    // The browser itself scrolls on the first load, after a plain link to a part of the page and on the way back from it.
+    if (before === null || (before === pathname && action === 'POP')) return;
     if ((state as { keepScroll?: boolean } | null)?.keepScroll) return;
-    const place = action === 'POP' && places.current.get(key);
+    const place = action === 'POP' && places.current.get(entry);
     if (place) {
       window.scrollTo({ top: place, behavior: 'instant' });
       return;
@@ -114,7 +116,7 @@ function RouteEffects({ bundle }: { bundle: Bundle }) {
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
-  }, [pathname, hash, state, key, action, navigate]);
+  }, [pathname, hash, state, entry, action, navigate]);
 
   return null;
 }
