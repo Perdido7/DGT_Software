@@ -19,7 +19,8 @@ public sealed class AnalyticsStore(TableClient? table, AnalyticsOptions options)
     // Ten events with at most eight counters each always fit the limit of 100 entities per transaction.
     private const int EventsPerTransaction = 10;
     private const int TransactionLimit = 100;
-    private const int ParallelReads = 16;
+    private const int DaysPerQuery = 7;
+    private const int ParallelReads = 8;
 
     // Writers of one process take turns, so ETag conflicts happen only between replicas.
     private readonly SemaphoreSlim _writeTurn = new(1, 1);
@@ -49,26 +50,26 @@ public sealed class AnalyticsStore(TableClient? table, AnalyticsOptions options)
         }
     }
 
-    /// <summary>Reads the counters of every day in the range, optionally of a single dimension.</summary>
+    /// <summary>
+    /// Reads the counters of every day in the range, optionally of a single dimension. One query covers a week: a query
+    /// for each day would need hundreds of requests for a year, and one query for everything would also scan the raw
+    /// events of the whole range in one go.
+    /// </summary>
     public async Task<IReadOnlyList<DailyCount>> ReadAsync(
         DateRange range, string? dimension = null, CancellationToken cancellationToken = default)
     {
         var prefix = dimension is null ? TableKeys.CounterPrefix : $"{TableKeys.CounterPrefix}{dimension}|";
-        var days = range.Days().ToArray();
-        var results = new List<CounterEntity>[days.Length];
+        var weeks = range.Days().Chunk(DaysPerQuery).ToArray();
+        var results = new List<CounterEntity>[weeks.Length];
 
         await Parallel.ForAsync(
             0,
-            days.Length,
+            weeks.Length,
             new ParallelOptions { MaxDegreeOfParallelism = ParallelReads, CancellationToken = cancellationToken },
-            async (index, token) => results[index] = await ReadCountersAsync(TableKeys.Partition(days[index]), prefix, token));
+            async (index, token) => results[index] = await ReadCountersAsync(weeks[index][0], weeks[index][^1], prefix, token));
 
-        return
-        [
-            .. from day in days.Zip(results)
-               from counter in day.Second
-               select new DailyCount(day.First, counter.Dimension, counter.Key, counter.Count)
-        ];
+        var days = range.Days().ToDictionary(TableKeys.Partition);
+        return [.. results.SelectMany(week => week).Select(c => new DailyCount(days[c.PartitionKey], c.Dimension, c.Key, c.Count))];
     }
 
     /// <summary>
@@ -95,14 +96,15 @@ public sealed class AnalyticsStore(TableClient? table, AnalyticsOptions options)
 
     private async Task WriteTransactionAsync(List<AnalyticsEvent> events, DateTimeOffset occurredAt, CancellationToken cancellationToken)
     {
-        var partition = TableKeys.Partition(DateOnly.FromDateTime(occurredAt.UtcDateTime));
+        var day = DateOnly.FromDateTime(occurredAt.UtcDateTime);
+        var partition = TableKeys.Partition(day);
 
         // The timeout of the caller ends this loop.
         for (var conflicts = 0; events.Count > 0;)
         {
             var counters = new DayCounters(
                 partition,
-                await ReadCountersAsync(partition, TableKeys.CounterPrefix, cancellationToken),
+                await ReadCountersAsync(day, day, TableKeys.CounterPrefix, cancellationToken),
                 options.MaxKeysPerDimension);
             events.ForEach(counters.Add);
 
@@ -140,12 +142,17 @@ public sealed class AnalyticsStore(TableClient? table, AnalyticsOptions options)
         }
     }
 
-    private async Task<List<CounterEntity>> ReadCountersAsync(string partition, string prefix, CancellationToken cancellationToken)
+    private async Task<List<CounterEntity>> ReadCountersAsync(
+        DateOnly from, DateOnly to, string prefix, CancellationToken cancellationToken)
     {
+        // A single day must be an equality, which Table Storage answers from one partition without a scan.
+        var partitions = from == to
+            ? $"PartitionKey eq '{TableKeys.Partition(from)}'"
+            : $"PartitionKey ge '{TableKeys.Partition(from)}' and PartitionKey le '{TableKeys.Partition(to)}'";
         try
         {
             return await Table
-                .QueryAsync<CounterEntity>($"PartitionKey eq '{partition}' and {StartsWith(prefix)}", cancellationToken: cancellationToken)
+                .QueryAsync<CounterEntity>($"{partitions} and {StartsWith(prefix)}", cancellationToken: cancellationToken)
                 .ToListAsync(cancellationToken);
         }
         catch (RequestFailedException exception) when (exception.ErrorCode == TableErrorCode.TableNotFound)
