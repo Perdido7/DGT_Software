@@ -87,6 +87,6 @@ areas:
   - id: ai
     title: { en: "AI in engineering", pl: "AI w inżynierii" }
     text:
-      en: I follow AI development closely and apply it in daily engineering work. I have no commercial AI product delivery to show yet, so I list it as a direction.
-      pl: Śledzę rozwój AI i stosuję ją w codziennej pracy inżynierskiej. Nie mam jeszcze komercyjnego wdrożenia produktu AI, więc podaję ją jako kierunek.
+      en: I follow AI development closely and look for practical uses in daily work. I have no commercial AI product delivery to show yet, so I list it as a direction.
+      pl: Śledzę rozwój AI i szukam dla niej praktycznych zastosowań w codziennej pracy. Nie mam jeszcze komercyjnego wdrożenia produktu AI, więc podaję ją jako kierunek.
     basis: { en: "Direction, not commercial experience", pl: "Kierunek rozwoju, nie doświadczenie komercyjne" }
