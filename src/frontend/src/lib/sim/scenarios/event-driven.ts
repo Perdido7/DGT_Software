@@ -28,7 +28,7 @@ class EventDriven extends Simulation {
     if (control === 'send') this.send();
     if (control === 'burst') for (let i = 0; i < 5; i++) this.engine.after(i * 180, () => this.send());
     if (control === 'replay' && this.dead.length > 0) {
-      this.log('replayed', 'info', this.dead.length);
+      this.log('replayed', 'info', { count: this.dead.length });
       for (const m of this.dead.splice(0)) this.enqueue('dlq', { ...m, attempts: 0 });
       this.sync();
     }
@@ -67,7 +67,7 @@ class EventDriven extends Simulation {
             engine.travel('gateway', 'client', 'request', 300, () => {
               request.end = engine.now;
               this.lastResponse = Math.round(engine.now - request.start);
-              this.log('accepted', 'good', order);
+              this.log('accepted', 'good', { order });
             }),
           );
         });
@@ -106,7 +106,7 @@ class EventDriven extends Simulation {
         engine.travel('worker', 'database', 'data', 380, () => {
           write.end = engine.now;
           this.processed++;
-          this.log('processed', 'good', message.order);
+          this.log('processed', 'good', { order: message.order });
           this.release();
         });
       });
@@ -117,14 +117,14 @@ class EventDriven extends Simulation {
     if (message.attempts >= MAX_ATTEMPTS) {
       this.engine.travel('worker', 'dlq', 'failure', 420, () => {
         this.dead.push(message);
-        this.log('dead', 'bad', message.order, MAX_ATTEMPTS);
+        this.log('dead', 'bad', { order: message.order, attempts: MAX_ATTEMPTS });
         this.sync();
       });
       return;
     }
     const delay = 600 * 2 ** (message.attempts - 1);
     this.retries++;
-    this.log('retry', 'bad', message.order, message.attempts, delay / 1000);
+    this.log('retry', 'bad', { order: message.order, attempt: message.attempts, seconds: delay / 1000 });
     this.engine.after(delay, () => this.enqueue('worker', message));
   }
 

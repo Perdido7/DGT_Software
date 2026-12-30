@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "homeTitle": "Dawid Jałoszyński, Senior Software Engineer (.NET, chmura, systemy rozproszone)",
+    "homeDescription": "Portfolio Dawida Jałoszyńskiego, Senior Software Engineera: kim jest dzisiaj, jaką drogę przeszedł od 2013 roku, wybrane projekty, sposób pracy i CV do pobrania.",
+    "recruiterTitle": "Dla rekruterów: Dawid Jałoszyński, Senior Software Engineer",
+    "recruiterDescription": "Doświadczenie, umiejętności i rezultaty w 30 sekund, z CV do pobrania i danymi kontaktowymi.",
+    "privacyTitle": "Informacja o prywatności: Dawid Jałoszyński",
+    "privacyDescription": "Co liczy ta strona, czego nigdy nie zbiera i dlaczego nie ma banera cookies.",
+    "notFoundTitle": "Nie znaleziono strony: Dawid Jałoszyński",
+    "workTitle": "{title}: studium przypadku, Dawid Jałoszyński",
+    "experienceTitle": "Doświadczenie: Dawid Jałoszyński, Senior Software Engineer",
+    "experienceDescription": "Wszystkie stanowiska od 2013 roku z obowiązkami, rezultatami i technologiami, a także obszary praktyki i wykształcenie.",
+    "labTitle": "Laboratorium: symulacje architektury, Dawid Jałoszyński",
+    "labDescription": "Działający model systemu rozproszonego, pięć wzorców architektury, które można zepsuć, i mapa technologii."
+  },
+  "nav": {
+    "skip": "Przejdź do treści",
+    "experience": "Doświadczenie",
+    "work": "Projekty",
+    "contact": "Kontakt",
+    "recruiter": "Dla rekruterów",
+    "menu": "Menu",
+    "home": "Dawid Jałoszyński, strona główna",
+    "main": "Główna nawigacja",
+    "themeToLight": "Włącz jasny motyw",
+    "themeToDark": "Włącz ciemny motyw",
+    "language": "English",
+    "languageLabel": "EN: switch language to English",
+    "path": "Moja droga",
+    "practice": "Jak pracuję",
+    "lab": "Laboratorium"
+  },
+  "cv": {
+    "download": "Pobierz CV",
+    "title": "Pobierz CV",
+    "premium": "CV graficzne",
+    "premiumHint": "Dla ludzi",
+    "ats": "CV ATS",
+    "atsHint": "Dla systemów rekrutacyjnych",
+    "english": "angielski",
+    "polish": "polski",
+    "other": "Inne języki i formaty"
+  },
+  "hero": {
+    "contact": "Napisz do mnie",
+    "photoAlt": "Portret Dawida Jałoszyńskiego",
+    "next": "Zobacz, jak tu dotarłem"
+  },
+  "about": {
+    "title": "Kim jestem dzisiaj",
+    "results": "Co dostarczyłem"
+  },
+  "experience": {
+    "title": "Doświadczenie",
+    "intro": "Wszystkie stanowiska od 2013 roku, od najnowszego. Otwórz jedno, aby zobaczyć, co na nim robiłem.",
+    "filter": "Pokaż role z obszaru",
+    "all": "Wszystkie",
+    "tags": {
+      "backend": "Backend",
+      "cloud": "Chmura",
+      "devops": "DevOps",
+      "architecture": "Architektura",
+      "fullstack": "Full stack"
+    },
+    "client": "Klient",
+    "contract": "Kontrakt",
+    "achievements": "Rezultaty",
+    "architecture": "Architektura",
+    "responsibilities": "Zakres obowiązków",
+    "challenges": "Wyzwanie",
+    "leadership": "Przywództwo i współpraca",
+    "engagements": "Projekty",
+    "technologies": "Technologie",
+    "details": "Szczegóły",
+    "hide": "Ukryj szczegóły",
+    "career": "Kariera od 2013 do 2026 roku. Wybierz pasek, aby otworzyć stanowisko.",
+    "count": {
+      "one": "{count} stanowisko",
+      "few": "{count} stanowiska",
+      "many": "{count} stanowisk",
+      "other": "{count} stanowiska"
+    }
+  },
+  "work": {
+    "title": "Co z tego wyrosło",
+    "intro": "Wybrane systemy z tej drogi, opisane tylko na tyle, na ile pozwala poufność.",
+    "read": "Przeczytaj studium przypadku",
+    "back": "Wszystkie projekty",
+    "commercial": "Projekt komercyjny",
+    "personal": "Projekt własny",
+    "role": "Rola",
+    "period": "Okres",
+    "domain": "Domena",
+    "stack": "Technologie",
+    "commentary": "Ogólny komentarz, nie zapis z projektu",
+    "illustrative": "Uproszczona ilustracja. Nie pokazuje rzeczywistego systemu.",
+    "own": "Rzeczywista architektura tej strony, w uproszczeniu.",
+    "next": "Następne studium przypadku",
+    "confidentiality": "Opis korzysta wyłącznie z informacji z publicznego CV. Szczegóły wymagające zgody klienta zostały pominięte.",
+    "sections": {
+      "context": "Kontekst biznesowy",
+      "problem": "Problem inżynierski",
+      "constraints": "Ograniczenia",
+      "architecture": "Architektura",
+      "implementation": "Implementacja",
+      "tradeoffs": "Kompromisy",
+      "security": "Bezpieczeństwo",
+      "testing": "Testy",
+      "deployment": "Wdrożenie i utrzymanie",
+      "outcomes": "Rezultat"
+    },
+    "more": "Więcej studiów przypadków",
+    "lab": {
+      "title": "Zobacz te wzorce w działaniu",
+      "text": "W laboratorium możesz rozłożyć na części mały system rozproszony: zatrzymać workera, przeciążyć gateway, wyczyścić cache. Kod tej strony też jest publiczny.",
+      "open": "Otwórz laboratorium",
+      "source": "Kod źródłowy na GitHubie"
+    }
+  },
+  "playground": {
+    "title": "Pięć wzorców",
+    "intro": "Wybierz wzorzec i zepsuj go. Ślady i liczby pochodzą z symulacji w Twojej przeglądarce.",
+    "disclaimer": "Symulacja poglądowa",
+    "scenario": "Wzorzec",
+    "trace": "Ostatnie żądanie",
+    "traceEmpty": "Wyślij żądanie, aby zobaczyć jego ślad.",
+    "traceOf": "Ślad {trace}, łącznie {duration} ms",
+    "log": "Co się stało",
+    "advantages": "Zalety",
+    "disadvantages": "Wady",
+    "when": "Kiedy stosować",
+    "reset": "Resetuj",
+    "pause": "Wstrzymaj",
+    "play": "Wznów",
+    "boardLabel": "Diagram symulacji: {name}",
+    "selected": "Wybrany komponent",
+    "selectHint": "Wybierz komponent na diagramie, aby zobaczyć, co robi."
+  },
+  "technology": {
+    "title": "Mapa technologii",
+    "intro": "Każda technologia komercyjna jest powiązana ze stanowiskiem, na którym jej używałem. Wybierz jedną, aby prześledzić jej połączenia.",
+    "view3d": "Mapa 3D",
+    "viewList": "Lista",
+    "view": "Widok",
+    "filter": "Podstawa",
+    "zoomIn": "Przybliż",
+    "zoomOut": "Oddal",
+    "resetView": "Resetuj widok",
+    "evidence": {
+      "commercial": "Komercyjnie",
+      "declared": "Deklarowana",
+      "this-site": "Użyta na tej stronie"
+    },
+    "evidenceHint": {
+      "commercial": "Używana na stanowisku z listy poniżej.",
+      "declared": "Obecna w CV, bez wskazania konkretnego stanowiska.",
+      "this-site": "Użyta do zbudowania tej strony. Bez deklaracji komercyjnej."
+    },
+    "related": "Powiązane z",
+    "roles": "Używana w",
+    "projects": "Studia przypadków",
+    "empty": "Wybierz technologię, aby zobaczyć, gdzie była używana i z czym się łączy.",
+    "close": "Wyczyść wybór",
+    "loading": "Wczytywanie mapy 3D",
+    "canvasLabel": "Interaktywna mapa 3D technologii. Widok listy zawiera tę samą treść dla klawiatury i czytników ekranu."
+  },
+  "practice": {
+    "title": "Jak pracuję",
+    "intro": "Zasady, które stoją za tymi projektami, i narzędzia, z których korzystam dzisiaj.",
+    "ai": "Narzędzia AI w mojej pracy",
+    "areas": "Obszary praktyki",
+    "basis": "Podstawa",
+    "more": "Obszary praktyki i wykształcenie"
+  },
+  "education": {
+    "title": "Wykształcenie i rozwój",
+    "courses": "Kurs",
+    "languages": "Języki"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "text": "Szukasz osoby na kontrakt B2B związany z .NET, chmurą lub architekturą? Napisz do mnie, podając zakres i datę rozpoczęcia.",
+    "email": "E-mail",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "copy": "Kopiuj adres",
+    "copied": "Skopiowano",
+    "repository": "Kod źródłowy tej strony"
+  },
+  "recruiter": {
+    "switch": "Pełne portfolio",
+    "summary": "Profil",
+    "skills": "Główne umiejętności",
+    "recent": "Ostatnie doświadczenie",
+    "results": "Rezultaty",
+    "architecture": "Doświadczenie architektoniczne",
+    "cooperation": "Współpraca",
+    "availability": "Dostępność",
+    "availabilityAsk": "Proszę pytać mailowo.",
+    "education": "Wykształcenie",
+    "languages": "Języki",
+    "direction": "Kierunek rozwoju",
+    "roles": "Docelowe role",
+    "earlier": "Wcześniejsze stanowiska"
+  },
+  "privacy": {
+    "title": "Informacja o prywatności",
+    "updated": "Ostatnia aktualizacja: 30 grudnia 2026",
+    "blocks": [
+      {
+        "h": "W skrócie",
+        "p": [
+          "Ta strona liczy wizyty. Nie wie, kim jesteś, i nie próbuje się dowiedzieć. Nie ustawia odwiedzającym cookies i nie ładuje niczego od innych firm."
+        ]
+      },
+      {
+        "h": "Co jest liczone",
+        "p": [
+          "Gdy otwierasz stronę, docierasz do sekcji, pobierasz CV, używasz linku kontaktowego lub symulacji, przeglądarka wysyła jedno anonimowe zdarzenie. Zawiera ono typ zdarzenia, stronę, język, etykietę kampanii z otwartego linku (np. utm_source) oraz nazwę serwisu, z którego przychodzisz, bez pełnego adresu.",
+          "Każde zdarzenie ma losowy numer, który służy tylko temu, by nie policzyć go dwa razy. Nie jest używany ponownie ani zapisywany w przeglądarce."
+        ]
+      },
+      {
+        "h": "Czego strona nie zbiera",
+        "p": [
+          "Imienia, adresu e-mail, adresu IP w statystykach, odcisku urządzenia, identyfikatora łączącego Twoje wizyty, pełnego adresu strony odsyłającej ani Twojego profilu.",
+          "Jeśli Twoja przeglądarka wysyła sygnał Do Not Track lub Global Privacy Control, nic nie jest liczone."
+        ]
+      },
+      {
+        "h": "Przetwarzanie techniczne",
+        "p": [
+          "Adres IP jest potrzebny, aby dostarczyć stronę. Serwer trzyma go też krótko w pamięci, by ograniczać nadużycia, i nie zapisuje go w statystykach ani w dzienniku aplikacji. Dostawca hostingu przetwarza go, aby przesłać ruch.",
+          "Jeśli zmienisz motyw kolorystyczny, przeglądarka zapisze ten wybór lokalnie, bo o to prosisz. Nigdy nie trafia on na serwer."
+        ]
+      },
+      {
+        "h": "Podstawa prawna i czas przechowywania",
+        "p": [
+          "Celem jest sprawdzenie, czy portfolio jest przydatne i które kanały do niego prowadzą. Podstawą jest prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO), o ile w ogóle dochodzi do przetwarzania danych osobowych.",
+          "Pojedyncze zdarzenia są usuwane po 90 dniach. Dzienne sumy są przechowywane do dwóch lat."
+        ]
+      },
+      {
+        "h": "Jeśli do mnie napiszesz",
+        "p": [
+          "Wiadomość i adres służą wyłącznie do odpowiedzi i rozmowy o możliwej współpracy."
+        ]
+      },
+      {
+        "h": "Twoje prawa",
+        "p": [
+          "Możesz żądać dostępu, sprostowania, usunięcia lub ograniczenia, wnieść sprzeciw oraz złożyć skargę do Prezesa UODO. Statystyk nie da się powiązać z Tobą, więc nie można w nich odszukać Twoich danych."
+        ]
+      }
+    ],
+    "controller": "Administratorem jest Dawid Jałoszyński. Kontakt:"
+  },
+  "notFound": {
+    "title": "Ta ścieżka nie ma obsługi",
+    "text": "Adres może zawierać literówkę albo strona została przeniesiona.",
+    "home": "Przejdź na stronę główną"
+  },
+  "footer": {
+    "note": "Zbudowane w React i .NET 10. Liczy wizyty bez cookies.",
+    "privacy": "Prywatność",
+    "architecture": "Jak zbudowano tę stronę",
+    "source": "Kod źródłowy"
+  },
+  "present": "obecnie",
+  "model": {
+    "boardLabel": "Działający model systemu rozproszonego",
+    "hint": "Ten model działa. Kliknij komponent, aby go wyłączyć.",
+    "hintTouch": "Ten model działa. Dotknij komponentu, aby go wyłączyć.",
+    "restore": "Przywróć wszystko",
+    "down": "{name}: wyłączony",
+    "take": "Wyłącz: {name}",
+    "bring": "Przywróć: {name}",
+    "pause": "Wstrzymaj",
+    "play": "Wznów",
+    "nodes": {
+      "clients": "Klienci",
+      "gateway": "API gateway",
+      "ordersA": "Zamówienia 1",
+      "ordersB": "Zamówienia 2",
+      "catalog": "Katalog",
+      "cache": "Cache",
+      "broker": "Broker komunikatów",
+      "worker": "Worker",
+      "database": "Baza danych"
+    },
+    "status": {
+      "ok": "Wszystko działa. Zamówienia są przyjmowane i przetwarzane w tle.",
+      "gateway": "Gateway nie działa, więc nic nie wchodzi do systemu. Dlatego uruchamia się go w kilku instancjach.",
+      "oneReplica": "Jedna replika zamówień nie działa. Gateway kieruje jej ruch do drugiej.",
+      "bothReplicas": "Obie repliki zamówień nie działają. Zamówienia zawodzą, ale katalog działa dalej.",
+      "catalog": "Katalog nie działa. Zamówień to nie dotyczy, bo usługi są niezależne.",
+      "cache": "Cache nie działa. Katalog czyta z bazy: wolniej, ale poprawnie.",
+      "broker": "Broker nie działa. Nowe zamówienia są odrzucane, więc żadne nie ginie po cichu.",
+      "worker": {
+        "one": "Worker nie działa. Zamówienia są nadal przyjmowane, w kolejce czeka {count}.",
+        "few": "Worker nie działa. Zamówienia są nadal przyjmowane, w kolejce czekają {count}.",
+        "many": "Worker nie działa. Zamówienia są nadal przyjmowane, w kolejce czeka {count}.",
+        "other": "Worker nie działa. Zamówienia są nadal przyjmowane, w kolejce czeka {count}."
+      },
+      "database": {
+        "one": "Baza danych nie działa. W kolejce bezpiecznie czeka {count} zamówienie.",
+        "few": "Baza danych nie działa. W kolejce bezpiecznie czekają {count} zamówienia.",
+        "many": "Baza danych nie działa. W kolejce bezpiecznie czeka {count} zamówień.",
+        "other": "Baza danych nie działa. W kolejce bezpiecznie czeka {count} zamówienia."
+      },
+      "draining": {
+        "one": "System wrócił do działania. Do przetworzenia zostało {count} zamówienie.",
+        "few": "System wrócił do działania. Do przetworzenia zostały {count} zamówienia.",
+        "many": "System wrócił do działania. Do przetworzenia zostało {count} zamówień.",
+        "other": "System wrócił do działania. Do przetworzenia zostało {count} zamówienia."
+      },
+      "many": "Kilka komponentów nie działa jednocześnie. Przywróć jeden i zobacz, co wróci do działania."
+    },
+    "title": "Mały system, który możesz zepsuć",
+    "intro": "Przyjmuje zamówienia, odkłada je do kolejki i zapisuje. Wyłącz jeden komponent i zobacz, co działa dalej."
+  },
+  "roadmap": {
+    "title": "Jak tu dotarłem",
+    "intro": "Czytaj od korzeni po koronę. Każdy etap nauczył mnie czegoś, czym kieruję się do dziś.",
+    "treeLabel": "Drzewo, które rośnie od korzeni, czyli studiów i pierwszej pracy, aż po pełną koronę, czyli dzisiaj.",
+    "stages": "Etapy mojej kariery",
+    "today": "Dzisiaj",
+    "value": "Co z tego wyniosłem",
+    "learned": "Czego się tam nauczyłem lub używałem",
+    "details": "Szczegóły stanowiska",
+    "detailsMany": "Szczegóły stanowisk",
+    "studies": "Szczegóły wykształcenia",
+    "university": "Studia"
+  },
+  "lab": {
+    "title": "Laboratorium",
+    "intro": "Tu możesz dotknąć tego, o czym mówi reszta strony. Wszystko działa w Twojej przeglądarce i nic nie pokazuje systemu klienta."
+  }
+}

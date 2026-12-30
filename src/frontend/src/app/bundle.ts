@@ -1,23 +1,9 @@
 import { createContext, use } from 'react';
-import type { Locale, PublicContent } from '@portfolio/content';
-import type { PlaygroundText } from '@portfolio/content/playground/en';
-import type { Ui } from '@portfolio/content/ui/en';
+import type { Locale } from '@portfolio/content';
 
-export interface Bundle {
-  locale: Locale;
-  content: PublicContent;
-  ui: Ui;
-  playground: Record<string, PlaygroundText>;
-}
+import { loadTexts, readyTexts, type Texts } from './texts';
 
-/** Each language is a separate chunk, so a visitor downloads only the one being read. */
-export async function loadBundle(locale: Locale): Promise<Bundle> {
-  const [content, ui, playground] =
-    locale === 'pl'
-      ? await Promise.all([import('@portfolio/content/pl.json'), import('@portfolio/content/ui/pl'), import('@portfolio/content/playground/pl')])
-      : await Promise.all([import('@portfolio/content/en.json'), import('@portfolio/content/ui/en'), import('@portfolio/content/playground/en')]);
-  return { locale, content: content.default as unknown as PublicContent, ui: ui.ui, playground: playground.playground };
-}
+export type Bundle = Texts['site'] & { locale: Locale };
 
 export const BundleContext = createContext<Bundle | null>(null);
 
@@ -28,7 +14,10 @@ export function useBundle() {
 }
 
 export const useUi = () => useBundle().ui;
-export const useContent = () => useBundle().content;
+export const usePlayground = () => {
+  const { locale } = useBundle();
+  return readyTexts('playground', locale) ?? use(loadTexts('playground', locale));
+};
 
 export const localeOf = (pathname: string): Locale => (/^\/pl(\/|$)/.test(pathname) ? 'pl' : 'en');
 export const withoutLocale = (pathname: string) => pathname.replace(/^\/pl(?=\/|$)/, '').replace(/\/+$/, '') || '/';

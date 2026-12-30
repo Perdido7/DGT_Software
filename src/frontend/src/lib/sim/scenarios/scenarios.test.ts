@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { playground } from '@portfolio/content/playground/en';
-import { playground as playgroundPl } from '@portfolio/content/playground/pl';
 
+import { bundles } from '@/test/render';
 import { Engine } from '../engine';
 import { Ecosystem } from '../ecosystem';
 import type { Simulation } from '../simulation';
 import { scenarios } from '.';
+
+const { playground } = bundles.en;
 
 function start(id: string) {
   const engine = new Engine(3);
@@ -42,7 +43,7 @@ describe('engine', () => {
 
 describe('every scenario', () => {
   it.each(scenarios.map((s) => [s.id, s] as const))('%s has text in both languages for everything it shows', (id, scenario) => {
-    for (const text of [playground[id]!, playgroundPl[id]!]) {
+    for (const text of [playground[id]!, bundles.pl.playground[id]!]) {
       for (const node of scenario.board.nodes) expect(text.nodes[node.id], node.id).toBeDefined();
       for (const control of scenario.controls) expect(text.controls[control.id], control.id).toBeTruthy();
       for (const [metric] of scenario.create(new Engine(), text).metrics()) expect(text.metrics[metric], metric).toBeTruthy();
@@ -203,7 +204,7 @@ describe('gateway-routing', () => {
   });
 });
 
-describe('hero model', () => {
+describe('system model', () => {
   it('queues events while the worker is down and drains them afterwards', () => {
     const model = new Ecosystem();
     model.toggle('worker');

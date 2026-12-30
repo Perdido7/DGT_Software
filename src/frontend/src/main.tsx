@@ -4,14 +4,19 @@ import { BrowserRouter } from 'react-router';
 
 import './index.css';
 import { App } from '@/app/app';
-import { loadBundle, localeOf } from '@/app/bundle';
+import { localeOf, withoutLocale } from '@/app/bundle';
+import { preloadPage } from '@/app/routes';
+import { loadTexts, loadTextsFor } from '@/app/texts';
 
 const root = document.getElementById('root')!;
-const bundle = await loadBundle(localeOf(window.location.pathname));
+const { pathname } = window.location;
+const locale = localeOf(pathname);
+const path = withoutLocale(pathname);
+const [texts] = await Promise.all([loadTexts('site', locale), loadTextsFor(path, locale), preloadPage(path)]);
 const app = (
   <StrictMode>
     <BrowserRouter>
-      <App initial={bundle} />
+      <App initial={{ ...texts, locale }} />
     </BrowserRouter>
   </StrictMode>
 );

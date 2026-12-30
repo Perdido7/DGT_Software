@@ -1,4 +1,5 @@
 import type { EdgeKind, NodeKind } from '@portfolio/content';
+import type { PlaygroundText, Values } from '@portfolio/content/messages';
 import { Engine } from './engine';
 
 export type NodeStatus = 'ok' | 'down' | 'off' | 'warn';
@@ -53,17 +54,7 @@ export type Control =
   | { id: string; type: 'switch'; initial: boolean }
   | { id: string; type: 'slider'; initial: number; min: number; max: number; step: number; unit: string };
 
-export interface ScenarioText {
-  name: string;
-  summary: string;
-  advantages: string[];
-  disadvantages: string[];
-  when: string;
-  nodes: Record<string, { label: string; text: string }>;
-  controls: Record<string, string>;
-  metrics: Record<string, string>;
-  log: Record<string, (...args: (string | number)[]) => string>;
-}
+export type ScenarioText = PlaygroundText;
 
 export interface Scenario {
   id: string;
@@ -103,9 +94,9 @@ export abstract class Simulation {
     return span;
   }
 
-  protected log(key: string, tone: Tone, ...args: (string | number)[]) {
-    const format = this.text.log[key];
-    this.entries.unshift({ id: ++this.#entry, text: format ? format(...args) : key, tone });
+  protected log(key: string, tone: Tone, values: Values = {}) {
+    const message = this.text.log[key] ?? key;
+    this.entries.unshift({ id: ++this.#entry, text: typeof message === 'function' ? message(values) : message, tone });
     this.entries.length = Math.min(this.entries.length, 6);
   }
 }

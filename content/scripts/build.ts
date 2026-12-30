@@ -1,8 +1,13 @@
-// Validates content/** and writes one resolved, publishable JSON file per locale to content/dist.
+// Validates content/** and writes publishable JSON files to content/dist:
+//   {locale}.json             resolved content, used by the CV generator
+//   site.{locale}.json        the same content plus interface texts, downloaded by the browser
+//   playground.{locale}.json  texts of the simulations, downloaded only on the lab page
+//   messages.ts               types of the interface texts
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
+import { compareMessages, typeOf } from '../schema/messages.ts';
 import { contentSchema, locales, type Locale, type PublicContent, type SourceContent } from '../schema/index.ts';
 
 /** Unchanged files keep their timestamp, so a running dev server does not reload for nothing. */
@@ -22,12 +27,21 @@ export function loadContent(): SourceContent {
   const result = contentSchema.safeParse({
     profile: readYaml('profile/profile.yaml'),
     practice: readYaml('profile/practice.yaml'),
+    roadmap: readYaml('profile/roadmap.yaml'),
     technologies: readYaml('profile/technologies.yaml'),
     positions: readDir('experience'),
     projects: readDir('projects'),
   });
   if (!result.success) throw new Error(`Content is invalid:\n${z.prettifyError(result.error)}`);
   return result.data;
+}
+
+/** Interface texts of both languages, checked to have the same keys, parameters and all plural forms. */
+export function loadMessages(name: '' | 'playground.') {
+  const [en, pl] = locales.map((locale) => JSON.parse(readFileSync(join(root, `translations/${name}${locale}.json`), 'utf8')) as unknown);
+  const problems = [...compareMessages(en, en, 'en'), ...compareMessages(en, pl, 'pl')];
+  if (problems.length > 0) throw new Error(`Translations in ${name}*.json differ:\n${problems.join('\n')}`);
+  return { en, pl };
 }
 
 function resolve(value: unknown, locale: Locale): unknown {
@@ -48,6 +62,16 @@ export function toPublic(source: SourceContent, locale: Locale): PublicContent {
       locale,
       profile,
       practice: source.practice,
+      roadmap: source.roadmap.stages.map(({ source: basis, ...stage }) => {
+        const roles = source.positions.filter((p) => basis.includes(p.id));
+        const spans: { start: string; end: string | null }[] = basis === 'education' ? source.profile.education : roles;
+        const ends = spans.map((s) => s.end);
+        return {
+          ...stage,
+          positions: roles.map((p) => p.id),
+          period: spans.length > 0 ? { start: spans.map((s) => s.start).sort()[0]!, end: ends.includes(null) ? null : ends.sort().at(-1)! } : null,
+        };
+      }),
       technologies: {
         ...source.technologies,
         items: source.technologies.items.map((t) => ({
@@ -75,7 +99,14 @@ if (import.meta.main) {
   const source = loadContent();
   const dist = join(root, 'dist');
   mkdirSync(dist, { recursive: true });
-  for (const locale of locales) writeIfChanged(join(dist, `${locale}.json`), JSON.stringify(toPublic(source, locale)));
+  const [ui, playground] = [loadMessages(''), loadMessages('playground.')];
+  for (const locale of locales) {
+    const content = toPublic(source, locale);
+    writeIfChanged(join(dist, `${locale}.json`), JSON.stringify(content));
+    writeIfChanged(join(dist, `site.${locale}.json`), JSON.stringify({ content, ui: ui[locale] }));
+    writeIfChanged(join(dist, `playground.${locale}.json`), JSON.stringify(playground[locale]));
+  }
+  writeIfChanged(join(dist, 'messages.ts'), `// Generated from translations/en.json by scripts/build.ts.\nexport interface Ui ${typeOf(ui.en)}\n`);
   writeIfChanged(join(dist, 'schema.json'), JSON.stringify(z.toJSONSchema(contentSchema, { io: 'input' }), null, 2));
   console.log(`content: ${source.positions.length} positions, ${source.projects.length} projects, ${source.technologies.items.length} technologies`);
 }

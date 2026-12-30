@@ -82,15 +82,15 @@ class GatewayRouting extends Simulation {
   private judge(target: string, failed: boolean) {
     if (!failed) {
       if (target === 'v2') this.consecutiveErrors = 0;
-      this.log(target === 'catalog' ? 'catalog' : 'orders', 'good', target);
+      this.log(target === 'catalog' ? 'catalog' : 'orders', 'good', { version: target });
       return;
     }
     this.counts.errors++;
     this.consecutiveErrors++;
-    this.log('failed', 'bad', target);
+    this.log('failed', 'bad', { version: target });
     if (this.consecutiveErrors >= ROLLBACK_AFTER && !this.rolledBack) {
       this.rolledBack = true;
-      this.log('rollback', 'info', ROLLBACK_AFTER);
+      this.log('rollback', 'info', { count: ROLLBACK_AFTER });
       this.sync();
     }
   }

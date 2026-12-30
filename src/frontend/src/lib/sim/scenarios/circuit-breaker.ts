@@ -71,7 +71,7 @@ class CircuitBreaker extends Simulation {
       engine.travel('breaker', 'fallback', 'data', 260, () => {
         span.end = engine.now;
         this.fallbacks++;
-        this.log('fallback', 'info', request);
+        this.log('fallback', 'info', { request });
         engine.travel('fallback', 'service', 'data', 260, () => respond(true));
       });
     };
@@ -100,7 +100,7 @@ class CircuitBreaker extends Simulation {
             this.fail();
             if (this.enabled) useFallback();
             else {
-              this.log('timeout', 'bad', request, TIMEOUT / 1000);
+              this.log('timeout', 'bad', { request, seconds: TIMEOUT / 1000 });
               respond(false);
             }
           });
@@ -125,7 +125,7 @@ class CircuitBreaker extends Simulation {
     this.trialRunning = false;
     if (this.state === 'halfOpen' || (this.state === 'closed' && this.failures >= THRESHOLD)) {
       this.state = 'open';
-      this.log('opened', 'bad', this.failures);
+      this.log('opened', 'bad', { count: this.failures });
       this.engine.after(OPEN_FOR, () => {
         if (this.state !== 'open') return;
         this.state = 'halfOpen';

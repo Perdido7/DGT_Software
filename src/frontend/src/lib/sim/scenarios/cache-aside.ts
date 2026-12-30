@@ -64,8 +64,8 @@ class CacheAside extends Simulation {
           engine.travel('database', 'service', 'data', 420, () => {
             query.end = engine.now;
             respond();
-            if (this.nodes.cache!.status === 'down') return this.log('bypass', 'info', key);
-            this.log('miss', 'info', key);
+            if (this.nodes.cache!.status === 'down') return this.log('bypass', 'info', { product: key });
+            this.log('miss', 'info', { product: key });
             const fill = this.span(trace, 'cache', { background: true });
             engine.travel('service', 'cache', 'data', 260, () => {
               fill.end = engine.now;
@@ -88,7 +88,7 @@ class CacheAside extends Simulation {
           this.hits++;
           const outdated = entry.version !== this.version[key];
           if (outdated) this.stale++;
-          this.log(outdated ? 'stale' : 'hit', outdated ? 'bad' : 'good', key);
+          this.log(outdated ? 'stale' : 'hit', outdated ? 'bad' : 'good', { product: key });
           respond();
         });
       });
@@ -100,7 +100,7 @@ class CacheAside extends Simulation {
     engine.travel('client', 'service', 'request', 320, () =>
       engine.travel('service', 'database', 'data', 420, () => {
         this.version[key] = (this.version[key] ?? 1) + 1;
-        this.log(invalidate ? 'invalidated' : 'updated', 'info', key);
+        this.log(invalidate ? 'invalidated' : 'updated', 'info', { product: key });
         if (invalidate && this.nodes.cache!.status !== 'down') engine.travel('service', 'cache', 'event', 240, () => this.evict(key));
       }),
     );
@@ -108,7 +108,7 @@ class CacheAside extends Simulation {
 
   private evict(key: string) {
     if (!this.entries_.delete(key)) return;
-    this.log('evicted', 'info', key);
+    this.log('evicted', 'info', { product: key });
     this.sync();
   }
 

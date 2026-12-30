@@ -118,7 +118,7 @@ class Autoscaling extends Simulation {
     if (desired > running) {
       const next = this.replicas.find((r) => r.state === 'off')!;
       next.state = 'starting';
-      this.log(running === 0 ? 'cold' : 'out', running === 0 ? 'bad' : 'info', running + 1);
+      this.log(running === 0 ? 'cold' : 'out', running === 0 ? 'bad' : 'info', { replicas: running + 1 });
       this.engine.after(COLD_START, () => {
         next.state = 'ready';
         this.dispatch();
@@ -129,7 +129,7 @@ class Autoscaling extends Simulation {
         idle.state = 'off';
         this.lastScaleIn = this.engine.now;
         const left = this.count('ready');
-        this.log(left === 0 ? 'zero' : 'in', 'info', left);
+        this.log(left === 0 ? 'zero' : 'in', 'info', { replicas: left });
       }
     }
     this.sync();

@@ -6,18 +6,26 @@
   "exports": {
     ".": "./schema/index.ts",
     "./build": "./scripts/build.ts",
+    "./messages": "./schema/messages.ts",
+    "./ui": "./dist/messages.ts",
     "./en.json": "./dist/en.json",
     "./pl.json": "./dist/pl.json",
-    "./ui/en": "./translations/en.ts",
-    "./ui/pl": "./translations/pl.ts",
-    "./playground/en": "./translations/playground.en.ts",
-    "./playground/pl": "./translations/playground.pl.ts"
+    "./site.en.json": "./dist/site.en.json",
+    "./site.pl.json": "./dist/site.pl.json",
+    "./playground.en.json": "./dist/playground.en.json",
+    "./playground.pl.json": "./dist/playground.pl.json",
+    "./translations/*.json": "./translations/*.json",
+    "./portrait.jpg": "./assets/portrait.jpg"
   },
   "scripts": {
-    "build": "node scripts/build.ts"
+    "build": "node scripts/build.ts",
+    "photo": "node scripts/photo.ts"
   },
   "dependencies": {
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
