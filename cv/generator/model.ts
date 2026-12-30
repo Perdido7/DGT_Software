@@ -15,7 +15,7 @@ export const privateDir = join(publicDir, 'private');
 export const baseName = (variant: Variant, locale: Locale) => `Dawid_Jaloszynski_${variant}_CV_${locale.toUpperCase()}`;
 
 export interface ContactLine {
-  kind: 'email' | 'phone' | 'linkedin' | 'github' | 'site';
+  kind: 'email' | 'phone' | 'linkedin' | 'website' | 'github' | 'repository';
   label: string;
   text: string;
   href: string;
@@ -26,23 +26,41 @@ export interface Cv {
   content: PublicContent;
   contact: ContactLine[];
   title: string;
+  /** Only the designed version shows it. The ATS version has no images, so that every parser can read it. */
+  photo: Photo;
 }
+
+export interface Photo {
+  jpeg: Buffer;
+  alt: string;
+}
+
+/** The portrait is 4:5, so one side is enough to place it. */
+export const photoRatio = 5 / 4;
 
 const displayUrl = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-export function loadCv(locale: Locale, phone?: string): Cv {
-  const content = JSON.parse(readFileSync(join(cvRoot, `../content/dist/${locale}.json`), 'utf8')) as PublicContent;
+export const loadPublicContent = (locale: Locale) =>
+  JSON.parse(readFileSync(join(cvRoot, `../content/dist/${locale}.json`), 'utf8')) as PublicContent;
+
+export function loadCv(locale: Locale, phone?: string, content = loadPublicContent(locale)): Cv {
   const { contact, identity } = content.profile;
   const l = labels[locale];
   const lines: ContactLine[] = [
     { kind: 'email', label: l.email, text: contact.email, href: `mailto:${contact.email}` },
   ];
   if (phone) lines.push({ kind: 'phone', label: l.phone, text: phone, href: `tel:${phone.replace(/[^+\d]/g, '')}` });
-  for (const kind of ['linkedin', 'github', 'site'] as const) {
+  for (const kind of ['linkedin', 'website', 'github', 'repository'] as const) {
     const url = contact[kind];
     if (url) lines.push({ kind, label: l[kind], text: displayUrl(url), href: url });
   }
-  return { locale, content, contact: lines, title: `${identity.fullName}, ${identity.headline}, ${l.documentTitle}` };
+  return {
+    locale,
+    content,
+    contact: lines,
+    title: `${identity.fullName}, ${identity.headline}, ${l.documentTitle}`,
+    photo: { jpeg: readFileSync(join(cvRoot, '../content/assets/portrait.jpg')), alt: `${identity.fullName}, ${l.photo}` },
+  };
 }
 
 /** Labels of technologies that may be claimed on a CV: used in a role, or declared by the owner. */

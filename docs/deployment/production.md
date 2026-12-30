@@ -18,7 +18,7 @@ Steps 1 to 4 are always needed. Then choose [GitHub Actions](#5a-deploy-with-git
 - **Azure:** the role Owner on the subscription. Contributor is not enough, because role assignments are created.
 - **Entra ID:** Application Administrator or Global Administrator in the tenant of that subscription. In a tenant you created yourself, you are Global Administrator.
 - **GitHub:** administrator of the repository.
-- [Terraform](https://developer.hashicorp.com/terraform/install) 1.17, the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) and, for the `gh` commands, the [GitHub CLI](https://cli.github.com). Docker only for a deployment from your own computer.
+- [Terraform](https://developer.hashicorp.com/terraform/install) 1.17, the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) and, for the `gh` commands, the [GitHub CLI](https://cli.github.com). [Node.js](https://nodejs.org) 24 for the CVs. Docker only for a deployment from your own computer.
 
 Run all commands in the root of the repository. They work in PowerShell and in Bash; replace the values in `<...>`. The two commands that start with `bash` need Git Bash or WSL on Windows.
 
@@ -73,7 +73,19 @@ If you already have a domain, copy `terraform.tfvars.example` in `infrastructure
 `site_url` in the output is the final address, although nothing answers there yet. It goes to two places **before** the first build, because it becomes part of static files:
 
 1. The build: the variable `SITE_URL` in step 4, or `VITE_SITE_URL` when you build the image yourself. It is used for canonical URLs, link previews and `sitemap.xml`.
-2. The website link in the CVs: set it in `content/`, generate the CVs with `npm run content && npm run build -w cv && npm run validate -w cv`, then commit and push.
+2. The website link in the CVs. It is `null` until you set it, and then no CV mentions a website. In [`content/profile/profile.yaml`](../../content/profile/profile.yaml):
+
+   ```yaml
+   contact:
+     website: <site_url>
+   ```
+
+   Generate all CVs again, look at them in `cv/output`, then commit and push. The image takes them from the repository, so this has to happen before step 5.
+
+   ```bash
+   npm ci
+   npm run content && npm run build -w cv && npm run validate -w cv
+   ```
 
 ## 4. Configure GitHub
 

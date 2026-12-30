@@ -34,6 +34,10 @@ test('validation notices a phone number, a placeholder, a missing fact and an ex
   assert.ok(failures(html.replace('</h1>', ' undefined</h1>')).some((n) => n.startsWith('no replacement characters')));
   assert.ok(failures(html.replaceAll('Quadient', 'Q')).some((n) => n.startsWith('every company')));
   assert.ok(failures(html.replace('</h1>', '</h1><img src="https://example.com/a.png">')).includes('no external requests'));
+  const premium = readFileSync(join(publicDir, 'Dawid_Jaloszynski_Premium_CV_EN.html'), 'utf8');
+  const second = validateHtml(cv, 'Premium', premium.replace('</h1>', '</h1><img alt="" src="data:image/png;base64,AAAA">')).filter((c) => !c.ok);
+  assert.deepEqual(second.map((c) => c.name), ['no external requests']);
+  assert.deepEqual(validateHtml(cv, 'Premium', premium.replace(/<img [^>]*>/, '')).filter((c) => !c.ok).map((c) => c.name), ['one portrait with alternative text']);
   const swapped = textChecks(cv, 'ATS', 'Languages Education', false);
   assert.ok(swapped.some((c) => !c.ok && c.name.startsWith('section headings')));
 });

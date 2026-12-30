@@ -3,7 +3,7 @@ import { formatMonth, formatPeriod, techSentence, type Cv } from '../generator/m
 import { contactLink, each, esc, htmlDocument, typeset } from './html.ts';
 import { labels } from './labels.ts';
 import { premiumCss, type Density } from './premium.css.ts';
-import { premiumDetail, rolesOnFirstPage } from './selection.ts';
+import { premiumDetail, premiumSummary, rolesOnFirstPage } from './selection.ts';
 
 const sentences = (text: string) => text.split(/(?<=\.) (?=\p{Lu})/u);
 
@@ -42,6 +42,7 @@ ${d.engagements.length ? `<dl>\n${each(d.engagements, (e) => `<div><dt>${esc(e.n
 
   const body = `<main class="sheet">
 <header>
+<img class="photo" alt="${esc(cv.photo.alt)}" src="data:image/jpeg;base64,${cv.photo.jpeg.toString('base64')}">
 <h1>${esc(profile.identity.fullName)}</h1>
 <div class="intro">
 <div>
@@ -57,7 +58,7 @@ ${section(
   'profile',
   l.premium.profile,
   `<p class="lead">${sentences(profile.valueProposition).map((x) => `<span>${t(x)}</span>`).join(' ')}</p>
-${each(profile.summary.cv, (p) => `<p>${t(p)}</p>`)}`,
+${each(premiumSummary(profile.summary.cv), (p) => `<p>${t(p)}</p>`)}`,
   'first',
 )}
 ${section(

@@ -11,6 +11,9 @@ const alreadyTold: Record<string, (p: Position) => string[]> = {
   'intive-senior': (p) => p.leadership.slice(0, 1),
 };
 
+/** The second paragraph sums up what the achievements right below it show, so page one leaves it to the ATS version. */
+export const premiumSummary = (paragraphs: string[]) => paragraphs.filter((_, i) => i !== 1);
+
 /** Page one ends after this many roles; the rest of the CV belongs to page two. */
 export const rolesOnFirstPage = 1;
 

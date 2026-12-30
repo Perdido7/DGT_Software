@@ -1,11 +1,11 @@
-import { HeadingLevel, Paragraph, Tab, TabStopType, TextRun, type Document, type IParagraphOptions, type ParagraphChild } from 'docx';
+import { HeadingLevel, HorizontalPositionRelativeFrom, ImageRun, Paragraph, Tab, TabStopType, TextRun, TextWrappingType, VerticalPositionRelativeFrom, type Document, type IParagraphOptions, type ParagraphChild } from 'docx';
 import type { Position } from '../../content/schema/index.ts';
-import { formatMonth, formatPeriod, techSentence, type Cv } from '../generator/model.ts';
+import { formatMonth, formatPeriod, photoRatio, techSentence, type Cv, type Photo } from '../generator/model.ts';
 import { createDocument, link, mm } from './docx.ts';
 import { curly } from './html.ts';
 import { labels } from './labels.ts';
 import { page } from './premium.css.ts';
-import { premiumDetail } from './selection.ts';
+import { premiumDetail, premiumSummary } from './selection.ts';
 
 // The web design's grid, rebuilt from indents and tab stops: metadata hangs in the left column, text sits in the right one.
 const column = 39;
@@ -13,7 +13,22 @@ const term = 38;
 const right = page.width - 2 * page.side;
 const navy = '0F2542';
 const soft = '56616F';
-const accent = '1D5FBF';
+const accent = '1C6B3C';
+const photoWidth = 26.5;
+
+/** Hangs in the empty left column next to the name, so the text around it stays in one simple flow. */
+const portrait = ({ jpeg, alt }: Photo) =>
+  new ImageRun({
+    type: 'jpg',
+    data: jpeg,
+    transformation: { width: (photoWidth / 25.4) * 96, height: ((photoWidth * photoRatio) / 25.4) * 96 },
+    altText: { name: 'Portrait', title: '', description: alt },
+    floating: {
+      horizontalPosition: { relative: HorizontalPositionRelativeFrom.MARGIN, offset: 0 },
+      verticalPosition: { relative: VerticalPositionRelativeFrom.MARGIN, offset: 0 },
+      wrap: { type: TextWrappingType.NONE },
+    },
+  });
 
 // Polish typography: a one-letter word stays with the next one. English has no such rule, so its text is untouched.
 const run = (text: string, options: object = {}) =>
@@ -78,15 +93,15 @@ export function premiumDocument(cv: Cv): Document {
   ]);
 
   const children = [
-    new Paragraph({ heading: HeadingLevel.TITLE, children: [run(profile.identity.fullName)] }),
+    new Paragraph({ heading: HeadingLevel.TITLE, ...inColumn, children: [portrait(cv.photo), run(profile.identity.fullName)] }),
     ...Array.from({ length: Math.max(headerTexts.length, contactLines.length) }, (_, i) => {
       const contact = contactLines[i];
       const left = headerTexts[i];
-      return paragraph([...(left ? [left] : []), ...(contact ? [tab(), link(contact.text, contact.href)] : [])], { tabStops: [endTab] });
+      return paragraph([...(left ? [left] : []), ...(contact ? [tab(), link(contact.text, contact.href)] : [])], { ...inColumn, tabStops: [endTab] });
     }),
     section(premium.profile),
     paragraph([run(profile.valueProposition)], { ...inColumn, style: 'Lead' }),
-    ...profile.summary.cv.map((p) => body(p)),
+    ...premiumSummary(profile.summary.cv).map((p) => body(p)),
     section(premium.achievements),
     ...profile.achievements.map((a) => paragraph([run(`${a.title}. `, { bold: true, color: accent }), run(a.text)], { ...inColumn, keepLines: true })),
     section(premium.competencies),
@@ -114,7 +129,7 @@ export function premiumDocument(cv: Cv): Document {
       link: accent,
       bullet: { character: '–', color: accent, left: column + 3.4, hanging: 3.4 },
       margins: { side: page.side, top: page.top, bottom: page.bottom - 2 },
-      title: { size: 34, bold: true, color: navy, after: 7 },
+      title: { size: 31, bold: true, color: navy, after: 7 },
       heading1: { size: 11, bold: true, color: navy, before: 7, after: 2, keepNext: true, border: { side: 'top', size: 4, color: 'CFD6DF', space: 5 } },
       heading2: { size: 10.5, color: navy, before: 7, after: 1, keepNext: true },
       body: { size: 9, color: '2A323C', after: 1, line },

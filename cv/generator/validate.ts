@@ -2,10 +2,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import JSZip from 'jszip';
-import { PDFBool, PDFDict, PDFDocument, PDFName } from 'pdf-lib';
+import { PDFBool, PDFDict, PDFDocument, PDFName, PDFRawStream } from 'pdf-lib';
 import { getDocument, VerbosityLevel } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import type { Locale } from '../../content/schema/index.ts';
 import { atsBlocks } from '../templates/ats.ts';
+import { esc } from '../templates/html.ts';
 import { labels } from '../templates/labels.ts';
 import { page as sheet } from '../templates/premium.css.ts';
 import { baseName, formatMonth, formatPeriod, loadCv, locales, privateDir, publicDir, variants, type Cv, type Variant } from './model.ts';
@@ -118,6 +119,8 @@ export async function validatePdf(cv: Cv, variant: Variant, data: Uint8Array, is
   const descriptors = ofType('FontDescriptor');
   const embedded = descriptors.filter((d) => d.has(PDFName.of('FontFile2')) || d.has(PDFName.of('FontFile3')));
   const type3 = ofType('Font').filter((d) => d.get(PDFName.of('Subtype')) === PDFName.of('Type3'));
+  const images = raw.context.enumerateIndirectObjects().filter(([, o]) => o instanceof PDFRawStream && o.dict.get(PDFName.of('Subtype')) === PDFName.of('Image'));
+  const described = dicts.some((d) => d.get(PDFName.of('S')) === PDFName.of('Figure') && d.has(PDFName.of('Alt')));
   await task.destroy();
 
   const pages = pdf.numPages;
@@ -129,6 +132,9 @@ export async function validatePdf(cv: Cv, variant: Variant, data: Uint8Array, is
     check('no text below 7 pt', tiny >= 7, `${tiny.toFixed(1)} pt`),
     check('all fonts are embedded as outlines', descriptors.length > 0 && embedded.length === descriptors.length && type3.length === 0),
     check('tagged, with outline and document language', tagged && Boolean(outline?.length) && lang === `(${cv.locale})`, `lang ${lang}`),
+    variant === 'Premium'
+      ? check('one portrait with alternative text', images.length === 1 && described, `${images.length} images`)
+      : check('no images', images.length === 0, `${images.length} images`),
     check('title and author metadata', info.Title === cv.title && info.Author === cv.content.profile.identity.fullName, `${info.Title} / ${info.Author}`),
     // Extractors join a word broken at its hyphen ("trunk-/based" becomes "trunkbased") and the keyword is lost.
     check('no line ends inside a hyphenated word', !/\p{L}-\n/u.test(text), /\S+-\n\S+/.exec(text)?.[0]),
@@ -161,9 +167,14 @@ export async function validateDocx(cv: Cv, variant: Variant, data: Uint8Array, i
   );
   const links = [...rels.matchAll(/Type="[^"]*\/hyperlink" Target="([^"]+)"/g)].map((m) => decode(m[1]!));
   const has = (pattern: RegExp) => pattern.test(document);
+  const pictures = document.match(/<w:drawing>[\s\S]*?<\/w:drawing>/g) ?? [];
+  const portrait = pictures.length === 1 && pictures[0]!.includes('<pic:pic') && pictures[0]!.includes(`descr="${cv.photo.alt}"`);
   return [
     check('no tables', !has(/<w:tbl[ >]/)),
-    check('no text boxes, images or shapes', !has(/<w:txbxContent|<w:drawing|<w:pict|<mc:AlternateContent/)),
+    check('no text boxes or shapes', !has(/<w:txbxContent|<w:pict|<mc:AlternateContent/)),
+    variant === 'Premium'
+      ? check('one portrait with alternative text', portrait, `${pictures.length} pictures`)
+      : check('no images', pictures.length === 0, `${pictures.length} pictures`),
     check('no text in header or footer', !has(/<w:(?:header|footer)Reference/)),
     check('real heading styles', ['Title', 'Heading1', 'Heading2'].every((s) => has(new RegExp(`<w:pStyle w:val="${s}"/>`)))),
     check('real lists', has(/<w:numPr>/)),
@@ -175,7 +186,10 @@ export async function validateDocx(cv: Cv, variant: Variant, data: Uint8Array, i
 }
 
 export function validateHtml(cv: Cv, variant: Variant, html: string, isPrivate = false): Check[] {
-  const markup = html.replace(/<style>[\s\S]*?<\/style>/, '');
+  const portrait = `<img class="photo" alt="${esc(cv.photo.alt)}" src="data:image/jpeg;base64,${cv.photo.jpeg.toString('base64')}">`;
+  const whole = html.replace(/<style>[\s\S]*?<\/style>/, '');
+  // The portrait is the only image a CV may have. Any other one counts as a request.
+  const markup = variant === 'Premium' ? whole.replace(portrait, '') : whole;
   const css = /<style>([\s\S]*?)<\/style>/.exec(html)?.[1] ?? '';
   const external = [
     ...[...css.matchAll(/url\((?!data:)[^)]*\)|@import[^;]*/g)].map((m) => m[0]),
@@ -184,6 +198,7 @@ export function validateHtml(cv: Cv, variant: Variant, html: string, isPrivate =
   const links = [...markup.matchAll(/<a href="([^"]+)"/g)].map((m) => decode(m[1]!));
   const body = decode(markup.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<[^>]+>/g, ''));
   return [
+    ...(variant === 'Premium' ? [check('one portrait with alternative text', markup !== whole)] : []),
     check('no external requests', external.length === 0, external.join(', ')),
     check('fonts embedded, A4 print setup', css.includes('font/woff2;base64,') && /@page\{size:A4/.test(css)),
     check('document language', html.includes(`<html lang="${cv.locale}">`)),

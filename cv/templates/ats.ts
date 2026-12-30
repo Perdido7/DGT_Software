@@ -85,7 +85,7 @@ const css = `
 @page{size:A4;margin:14mm 17mm}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font:400 9.4pt/1.38 "CV Sans",Arial,sans-serif;color:#1c232b;font-variant-ligatures:none;hyphens:manual;text-wrap:pretty;orphans:2;widows:2}
+body{font:400 9.4pt/1.35 "CV Sans",Arial,sans-serif;color:#1c232b;font-variant-ligatures:none;hyphens:manual;text-wrap:pretty;orphans:2;widows:2}
 a{color:#174ea6;text-decoration:none}
 h1,h2,h3{color:#0f2542;font-weight:700;break-after:avoid}
 h1{font-size:23pt;line-height:1.15}

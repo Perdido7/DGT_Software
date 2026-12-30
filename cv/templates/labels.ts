@@ -14,7 +14,9 @@ interface Labels {
   phone: string;
   linkedin: string;
   github: string;
-  site: string;
+  website: string;
+  repository: string;
+  photo: string;
   premium: Record<
     'profile' | 'achievements' | 'competencies' | 'experience' | 'education' | 'courses' | 'languages' | 'cooperation' | 'direction',
     string
@@ -37,7 +39,9 @@ export const labels: Record<Locale, Labels> = {
     phone: 'Phone',
     linkedin: 'LinkedIn',
     github: 'GitHub',
-    site: 'Website',
+    website: 'Website',
+    repository: 'Repository',
+    photo: 'portrait photo',
     premium: {
       profile: 'Profile',
       achievements: 'Selected achievements',
@@ -73,7 +77,9 @@ export const labels: Record<Locale, Labels> = {
     phone: 'Telefon',
     linkedin: 'LinkedIn',
     github: 'GitHub',
-    site: 'Strona',
+    website: 'Strona',
+    repository: 'Repozytorium',
+    photo: 'zdjęcie portretowe',
     premium: {
       profile: 'Profil',
       achievements: 'Wybrane osiągnięcia',

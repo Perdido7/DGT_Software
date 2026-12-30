@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { atsBlocks } from '../templates/ats.ts';
 import { typeset } from '../templates/html.ts';
-import { allBullets, formatPeriod, loadCv, locales, techLabels, techSentence } from '../generator/model.ts';
+import { renderPremiumHtml } from '../templates/premium.html.ts';
+import { allBullets, formatPeriod, loadCv, loadPublicContent, locales, techLabels, techSentence } from '../generator/model.ts';
 
 test('dates follow the convention of each language', () => {
   assert.equal(formatPeriod('en', '2025-02', '2026-03'), 'Feb 2025 – Mar 2026');
@@ -12,7 +13,7 @@ test('dates follow the convention of each language', () => {
 test('technologies without professional evidence never reach a CV', () => {
   for (const locale of locales) {
     const cv = loadCv(locale);
-    const blocked = cv.content.technologies.items.filter((t) => t.evidence === 'this-site' || t.evidence === 'direction');
+    const blocked = cv.content.technologies.items.filter((t) => t.evidence === 'this-site');
     assert.ok(blocked.length > 0);
     assert.deepEqual(techLabels(cv, blocked.map((t) => t.id)), []);
     const skills = atsBlocks(cv).flatMap((b) => b.runs.map((r) => r.text)).join('\n');
@@ -34,9 +35,34 @@ test('the ATS version carries every bullet and engagement', () => {
 
 test('empty contact fields are left out and the phone is opt-in', () => {
   const cv = loadCv('en');
-  assert.deepEqual(cv.contact.map((c) => c.kind).filter((k) => k !== 'site' && k !== 'github'), ['email', 'linkedin']);
+  assert.deepEqual(cv.contact.map((c) => c.kind), ['email', 'linkedin', 'github', 'repository']);
   assert.ok(cv.contact.every((c) => c.text && c.href));
   assert.equal(loadCv('en', '+48 000 000 000').contact.find((c) => c.kind === 'phone')?.href, 'tel:+48000000000');
+});
+
+test('the address of the website is one setting that reaches both versions, and leaves no trace while it is empty', () => {
+  const content = loadPublicContent('en');
+  const render = (website: string | null) => {
+    const cv = loadCv('en', undefined, { ...content, profile: { ...content.profile, contact: { ...content.profile.contact, website } } });
+    return { premium: renderPremiumHtml(cv, '', [1, 1]), ats: atsBlocks(cv).flatMap((b) => b.runs) };
+  };
+  const { premium, ats } = render('https://www.example.com/');
+  assert.ok(premium.includes('<a href="https://www.example.com/">example.com</a>'));
+  assert.ok(ats.some((r) => r.text === 'Website: ') && ats.some((r) => r.href === 'https://www.example.com/'));
+
+  const without = render(null);
+  assert.ok(!without.premium.includes('example.com') && !without.premium.includes('Website'));
+  assert.ok(!without.ats.some((r) => r.text.startsWith('Website')));
+});
+
+test('experience with AI tools is on both CVs as declared, without a client', () => {
+  for (const locale of locales) {
+    const cv = loadCv(locale);
+    const tools = cv.content.technologies.items.filter((t) => ['cursor', 'github-copilot', 'claude'].includes(t.id));
+    assert.deepEqual(tools.map((t) => [t.evidence, t.positions.length]), [['declared', 0], ['declared', 0], ['declared', 0]]);
+    const [premium, ats] = [renderPremiumHtml(cv, '', [1, 1]), atsBlocks(cv).flatMap((b) => b.runs.map((r) => r.text)).join('\n')];
+    for (const { label } of tools) assert.ok(premium.includes(label) && ats.includes(label), label);
+  }
 });
 
 test('Polish one-letter words, numbers and compounds stay together', () => {

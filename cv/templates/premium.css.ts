@@ -4,7 +4,7 @@ export type Density = [first: number, second: number];
 export const page = { width: 210, height: 297, side: 16, top: 14, bottom: 14 };
 
 export const premiumCss = ([first, second]: Density) => `
-:root{--navy:#0f2542;--ink:#2a323c;--soft:#56616f;--accent:#1d5fbf;--line:#cfd6df;--u:${first.toFixed(3)}mm;--col:35mm;--gap:6mm}
+:root{--navy:#0f2542;--ink:#2a323c;--soft:#56616f;--accent:#1c6b3c;--line:#cfd6df;--u:${first.toFixed(3)}mm;--col:35mm;--gap:6mm}
 @page{size:A4;margin:${page.top}mm ${page.side}mm ${page.bottom}mm;@bottom-right{content:counter(page) " / " counter(pages);font:400 7.5pt "Archivo",Arial,sans-serif;color:#56616f}}
 .p2{--u:${second.toFixed(3)}mm}
 .turn{break-before:page;margin-top:0!important}
@@ -15,8 +15,11 @@ body{font:400 8.9pt/1.4 "Archivo",Arial,sans-serif;color:var(--ink);font-kerning
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
 h1,h2,h3,strong,dt{font-weight:600;color:var(--navy)}
-h1{font:600 40pt/1 "Archivo Display",Arial,sans-serif;letter-spacing:-.022em;margin-left:-.05em}
-.intro{display:flex;justify-content:space-between;align-items:last baseline;margin-top:calc(var(--u)*3.4)}
+header{display:grid;grid-template-columns:var(--col) 1fr;grid-template-rows:auto 1fr;column-gap:var(--gap)}
+header>*{grid-column:2}
+.photo{grid-area:1/1/span 2;width:29mm;height:36.25mm;border-radius:1.2mm}
+h1{font:600 38pt/1 "Archivo Display",Arial,sans-serif;letter-spacing:-.022em;margin-left:-.05em}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:var(--gap)}
 .headline{font-size:12.5pt;line-height:1.3;font-weight:500;color:var(--navy)}
 .positioning{font-size:9.6pt;color:var(--soft)}
 address{font-style:normal;text-align:right;color:var(--accent);font-weight:500}
@@ -75,7 +78,8 @@ h3{font-size:15px}
 .consent{font-size:12px}
 }
 @media screen and (max-width:160mm){
-.intro,.row,.pair,.competencies>div{display:block}
+header,.intro,.row,.pair,.competencies>div{display:block}
+.photo{width:112px;height:140px;margin-bottom:16px}
 .intro address,.row>.body,.pair>*+*{margin-top:10px;text-align:left}
 .competencies>div+div{margin-top:8px}
 .meta p{display:inline;margin-right:12px}
