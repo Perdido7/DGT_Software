@@ -9,8 +9,11 @@ To continue work, read [README.md](README.md) for the commands, then "Pending" b
 ## Completed
 
 - [x] Source analysis: one content model in `content/`, with an evidence level for every technology
-- [x] CVs: Premium and ATS, English and Polish, in PDF, DOCX and HTML, with a generator and a validator
-- [x] Website in two languages and two themes: 3D system model, About, experience timeline, five case studies, architecture playground, technology map, practice sections, contact
+- [x] CVs: Premium with the portrait and ATS without it, English and Polish, in PDF, DOCX and HTML, with a generator and a validator
+- [x] Website in two languages and two themes. The home page tells one story: today, the way here, selected projects, the way of working, contact
+- [x] Career roadmap as a tree that is drawn by code and grows while the visitor reads
+- [x] Experience page with the timeline, filters and areas of practice, and a lab with the 3D system model, the architecture playground and the technology map
+- [x] Translations in one JSON file per language, with typed keys and a language switch that does not reload the page
 - [x] Recruiter page without 3D or animation
 - [x] First-party analytics without cookies, with a protected dashboard, CSV export, monthly report and campaign links
 - [x] ASP.NET Core API: Entra ID sign-in, admin policy, rate limits, security headers, health checks
@@ -27,7 +30,7 @@ Nothing is in progress. The next step belongs to the owner.
 
 These steps need the owner's decision or account:
 
-1. Answer questions 2 to 5 in [MISSING_INFORMATION.md](MISSING_INFORMATION.md).
+1. Answer questions 2, 4 and 5 in [MISSING_INFORMATION.md](MISSING_INFORMATION.md). Question 5 contains the eight values on the roadmap.
 2. Approve the deployment and follow [production.md](docs/deployment/production.md).
 3. After the first deployment, measure the cold start and compare the first bill with [cost-estimate.md](docs/deployment/cost-estimate.md).
 
@@ -35,10 +38,11 @@ These steps need the owner's decision or account:
 
 The architecture decisions are in [docs/adr](docs/adr). Smaller ones that are easy to miss:
 
-- **AI is shown as an interest and a direction.** The CV has no AI project, so the site claims none.
+- **AI tools are shown as declared experience.** The owner confirmed about two years of fluent use. No client project or result is claimed.
+- **The tree is part of the prerendered page.** It is complete without JavaScript and with reduced motion. It adds about 21 KB to the compressed home page.
 - **C# is marked as commercial** although the CV names only .NET. Question 15 asks for confirmation.
 - **Client names are shown.** The owner confirmed that they may be public. One switch hides them all.
-- **The phone number and the photo stay out of the repository.**
+- **The phone number stays out of the repository.** The photo is public since 30 December 2026, by the owner's decision.
 - **Client diagrams are simplified illustrations** and are labelled so on the page.
 - **The dashboard is in English only.** It has one user.
 - **3D starts only on wide screens with a graphics card** and without a reduced-motion preference. Everyone else gets an SVG board and a technology list with the same functions. Adding `?force3d` to the address skips the graphics card check.
@@ -49,10 +53,10 @@ Run on 30 December 2026 on a shared Linux machine without a GPU.
 
 | Check | Result |
 | --- | --- |
-| .NET unit and integration tests | 223 passed (131 and 92) |
-| Frontend unit tests | 77 passed |
-| CV validation and tests | 152 checks and 21 tests passed |
-| Browser tests on desktop and phone sizes, including axe in both themes | 67 passed |
+| .NET unit and integration tests | 225 passed |
+| Frontend unit tests | 100 passed |
+| CV validation and tests | 162 checks and 23 tests passed |
+| Browser tests on desktop and phone sizes, including axe in both themes | 99 passed, 3 skipped on the phone because they need a mouse or a wide screen |
 | Container image: build and smoke test | passed |
 | Trivy scan of the image | no HIGH or CRITICAL findings |
 | `npm audit`, NuGet audit | no known vulnerabilities |
@@ -72,16 +76,18 @@ A passed CodeQL job means that the analysis ran, not that it found nothing. The 
 
 ### Lighthouse
 
-Local production container. The performance score varies strongly between runs on this machine.
+Version 13.9.1, three runs per page against the local API without a container. "Before" is the build of commit `c3ee575`, measured in turns with the new one.
 
-| Page | Performance | Accessibility | Best practices | SEO |
-| --- | --- | ---: | ---: | ---: |
-| Home, desktop | 76–99 | 100 | 96 | 100 |
-| Recruiter, desktop | 80–100 | 100 | 96 | 100 |
-| Home, mobile | 69–81 | 100 | 96 | 100 |
-| Recruiter, mobile | 69–90 | 100 | 96 | 100 |
+| Page | Performance | Accessibility | Best practices | SEO | Blocking time on mobile, before | after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home, mobile and desktop | 100 | 100 | 100 | 100 | 60–70 ms | 30–40 ms |
+| Recruiter, mobile and desktop | 100 | 100 | 100 | 100 | 40–50 ms | 30–40 ms |
+| Experience, mobile | 100 | 100 | 100 | 100 | | 80–90 ms |
+| Lab, mobile | 100 | 100 | 100 | 100 | | 40 ms |
 
-**The goal of more than 90 for mobile performance is not reached here.** The page is painted early (1.2–1.7 s on mobile) and does not shift; JavaScript blocking time costs the points. Repeat the measurement against the deployed site, because this machine is slow. Best practices lost points only because storage was switched off in this run and the event endpoint answered 503.
+An earlier run in the container on the same machine gave 69–81 for the home page on mobile, while other work used the processor. The old build reaches 100 in this comparison too, so the difference comes from the machine and not from the change. Repeat the measurement against the deployed site.
+
+First visit of `/pl`, compressed: 490.0 KB before, 469.0 KB after. JavaScript fell from 257.9 to 191.0 KB. HTML grew from 25.8 to 42.7 KB, because the tree is in it. The texts of one language are one file of 20.4 KB; the other language is not loaded.
 
 ### Container
 
@@ -99,11 +105,10 @@ Local production container. The performance score varies strongly between runs o
 
 ## Known issues
 
-- Mobile performance, see Lighthouse above.
 - Crawlers wake the application. The cost estimate does not include them; it gives the upper limit instead.
 - A visit is one load of the site, so a reload counts again. This is the price of not storing identifiers.
 - Consent: Polish law has no exemption for audience measurement. See [privacy.md](docs/architecture/privacy.md) before launch.
 
 ## Missing information
 
-17 open questions are in [MISSING_INFORMATION.md](MISSING_INFORMATION.md).
+16 open questions are in [MISSING_INFORMATION.md](MISSING_INFORMATION.md), together with the eight values of the roadmap that wait for confirmation.
