@@ -98,11 +98,12 @@ export const BRANCH_HEIGHT = 64;
 
 /** Middle of a branch over a row of four leaves, for x from 0 to 4. */
 const branchY = (x: number) => 30 + 11 * Math.sin(x * 1.35 + 0.4) + 4 * Math.sin(x * 3.1);
-const branchRadius = (x: number) => 9.5 - 2.1 * x + 0.5 * Math.sin(x * 5);
+const branchEnd = 4.07;
+const branchRadius = (x: number) => (9.5 - 1.25 * x + 0.5 * Math.sin(x * 5)) * Math.min(1, Math.max(0, (branchEnd - x) / 0.14)) ** 0.5;
 
 /** A piece of branch in a box of 100 by BRANCH_HEIGHT, for the leaf in `column`. The first piece begins far outside of the page. */
 export function branchPiece(column: number, columns = 4) {
-  const [from, to] = [column === 0 ? -1.2 : column - 0.01, column === columns - 1 ? columns - 0.12 : column + 1];
+  const [from, to] = [column === 0 ? -1.2 : column - 0.01, column === columns - 1 ? branchEnd : column + 1];
   const steps = column === 0 ? 14 : 8;
   const [top, bottom]: [string[], string[]] = [[], []];
   for (let i = 0; i <= steps; i++) {

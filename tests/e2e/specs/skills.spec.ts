@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 for (const path of ['/', '/pl']) {
   test(`the title of every leaf on ${path} fits on its leaf`, async ({ page, isMobile }) => {
@@ -63,6 +63,57 @@ test('every twig shows as many grown leaflets as its text says', async ({ page }
     }),
   );
   expect(wrong).toEqual([]);
+});
+
+test.describe('the owl', () => {
+  const states = (page: Page) => page.locator('[data-owl]').evaluate((owl) => [...new Set(owl.getAnimations({ subtree: true }).map((a) => a.playState))]);
+
+  test('covers no text and stays on the page at every width', async ({ page, isMobile }) => {
+    for (const width of isMobile ? [320, 390, 430] : [820, 1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const path of ['/', '/pl']) {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        const { covered, left, right } = await page.locator('#skills').evaluate((section) => {
+          const owl = section.querySelector('[data-owl]')!.getBoundingClientRect();
+          const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
+          const covered: string[] = [];
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const r of range.getClientRects()) if (r.right > owl.left && r.left < owl.right && r.bottom > owl.top && r.top < owl.bottom) covered.push(node.textContent!);
+          }
+          return { covered, left: owl.left, right: owl.right };
+        });
+        expect(covered, `${path} at ${width} px`).toEqual([]);
+        expect(left).toBeGreaterThan(0);
+        expect(right).toBeLessThan(width);
+      }
+    }
+  });
+
+  test('blinks only while it is on the screen', async ({ page }) => {
+    await page.goto('/');
+    await expect.poll(() => states(page)).toEqual(['paused']);
+    await page.locator('[data-owl]').scrollIntoViewIfNeeded();
+    await expect.poll(() => states(page)).toEqual(['running']);
+    const lid = page.locator('.owl-lid').first();
+    const height = () => lid.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).f);
+    expect(await height()).toBeLessThan(-15);
+    await page.locator('[data-owl]').evaluate((owl) => owl.getAnimations({ subtree: true }).forEach((a) => { a.currentTime = 27_000 * 0.08; a.pause(); }));
+    expect(await height()).toBe(0);
+    await page.reload();
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await expect.poll(() => states(page)).toEqual(['paused']);
+  });
+
+  test('keeps still with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.locator('[data-owl]').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    expect(await states(page)).toEqual([]);
+  });
 });
 
 test('the skills lead to the technology map', async ({ page }) => {

@@ -57,6 +57,12 @@ describe('home page', () => {
     expect(container.querySelector('#skills')).not.toHaveTextContent(/earlier|without a role|only on this site/i);
   });
 
+  it('seats an owl on the branch that screen readers do not meet', async () => {
+    const { container } = await renderAt('/');
+    expect(container.querySelectorAll('[data-owl]')).toHaveLength(1);
+    expect(container.querySelector('[data-owl]')).toHaveAttribute('aria-hidden', 'true');
+  });
+
   it('tells the career once, as text in the order of time, and links to the details', async () => {
     const { container, content } = await renderAt('/');
     const stages = [...container.querySelectorAll('#roadmap ol > li')];
