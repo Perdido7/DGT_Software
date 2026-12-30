@@ -162,7 +162,7 @@ export function AnalyticsDashboard({ onUnauthorized }: { onUnauthorized: (status
 }
 
 const sectionLabels: Record<string, string> = {
-  hero: 'Opening', about: 'About', roadmap: 'Career roadmap', work: 'Case studies', practice: 'How I work', contact: 'Contact',
+  hero: 'Opening', skills: 'Skills', roadmap: 'Career roadmap', work: 'Case studies', practice: 'How I work', contact: 'Contact',
   experience: 'Experience in detail', areas: 'Areas of practice', model: 'System model', playground: 'Playground', technology: 'Technology map',
 };
 const scenarioLabels: Record<string, string> = {

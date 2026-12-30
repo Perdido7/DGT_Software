@@ -20,7 +20,7 @@ internal sealed class SampleTraffic(Random random)
         new(10, null, null, null, null, "/", 0.06)
     ];
 
-    private static readonly string[] s_homeSections = ["hero", "about", "roadmap", "work", "practice", "contact"];
+    private static readonly string[] s_homeSections = ["hero", "skills", "roadmap", "work", "practice", "contact"];
 
     private static readonly string[] s_labSections = ["model", "playground", "technology"];
 

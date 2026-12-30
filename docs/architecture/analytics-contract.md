@@ -40,7 +40,7 @@ Sent with `navigator.sendBeacon` (`Content-Type: application/json`), fallback `f
 | type | target |
 | --- | --- |
 | `page_view` | must be null |
-| `section_view` | home page: `hero`, `about`, `roadmap`, `work`, `practice`, `contact`; `/experience`: `experience`, `areas`; `/lab`: `model`, `playground`, `technology` |
+| `section_view` | home page: `hero`, `skills`, `roadmap`, `work`, `practice`, `contact`; `/experience`: `experience`, `areas`; `/lab`: `model`, `playground`, `technology` |
 | `cv_download` | `{premium\|ats}-{en\|pl}-{pdf\|docx\|html}` |
 | `contact_click` | `email` |
 | `link_click` | `linkedin`, `github`, `repository` |

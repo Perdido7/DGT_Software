@@ -11,6 +11,7 @@ public class EventValidatorTests
 
     [Theory]
     [InlineData("page_view", null)]
+    [InlineData("section_view", "skills")]
     [InlineData("section_view", "roadmap")]
     [InlineData("section_view", "model")]
     [InlineData("cv_download", "premium-en-pdf")]
@@ -27,6 +28,7 @@ public class EventValidatorTests
     [InlineData("page_view", "hero")]
     [InlineData("section_view", null)]
     [InlineData("section_view", "footer")]
+    [InlineData("section_view", "about")]
     [InlineData("cv_download", "premium-de-pdf")]
     [InlineData("contact_click", "linkedin")]
     [InlineData("graph_interaction", "node")]

@@ -15,7 +15,7 @@ public static partial class EventValidator
     private static readonly Dictionary<string, string[]> TargetsByType = new()
     {
         [EventTypes.PageView] = [],
-        [EventTypes.SectionView] = ["hero", "about", "roadmap", "work", "practice", "contact", "experience", "areas", "model", "playground", "technology"],
+        [EventTypes.SectionView] = ["hero", "skills", "roadmap", "work", "practice", "contact", "experience", "areas", "model", "playground", "technology"],
         [EventTypes.CvDownload] =
         [
             .. from variant in new[] { "premium", "ats" }
