@@ -24,8 +24,8 @@ const kpis: { key: keyof Totals; label: string; metric?: Metric }[] = [
   { key: 'cvDownloads', label: 'CV downloads' },
   { key: 'contactClicks', label: 'E-mail clicks' },
 ];
-const funnelLabels: Record<string, string> = { landing: 'Home page viewed', experience: 'Experience section reached', cv_download: 'CV downloaded', contact: 'E-mail address used' };
-const contactLabels: Record<string, string> = { email: 'E-mail', linkedin: 'LinkedIn', github: 'GitHub' };
+const funnelLabels: Record<string, string> = { landing: 'Home page viewed', roadmap: 'Career roadmap reached', cv_download: 'CV downloaded', contact: 'E-mail address used' };
+const contactLabels: Record<string, string> = { email: 'E-mail', linkedin: 'LinkedIn', github: 'GitHub', repository: 'Source code' };
 const languageLabels: Record<string, string> = { en: 'English', pl: 'Polish' };
 
 const cvLabel = (key: string) => {
@@ -162,7 +162,8 @@ export function AnalyticsDashboard({ onUnauthorized }: { onUnauthorized: (status
 }
 
 const sectionLabels: Record<string, string> = {
-  hero: 'Opening', about: 'About', technology: 'Technology map', experience: 'Experience', work: 'Case studies', playground: 'Playground', practice: 'Areas of practice', contact: 'Contact',
+  hero: 'Opening', about: 'About', roadmap: 'Career roadmap', work: 'Case studies', practice: 'How I work', contact: 'Contact',
+  experience: 'Experience in detail', areas: 'Areas of practice', model: 'System model', playground: 'Playground', technology: 'Technology map',
 };
 const scenarioLabels: Record<string, string> = {
   'event-driven': 'Event-driven orders', 'circuit-breaker': 'Circuit breaker', 'cache-aside': 'Cache-aside', autoscaling: 'Scale to zero', 'gateway-routing': 'Gateway and canary release',

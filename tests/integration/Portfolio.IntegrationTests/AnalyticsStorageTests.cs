@@ -206,7 +206,7 @@ public sealed class AnalyticsStorageTests(Azurite azurite) : IAsyncLifetime
         Assert.Equal(["today", "last7Days", "last30Days"], summary.GetProperty("quick").EnumerateObject().Select(property => property.Name));
         Assert.Equal("2026-12-01", summary.GetProperty("from").GetString());
         Assert.Equal(
-            ["landing", "experience", "cv_download", "contact"],
+            ["landing", "roadmap", "cv_download", "contact"],
             summary.GetProperty("funnel").EnumerateArray().Select(step => step.GetProperty("step").GetString()!));
     }
 

@@ -14,7 +14,7 @@ public class AnalyticsReportsTests
         new(s_monday, "total", "pageViews", 5),
         new(s_monday, "page", "/", 2),
         new(s_monday, "page", "/recruiter", 3),
-        new(s_monday, "section", "experience", 2),
+        new(s_monday, "section", "roadmap", 2),
         new(s_monday.AddDays(8), "total", "visits", 4),
         new(s_monday.AddDays(8), "total", "cvDownloads", 1),
         new(s_monday.AddDays(8), "total", "contactClicks", 1),
@@ -34,7 +34,7 @@ public class AnalyticsReportsTests
         Assert.Equal(9, summary.Previous.Visits);
         Assert.Equal([new KeyCount("/", 8), new KeyCount("/recruiter", 3)], summary.Pages);
         Assert.Equal(
-            [new FunnelStep("landing", 8), new("experience", 2), new("cv_download", 1), new("contact", 1)],
+            [new FunnelStep("landing", 8), new("roadmap", 2), new("cv_download", 1), new("contact", 1)],
             summary.Funnel);
     }
 

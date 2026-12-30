@@ -40,14 +40,14 @@ Sent with `navigator.sendBeacon` (`Content-Type: application/json`), fallback `f
 | type | target |
 | --- | --- |
 | `page_view` | must be null |
-| `section_view` | `hero`, `about`, `technology`, `experience`, `work`, `playground`, `practice`, `contact` |
+| `section_view` | home page: `hero`, `about`, `roadmap`, `work`, `practice`, `contact`; `/experience`: `experience`, `areas`; `/lab`: `model`, `playground`, `technology` |
 | `cv_download` | `{premium\|ats}-{en\|pl}-{pdf\|docx\|html}` |
 | `contact_click` | `email` |
-| `link_click` | `linkedin`, `github` |
+| `link_click` | `linkedin`, `github`, `repository` |
 | `playground_interaction` | `event-driven`, `circuit-breaker`, `cache-aside`, `autoscaling`, `gateway-routing` |
 | `graph_interaction` | must be null |
 
-- `path` allowlist (language prefix removed by the client, language goes to `lang`): `/`, `/recruiter`, `/privacy`, `/work/smartiq-migration`, `/work/retail-planogram`, `/work/mach-commerce`, `/work/endpoint-security`, `/work/this-platform`. The server keeps this list in configuration.
+- `path` allowlist (language prefix removed by the client, language goes to `lang`): `/`, `/experience`, `/lab`, `/recruiter`, `/privacy`, `/work/smartiq-migration`, `/work/retail-planogram`, `/work/mach-commerce`, `/work/endpoint-security`, `/work/this-platform`. The server keeps this list in configuration.
 - `lang`: `en` or `pl`.
 - `source`, `medium`, `campaign`: optional, lower-cased, `^[a-z0-9][a-z0-9_-]{0,39}$`. An invalid value is dropped (the event is kept). Attribution is kept in memory by the page and repeated on every event of that visit.
 - `referrer`: optional host name only. The server lower-cases it, strips `www.`, validates it as a DNS name and drops anything else. Never a URL.
@@ -77,13 +77,13 @@ Common query: `from`, `to` as `YYYY-MM-DD`, inclusive, UTC, default the last 30 
   "previous": { "...": "same shape, for the equally long period before `from`" },
   "quick": { "today": 0, "last7Days": 0, "last30Days": 0 },
   "pages": [{ "key": "/", "count": 0 }],
-  "sections": [{ "key": "experience", "count": 0 }],
+  "sections": [{ "key": "roadmap", "count": 0 }],
   "cvDownloads": [{ "key": "premium-en-pdf", "count": 0 }],
   "contacts": [{ "key": "email", "count": 0 }, { "key": "linkedin", "count": 0 }],
   "playground": [{ "key": "event-driven", "count": 0 }],
   "languages": [{ "key": "en", "count": 0 }],
   "funnel": [
-    { "step": "landing", "count": 0 }, { "step": "experience", "count": 0 },
+    { "step": "landing", "count": 0 }, { "step": "roadmap", "count": 0 },
     { "step": "cv_download", "count": 0 }, { "step": "contact", "count": 0 }
   ]
 }

@@ -11,11 +11,13 @@ public class EventValidatorTests
 
     [Theory]
     [InlineData("page_view", null)]
-    [InlineData("section_view", "experience")]
+    [InlineData("section_view", "roadmap")]
+    [InlineData("section_view", "model")]
     [InlineData("cv_download", "premium-en-pdf")]
     [InlineData("cv_download", "ats-pl-docx")]
     [InlineData("contact_click", "email")]
     [InlineData("link_click", "github")]
+    [InlineData("link_click", "repository")]
     [InlineData("playground_interaction", "cache-aside")]
     [InlineData("graph_interaction", null)]
     public void Accepts_known_type_and_target(string type, string? target) =>

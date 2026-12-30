@@ -80,7 +80,7 @@ public static class AnalyticsReports
             Funnel:
             [
                 new("landing", totals.LandingViews),
-                new("experience", sections.FirstOrDefault(section => section.Key == "experience")?.Count ?? 0),
+                new("roadmap", sections.FirstOrDefault(section => section.Key == "roadmap")?.Count ?? 0),
                 new("cv_download", totals.CvDownloads),
                 new("contact", totals.ContactClicks)
             ]);

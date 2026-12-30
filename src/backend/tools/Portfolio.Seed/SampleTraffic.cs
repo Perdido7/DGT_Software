@@ -20,8 +20,9 @@ internal sealed class SampleTraffic(Random random)
         new(10, null, null, null, null, "/", 0.06)
     ];
 
-    private static readonly string[] s_sections =
-        ["hero", "about", "technology", "experience", "work", "playground", "practice", "contact"];
+    private static readonly string[] s_homeSections = ["hero", "about", "roadmap", "work", "practice", "contact"];
+
+    private static readonly string[] s_labSections = ["model", "playground", "technology"];
 
     private static readonly string[] s_projects =
         ["smartiq-migration", "retail-planogram", "mach-commerce", "endpoint-security", "this-platform"];
@@ -48,19 +49,28 @@ internal sealed class SampleTraffic(Random random)
 
         if (channel.StartPath == "/")
         {
-            foreach (var section in s_sections.Take(random.Next(1, s_sections.Length + 1)))
+            ReadSections("/", s_homeSections);
+        }
+
+        if (Chance(0.3))
+        {
+            Add(EventTypes.PageView, "/experience");
+            ReadSections("/experience", ["experience", "areas"]);
+        }
+
+        if (Chance(0.28))
+        {
+            Add(EventTypes.PageView, "/lab");
+            ReadSections("/lab", s_labSections);
+
+            if (Chance(0.6))
             {
-                Add(EventTypes.SectionView, "/", section);
+                Add(EventTypes.GraphInteraction, "/lab");
             }
 
-            if (Chance(0.25))
+            if (Chance(0.5))
             {
-                Add(EventTypes.PlaygroundInteraction, "/", Pick(s_scenarios));
-            }
-
-            if (Chance(0.18))
-            {
-                Add(EventTypes.GraphInteraction, "/");
+                Add(EventTypes.PlaygroundInteraction, "/lab", Pick(s_scenarios));
             }
         }
 
@@ -83,10 +93,18 @@ internal sealed class SampleTraffic(Random random)
 
         if (Chance(0.12))
         {
-            Add(EventTypes.LinkClick, channel.StartPath, Chance(0.6) ? "linkedin" : "github");
+            Add(EventTypes.LinkClick, channel.StartPath, Pick(["linkedin", "linkedin", "github", "repository"]));
         }
 
         return events;
+
+        void ReadSections(string path, string[] sections)
+        {
+            foreach (var section in sections.Take(random.Next(1, sections.Length + 1)))
+            {
+                Add(EventTypes.SectionView, path, section);
+            }
+        }
 
         void Add(string type, string path, string? target = null, bool visit = false) => events.Add(new AnalyticsEvent(
             Guid.NewGuid(), type, path, lang, visit, target, channel.Source, channel.Medium, channel.Campaign, channel.Referrer));

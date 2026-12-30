@@ -15,7 +15,7 @@ public static partial class EventValidator
     private static readonly Dictionary<string, string[]> TargetsByType = new()
     {
         [EventTypes.PageView] = [],
-        [EventTypes.SectionView] = ["hero", "about", "technology", "experience", "work", "playground", "practice", "contact"],
+        [EventTypes.SectionView] = ["hero", "about", "roadmap", "work", "practice", "contact", "experience", "areas", "model", "playground", "technology"],
         [EventTypes.CvDownload] =
         [
             .. from variant in new[] { "premium", "ats" }
@@ -24,7 +24,7 @@ public static partial class EventValidator
                select $"{variant}-{language}-{format}"
         ],
         [EventTypes.ContactClick] = ["email"],
-        [EventTypes.LinkClick] = ["linkedin", "github"],
+        [EventTypes.LinkClick] = ["linkedin", "github", "repository"],
         [EventTypes.PlaygroundInteraction] = ["event-driven", "circuit-breaker", "cache-aside", "autoscaling", "gateway-routing"],
         [EventTypes.GraphInteraction] = []
     };
