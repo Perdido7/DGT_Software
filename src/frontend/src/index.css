@@ -48,8 +48,10 @@
   --blade-shadow: oklch(0.45 0.1 151);
   --blade-rib: oklch(0.38 0.085 153);
   --blade-text: oklch(0.99 0.01 150);
-  --autumn: oklch(0.66 0.145 58);
-  --autumn-rib: oklch(0.45 0.1 45);
+  --twig: oklch(0.56 0.05 62);
+  --leaflet: oklch(0.55 0.125 147);
+  --leaflet-rib: oklch(0.8 0.1 140);
+  --bud: oklch(0.6 0.03 150);
 
   --request: oklch(0.5 0.1 222);
   --event: oklch(0.5 0.19 292);
@@ -102,8 +104,10 @@
   --blade-shadow: oklch(0.42 0.09 152);
   --blade-rib: oklch(0.33 0.07 155);
   --blade-text: oklch(0.97 0.015 150);
-  --autumn: oklch(0.75 0.135 65);
-  --autumn-rib: oklch(0.42 0.09 45);
+  --twig: oklch(0.52 0.045 62);
+  --leaflet: oklch(0.72 0.145 143);
+  --leaflet-rib: oklch(0.42 0.09 150);
+  --bud: oklch(0.55 0.03 160);
 
   --request: oklch(0.82 0.115 210);
   --event: oklch(0.74 0.14 293);

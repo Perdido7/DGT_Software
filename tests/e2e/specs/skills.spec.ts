@@ -6,7 +6,7 @@ for (const path of ['/', '/pl']) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
-      const outside = await page.locator('#skills li h3').evaluateAll((titles) =>
+      const outside = await page.locator('#skills h3').evaluateAll((titles) =>
         titles.flatMap((title) => {
           const blade = title.querySelector<SVGPathElement>('[data-blade]')!;
           const toLeaf = blade.getScreenCTM()!.inverse();
@@ -28,7 +28,7 @@ for (const theme of ['dark', 'light'] as const) {
   test(`the titles on the leaves have enough contrast, ${theme}`, async ({ page }) => {
     await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
     await page.goto('/');
-    const ratios = await page.locator('#skills li h3').first().evaluate((title) => {
+    const ratios = await page.locator('#skills h3').first().evaluate((title) => {
       const pen = document.createElement('canvas').getContext('2d')!;
       const luminance = (color: string) => {
         pen.fillStyle = color;
@@ -52,6 +52,19 @@ test('the first screen names the main skills', async ({ page, isMobile }) => {
   }
 });
 
+test('every twig shows as many grown leaflets as its text says', async ({ page }) => {
+  await page.goto('/');
+  const wrong = await page.locator('#skills li:not(:has(h3))').evaluateAll((lines) =>
+    lines.flatMap((line) => {
+      const twig = document.querySelector(line.querySelector('use')!.getAttribute('href')!)!;
+      const said = Number(/level (\d) of 5/.exec(line.textContent!)![1]);
+      const [grown, buds] = [twig.querySelectorAll('[fill="var(--leaflet)"]').length, twig.querySelectorAll('[stroke="var(--bud)"]').length];
+      return grown === said && grown + buds === 5 ? [] : [line.textContent];
+    }),
+  );
+  expect(wrong).toEqual([]);
+});
+
 test('the skills lead to the technology map', async ({ page }) => {
   await page.goto('/pl');
   const link = page.locator('#skills').getByRole('link');
@@ -65,9 +78,10 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('the skills are complete', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#skills li')).toHaveCount(8);
-    await expect(page.locator('#skills')).toContainText('Earlier: Angular, Polymer 2');
-    await expect(page.locator('#skills')).toContainText('Fluently, for about two years: Cursor, GitHub Copilot, Claude');
+    await expect(page.locator('#skills h3')).toHaveCount(8);
+    await expect(page.locator('#skills li', { hasText: '.NET, level 4 of 5' }).last()).toBeVisible();
+    await expect(page.locator('#skills li', { hasText: 'React, level 3 of 5' }).last()).toBeVisible();
+    await expect(page.locator('[data-owl]')).toBeVisible();
     await expect(page.locator('#skills h3', { hasText: 'DevOps' })).toBeVisible();
   });
 });

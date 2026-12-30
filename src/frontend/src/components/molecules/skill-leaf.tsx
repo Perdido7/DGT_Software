@@ -40,7 +40,7 @@ export function SkillLeaf({ index, title }: { index: number; title: string }) {
   const piece = pieces[mirrored ? COLUMNS - 1 - column : column]!;
   const y = mirrored ? branchAt(COLUMNS - 1 - column, 1 - share) : branchAt(column, share);
   return (
-    <div style={{ '--bottom': `${drawing.bottom}px` } as CSSProperties} className="relative h-[calc(var(--bottom)+1.75rem)] sm:max-lg:h-[calc(var(--bottom)+0.75rem)] lg:h-44">
+    <div style={{ '--bottom': `${drawing.bottom}px` } as CSSProperties} className="relative h-[calc(var(--bottom)+1.4rem)] sm:max-lg:h-[calc(var(--bottom)+0.75rem)] lg:h-44">
       <svg
         viewBox={`0 0 100 ${BRANCH_HEIGHT}`}
         preserveAspectRatio="none"

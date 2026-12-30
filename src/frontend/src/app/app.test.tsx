@@ -27,23 +27,34 @@ describe('home page', () => {
     expect([...container.querySelectorAll('main section')].map((s) => s.id)).toEqual(['hero', 'skills', 'roadmap', 'work', 'practice', 'contact']);
   });
 
-  it.each(['/', '/pl'])('shows every technology of %s once, and says which ones do not come from a recent role', async (path) => {
-    const { container, ui, content } = await renderAt(path);
-    const leaves = [...container.querySelectorAll('#skills li')];
+  it.each([
+    ['/', 'level 3 of 5'],
+    ['/pl', 'poziom 3 z 5'],
+  ])('shows every technology of %s with its level in words, the highest first', async (path, level) => {
+    const { container, content } = await renderAt(path);
+    const leaves = [...container.querySelectorAll('#skills div > ul > li')].filter((li) => li.querySelector('h3'));
     expect(leaves.map((l) => l.querySelector('h3')!.textContent)).toEqual(content.profile.competencies.map((c) => c.title));
-    const shown = { recent: [] as string[], earlier: [] as string[], declared: [] as string[], 'this-site': [] as string[] };
-    for (const [i, leaf] of leaves.entries()) {
-      const labels = { ...ui.skills.groups, declared: content.profile.competencies[i]!.declared ?? ui.skills.groups.declared };
-      for (const line of leaf.querySelectorAll('p')) {
-        const names = line.querySelector('span');
-        const label = names && line.textContent!.replace(names.textContent!, '');
-        const usage = names ? (Object.keys(labels) as (keyof typeof labels)[]).find((key) => label === `${labels[key]}: `)! : 'recent';
-        shown[usage].push(...(names ?? line).textContent!.split(', '));
-      }
+
+    const lines = leaves.map((leaf) => [...leaf.querySelectorAll('li')].map((li) => li.textContent!));
+    expect(lines.flat()).toContain(`React, ${level}`);
+    for (const area of lines) {
+      const levels = area.map((line) => Number(/(\d) \S+ 5$/.exec(line)![1]));
+      expect(levels).toEqual([...levels].sort((a, b) => b - a));
     }
-    for (const [usage, names] of Object.entries(shown)) {
-      expect(names.sort()).toEqual(content.technologies.items.filter((t) => t.usage === usage).map((t) => t.label).sort());
+    for (const t of content.technologies.items) {
+      const shown = lines.flat().filter((line) => line.startsWith(`${t.label}, `));
+      expect(shown.length, t.id).toBe(t.level === null ? 0 : 1);
     }
+  });
+
+  it('names practices without a level, and leaves out what only this site uses', async () => {
+    const { container, content } = await renderAt('/');
+    const text = container.querySelector('#skills')!.textContent!.toLowerCase();
+    for (const t of content.technologies.items) {
+      if (t.practice) expect(text).toContain(t.label.toLowerCase());
+      if (t.evidence === 'this-site') expect(text).not.toContain(t.label.toLowerCase());
+    }
+    expect(container.querySelector('#skills')).not.toHaveTextContent(/earlier|without a role|only on this site/i);
   });
 
   it('tells the career once, as text in the order of time, and links to the details', async () => {
@@ -145,12 +156,11 @@ describe('language switch', () => {
 
 describe('recruiter page', () => {
   it('groups the skills like the home page and leaves out what only this site uses', async () => {
-    const { ui, content } = await renderAt('/recruiter');
+    const { content } = await renderAt('/recruiter');
     for (const area of content.profile.competencies) {
       const list = screen.getByText(area.title, { selector: 'dt' }).nextElementSibling!;
-      expect(list).not.toHaveTextContent(ui.skills.groups['this-site']);
       for (const t of content.technologies.items.filter((x) => area.technologies.includes(x.id))) {
-        if (t.usage !== 'this-site') expect(list).toHaveTextContent(t.label);
+        expect(list.textContent!.split(', ').includes(t.label)).toBe(t.evidence !== 'this-site');
       }
     }
   });

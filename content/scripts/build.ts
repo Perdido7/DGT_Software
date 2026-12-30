@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
+import { levelOf, yearsIn, type Level } from '../schema/levels.ts';
 import { compareMessages, typeOf } from '../schema/messages.ts';
 import { contentSchema, locales, type Locale, type PublicContent, type SourceContent, type Usage } from '../schema/index.ts';
 
@@ -59,6 +60,18 @@ function usageOf({ id, evidence }: SourceContent['technologies']['items'][number
   return positions.some((p) => p.technologies.includes(id) && p.start >= technologies.recentSince) ? 'recent' : 'earlier';
 }
 
+/** Years with a technology: as stated by the owner, or the time in roles that name it. */
+export function yearsOf({ id, stated }: SourceContent['technologies']['items'][number], { positions }: SourceContent): number {
+  return stated?.years ?? yearsIn(positions.filter((p) => p.technologies.includes(id)), new Date().toISOString().slice(0, 7));
+}
+
+/** Practices have no level. A technology that only this site uses has none either. */
+function publicLevel(t: SourceContent['technologies']['items'][number], source: SourceContent): Level | null {
+  return t.practice || t.evidence === 'this-site' ? null : levelOf(yearsOf(t, source));
+}
+
+const withoutStated = ({ stated: _, ...rest }: SourceContent['technologies']['items'][number]) => rest;
+
 export function toPublic(source: SourceContent, locale: Locale): PublicContent {
   const disclose = source.profile.publication.discloseClientNames;
   const { publication: _, ...profile } = source.profile;
@@ -80,7 +93,8 @@ export function toPublic(source: SourceContent, locale: Locale): PublicContent {
       technologies: {
         ...source.technologies,
         items: source.technologies.items.map((t) => ({
-          ...t,
+          ...withoutStated(t),
+          level: publicLevel(t, source),
           positions: source.positions.filter((p) => p.technologies.includes(t.id)).map((p) => p.id),
           projects: source.projects.filter((p) => p.technologies.includes(t.id)).map((p) => p.id),
           usage: usageOf(t, source),

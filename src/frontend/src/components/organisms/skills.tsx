@@ -3,8 +3,10 @@ import { Link } from 'react-router';
 
 import { useBundle, useHref } from '@/app/bundle';
 import { Section } from '@/components/atoms/section';
+import { TwigSprites } from '@/components/atoms/twig';
 import { SkillLeaf } from '@/components/molecules/skill-leaf';
-import { TechnologyGroups } from '@/components/molecules/technology-groups';
+import { SkillList } from '@/components/molecules/skill-list';
+import { skillAreas } from '@/lib/skills';
 import { cn } from '@/lib/utils';
 
 /** On a narrow screen the branch grows down along the list and gets thinner. */
@@ -22,24 +24,26 @@ function Stem({ index, last }: { index: number; last: boolean }) {
   );
 }
 
-/** What I can do: a branch with one large leaf per area. The technologies are plain text below their leaf. */
+/** What I can do: a branch with one large leaf per area. Below their leaf stand the technologies, each with a twig that shows its level. */
 export function Skills() {
   const { ui, content } = useBundle();
   const href = useHref();
   const t = ui.skills;
-  const { recentSince } = content.technologies;
   return (
-    <Section id="skills" title={t.title} intro={t.intro({ year: recentSince.slice(0, 4) })} className="overflow-clip border-t">
-      <ul className="lg:grid lg:grid-cols-4 lg:gap-y-8">
-        {content.profile.competencies.map((area, i, list) => (
-          <li key={area.id} className="relative max-lg:pb-9 sm:max-lg:grid sm:max-lg:grid-cols-[17rem_1fr] sm:max-lg:items-center">
-            <Stem index={i} last={i === list.length - 1} />
-            <SkillLeaf index={i} title={area.title} />
-            <TechnologyGroups area={area} className="max-lg:pl-9 lg:pr-6" />
-          </li>
-        ))}
-      </ul>
-      <Link to={href('/lab#technology')} className="link mt-12 inline-flex items-center gap-1.5 font-medium">
+    <Section id="skills" title={t.title} intro={t.intro} className="overflow-clip border-t">
+      <TwigSprites />
+      <div className="relative">
+        <ul className="lg:grid lg:grid-cols-4 lg:gap-y-8">
+          {skillAreas(content).map((area, i, list) => (
+            <li key={area.id} className="relative max-lg:pb-6 sm:max-lg:grid sm:max-lg:grid-cols-[17rem_1fr] sm:max-lg:items-center">
+              <Stem index={i} last={i === list.length - 1} />
+              <SkillLeaf index={i} title={area.title} />
+              <SkillList area={area} className="max-lg:pl-8 lg:pr-4" />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Link to={href('/lab#technology')} className="link mt-6 lg:mt-12 inline-flex items-center gap-1.5 font-medium">
         {t.map}
         <ArrowRightIcon className="size-4" aria-hidden="true" />
       </Link>

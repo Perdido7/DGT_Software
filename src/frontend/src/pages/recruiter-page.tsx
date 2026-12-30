@@ -5,9 +5,9 @@ import { CvTable } from '@/components/molecules/cv-table';
 import { Portrait } from '@/components/atoms/portrait';
 import { CvMenu } from '@/components/molecules/cv-menu';
 import { ProfileLinks } from '@/components/molecules/profile-links';
-import { TechnologyGroups } from '@/components/molecules/technology-groups';
 import { analytics } from '@/lib/analytics';
 import { formatPeriod } from '@/lib/format';
+import { skillAreas } from '@/lib/skills';
 
 export function RecruiterPage() {
   const { ui, content, locale } = useBundle();
@@ -48,12 +48,10 @@ export function RecruiterPage() {
           </Block>
           <Block title={t.skills}>
             <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-[11rem_1fr]">
-              {profile.competencies.map((c) => (
-                <div key={c.id} className="contents">
-                  <dt className="font-semibold">{c.title}</dt>
-                  <dd className="max-sm:-mt-3">
-                    <TechnologyGroups area={c} without={['this-site']} />
-                  </dd>
+              {skillAreas(content).map((area) => (
+                <div key={area.id} className="contents">
+                  <dt className="font-semibold">{area.title}</dt>
+                  <dd className="text-muted-foreground max-sm:-mt-3">{[...area.leveled, ...area.practices].map((x) => x.label).join(', ')}</dd>
                 </div>
               ))}
             </dl>

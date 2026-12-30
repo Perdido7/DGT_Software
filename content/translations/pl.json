@@ -49,12 +49,9 @@
   },
   "skills": {
     "title": "Co potrafię",
-    "intro": "Jeden liść to jeden obszar, a pod nim technologie z mojej pracy od {year} roku. Starsze i te bez roli w CV mają dopisek.",
-    "groups": {
-      "earlier": "Wcześniej",
-      "declared": "W CV, bez opisanej roli",
-      "this-site": "Tylko na tej stronie"
-    },
+    "intro": "Jeden liść to jeden obszar. Im więcej listków na gałązce, tym dłużej pracuję z technologią. Pełna gałązka to co najmniej 10 lat.",
+    "level": "poziom {level} z 5",
+    "also": "Także",
     "map": "Zobacz na mapie, gdzie czego używałem"
   },
   "experience": {

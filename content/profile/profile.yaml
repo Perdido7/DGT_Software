@@ -118,9 +118,8 @@ achievements:
     positions: [intive-senior]
 
 # The areas of the skills section and of the CVs. Every technology belongs to exactly one of them.
-# The order inside an area is the order of display. Whether it is recent, earlier, declared or used only on this site
-# is not written here: it follows from the positions and from `evidence` and `recentSince` in technologies.yaml.
-# `minor` is left out of the Premium CV, which has to fit on two pages. The site and the ATS CV show everything.
+# The CVs keep the order inside an area; the site puts the highest level first. The level follows from the positions,
+# see technologies.yaml. `minor` is left out of the Premium CV, which has to fit on two pages.
 competencies:
   - id: backend
     title: { en: ".NET and backend", pl: ".NET i backend" }
@@ -150,8 +149,6 @@ competencies:
     minor: [endpoint-security]
   - id: ai
     title: { en: "AI tools", pl: "Narzędzia AI" }
-    # Replaces the label of declared technologies in this area.
-    declared: { en: "Fluently, for about two years", pl: "Biegle od około dwóch lat" }
     technologies: [cursor, github-copilot, claude]
 
 education:

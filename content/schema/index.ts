@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { Level } from './levels.ts';
 
 export const locales = ['en', 'pl'] as const;
 export type Locale = (typeof locales)[number];
@@ -10,7 +11,7 @@ const httpsUrl = z.url({ protocol: /^https$/ });
 
 export const profileTags = ['backend', 'cloud', 'devops', 'architecture', 'fullstack'] as const;
 export const evidenceLevels = ['commercial', 'declared', 'this-site'] as const;
-/** How a technology may be presented: in a role since `recentSince`, only in older roles, or without a role behind it. */
+/** Where a technology comes from: a role since `recentSince`, only older roles, or no role. The CVs mark the older ones. */
 export type Usage = 'recent' | 'earlier' | 'declared' | 'this-site';
 export const treeParts = ['roots', 'trunk', 'branch', 'crown'] as const;
 export const nodeKinds = [
@@ -38,7 +39,7 @@ const profile = z.strictObject({
   summary: z.strictObject({ brief: text, cv: z.array(text), direction: text }),
   targetRoles: z.array(z.string()),
   achievements: z.array(z.strictObject({ id: slug, title: text, text, positions: z.array(slug).min(1) })),
-  competencies: z.array(z.strictObject({ id: slug, title: text, declared: text.optional(), technologies: z.array(slug).min(1), minor: z.array(slug).optional() })),
+  competencies: z.array(z.strictObject({ id: slug, title: text, technologies: z.array(slug).min(1), minor: z.array(slug).optional() })),
   education: z.array(z.strictObject({ degree: text, field: text, school: text, start: month, end: month })),
   courses: z.array(z.strictObject({ title: text, date: month })),
   languages: z.array(z.strictObject({ name: text, level: text })),
@@ -61,11 +62,14 @@ const practice = z.strictObject({
   areas: z.array(z.strictObject({ id: slug, title: text, text, basis: text })),
 });
 
+/** Years of work as the owner gave them. They replace the years computed from the roles. */
+const stated = z.strictObject({ years: z.number().min(0).max(40), source: z.string().min(1) });
+
 const technologies = z.strictObject({
   recentSince: month,
   domains: z.array(z.strictObject({ id: slug, title: text })),
   items: z.array(
-    z.strictObject({ id: slug, label: text, domain: slug, evidence: z.enum(evidenceLevels), note: text }),
+    z.strictObject({ id: slug, label: text, domain: slug, evidence: z.enum(evidenceLevels), practice: z.literal(true).optional(), stated: stated.optional(), note: text }),
   ),
   relations: z.array(z.tuple([slug, slug])),
 });
@@ -183,6 +187,8 @@ export const contentSchema = z
       if (t.evidence !== 'commercial' && usedCommercially.has(t.id)) fail(`${t.id} is used in a position but not marked commercial`);
     }
 
+    for (const t of c.technologies.items) if (t.evidence === 'this-site' && t.stated) fail(`${t.id} has stated years, so its evidence is at least declared`);
+
     let previous = '';
     for (const s of c.roadmap.stages) {
       checkTech(`stage ${s.id}`, s.technologies);
@@ -225,7 +231,7 @@ type WithoutClientSecrets<P> = Omit<P, 'client' | 'engagements'> & {
 type R = Resolved<SourceContent>;
 export type Position = WithoutClientSecrets<R['positions'][number]>;
 export type Project = R['projects'][number];
-export type Technology = R['technologies']['items'][number] & { positions: string[]; projects: string[]; usage: Usage };
+export type Technology = R['technologies']['items'][number] & { positions: string[]; projects: string[]; usage: Usage; level: Level | null };
 export type Diagram = Project['diagram'];
 export type Stage = Omit<R['roadmap']['stages'][number], 'source'> & { positions: string[]; period: { start: string; end: string | null } | null };
 export type NodeKind = (typeof nodeKinds)[number];

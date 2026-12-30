@@ -6,6 +6,7 @@
   "exports": {
     ".": "./schema/index.ts",
     "./build": "./scripts/build.ts",
+    "./levels": "./schema/levels.ts",
     "./messages": "./schema/messages.ts",
     "./ui": "./dist/messages.ts",
     "./en.json": "./dist/en.json",

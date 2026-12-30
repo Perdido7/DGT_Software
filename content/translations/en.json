@@ -49,12 +49,9 @@
   },
   "skills": {
     "title": "What I can do",
-    "intro": "One leaf is one area. Below it are the technologies from my work since {year}. Older ones, and those without a role in my CV, are marked.",
-    "groups": {
-      "earlier": "Earlier",
-      "declared": "In my CV, without a role",
-      "this-site": "Only on this site"
-    },
+    "intro": "One leaf is one area. The more leaflets on a twig, the longer I have worked with the technology. A full twig means at least 10 years.",
+    "level": "level {level} of 5",
+    "also": "Also",
     "map": "See on the map where I used what"
   },
   "experience": {
