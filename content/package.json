@@ -1,0 +1,19 @@
+{
+  "name": "@portfolio/content",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./schema/index.ts",
+    "./build": "./scripts/build.ts",
+    "./en.json": "./dist/en.json",
+    "./pl.json": "./dist/pl.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

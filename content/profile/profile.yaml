@@ -1,0 +1,190 @@
+# Canonical public profile. Every CV format and every website page is generated from content/**.
+# A value written as { en, pl } is translated; a plain string is language-neutral.
+# Phone number, photo and other personal data are intentionally NOT here: see MISSING_INFORMATION.md.
+
+identity:
+  fullName: Dawid Jałoszyński
+  headline:
+    en: Senior Software Engineer
+    pl: Senior Software Engineer
+  positioning:
+    - { en: ".NET & Cloud", pl: ".NET i chmura" }
+    - { en: "Distributed Systems", pl: "Systemy rozproszone" }
+    - { en: "Software Architecture", pl: "Architektura oprogramowania" }
+    - { en: "AI Integration", pl: "Integracja AI" }
+
+publication:
+  # true  = client names appear as they do in the source CV
+  # false = every client and engagement name is replaced by its generic description
+  discloseClientNames: true
+
+contact:
+  email: dawid.jaloszynski1@gmail.com
+  linkedin: https://www.linkedin.com/in/dawidjaloszynski
+  github: null
+  # Public portfolio URL, printed on the CVs once the site has an address.
+  site: null
+
+# null = nothing is claimed anywhere. Set { en, pl } only after the owner confirms it.
+availability: null
+
+cooperation:
+  - { en: "B2B contract", pl: "Kontrakt B2B" }
+  - { en: "Remote, international teams", pl: "Zdalnie, zespoły międzynarodowe" }
+
+valueProposition:
+  en: I design, build and run .NET systems in the cloud, and I stay responsible for them after release.
+  pl: Projektuję, buduję i utrzymuję systemy .NET w chmurze. Odpowiadam za nie także po wdrożeniu.
+
+experienceLabel:
+  en: Over 10 years of commercial experience
+  pl: Ponad 10 lat komercyjnego doświadczenia
+
+summary:
+  brief:
+    en: >-
+      Senior engineer with over 10 years of commercial experience in .NET and distributed systems. Covers the
+      whole path from architecture and implementation to Kubernetes operations, Terraform and CI/CD. Has worked
+      remotely with teams in Europe, the United States and APAC.
+    pl: >-
+      Senior Software Engineer z ponad 10-letnim komercyjnym doświadczeniem w .NET i systemach rozproszonych.
+      Prowadzi rozwiązanie przez całą drogę: od architektury i implementacji po utrzymanie Kubernetesa, Terraform
+      i CI/CD. Pracował zdalnie z zespołami z Europy, USA i regionu APAC.
+  cv:
+    - en: >-
+        Senior Software Engineer with over 10 years of commercial experience designing, building and operating
+        distributed systems. Strong .NET backend background combined with hands-on responsibility for cloud
+        infrastructure, CI/CD and production operations on Microsoft Azure and Google Cloud.
+      pl: >-
+        Senior Software Engineer z ponad 10-letnim komercyjnym doświadczeniem w projektowaniu, budowie i utrzymaniu
+        systemów rozproszonych. Łączy mocne zaplecze backendowe w .NET z praktyczną odpowiedzialnością za
+        infrastrukturę chmurową, CI/CD i środowiska produkcyjne w Microsoft Azure i Google Cloud.
+    - en: >-
+        Has moved legacy systems to service-oriented platforms, delivered enterprise integrations over REST, SOAP
+        and webhooks, and operated Kubernetes-based production environments. Works in distributed international
+        teams alongside architects, platform teams and product stakeholders.
+      pl: >-
+        Przenosił starsze systemy na platformy usługowe, dostarczał integracje enterprise oparte na REST, SOAP
+        i webhookach oraz utrzymywał produkcyjne środowiska Kubernetes. Pracuje w rozproszonych, międzynarodowych
+        zespołach z architektami, zespołami platformowymi i interesariuszami produktu.
+  direction:
+    en: >-
+      Growing towards Software Architect and Technical Lead roles. AI integration is a current area of practice and
+      interest, not a claimed specialization.
+    pl: >-
+      Rozwija się w kierunku ról Software Architect i Technical Lead. Integracja AI to obszar bieżącej praktyki
+      i zainteresowań, a nie deklarowana specjalizacja.
+
+targetRoles:
+  - Senior Software Engineer
+  - Senior .NET Developer
+  - Senior Backend Engineer
+  - Senior Full Stack Engineer
+  - Cloud Software Engineer
+  - Technical Lead
+  - Software Architect
+
+# Outcomes traceable to a sentence in the source CV.
+achievements:
+  - id: migration
+    title: { en: "SmartIQ to services in a four-month contract", pl: "Z SmartIQ do usług w ramach czteromiesięcznego kontraktu" }
+    text:
+      en: Designed and executed the migration of a SmartIQ-based solution to a service-oriented architecture, including the production rollout.
+      pl: Zaprojektował i przeprowadził migrację rozwiązania opartego na SmartIQ do architektury usługowej, łącznie z wdrożeniem produkcyjnym.
+    positions: [smart-communications]
+  - id: coverage
+    title: { en: "About 90% test coverage", pl: "Około 90% pokrycia testami" }
+    text:
+      en: Kept unit and integration coverage at about 90% on production microservices, checked with Stryker mutation testing.
+      pl: Utrzymywał około 90% pokrycia testami jednostkowymi i integracyjnymi w mikroserwisach produkcyjnych, weryfikując je testami mutacyjnymi Stryker.
+    positions: [link-group]
+  - id: multicloud
+    title: { en: "Two clouds, one delivery model", pl: "Dwie chmury, jeden model dostarczania" }
+    text:
+      en: Operated Kubernetes clusters and managed environments in both Azure and Google Cloud while developing the .NET services that ran there.
+      pl: Utrzymywał klastry Kubernetes i środowiska w Azure oraz Google Cloud, równolegle rozwijając działające na nich usługi .NET.
+    positions: [link-group]
+  - id: polyglot
+    title: { en: "Services in three languages", pl: "Usługi w trzech językach" }
+    text:
+      en: Delivered features across .NET, Python 3 and Java 11 services for endpoint-security products with teams in the USA, Canada and India.
+      pl: Dostarczał funkcje w usługach .NET, Python 3 i Java 11 dla produktów endpoint security, z zespołami z USA, Kanady i Indii.
+    positions: [intive-senior]
+
+competencies:
+  - id: backend
+    title: { en: "Backend engineering", pl: "Inżynieria backendu" }
+    text:
+      en: .NET services and APIs from data model to production, including older WCF and ASP.NET MVC systems that still matter to the business.
+      pl: Usługi i API w .NET od modelu danych po produkcję, także starsze systemy WCF i ASP.NET MVC, które wciąż są ważne dla biznesu.
+    technologies: [dotnet, csharp, aspnet-core, aspnet-mvc, wcf, python, java]
+  - id: cloud
+    title: { en: "Cloud and platform", pl: "Chmura i platforma" }
+    text:
+      en: Environments in Azure and Google Cloud, Kubernetes operations and infrastructure described in Terraform.
+      pl: Środowiska w Azure i Google Cloud, utrzymanie Kubernetesa i infrastruktura opisana w Terraform.
+    technologies: [azure, gcp, aws, kubernetes, terraform]
+  - id: delivery
+    title: { en: "Delivery and DevOps", pl: "Dostarczanie i DevOps" }
+    text:
+      en: CI/CD with GitHub Actions and Jenkins, trunk-based delivery, release planning and production support.
+      pl: CI/CD w GitHub Actions i Jenkins, trunk-based development, planowanie wydań i wsparcie produkcji.
+    technologies: [github-actions, jenkins, trunk-based]
+  - id: integration
+    title: { en: "Enterprise integration", pl: "Integracje enterprise" }
+    text:
+      en: REST, SOAP and webhook integrations with enterprise message standards and Okta-based access control.
+      pl: Integracje REST, SOAP i webhooki zgodne z korporacyjnymi standardami komunikatów, z kontrolą dostępu przez Okta.
+    technologies: [rest, soap, webhooks, graphql, okta]
+  - id: architecture
+    title: { en: "Architecture", pl: "Architektura" }
+    text:
+      en: Microservices, service-oriented and MACH architectures, legacy migration and technical design documentation.
+      pl: Mikroserwisy, architektury usługowe i MACH, migracje systemów legacy oraz techniczna dokumentacja projektowa.
+    technologies: [microservices, soa, mach, event-driven]
+  - id: frontend
+    title: { en: "Frontend", pl: "Frontend" }
+    text:
+      en: React and Next.js work when a feature needs one person to own it end to end; earlier Angular and Polymer.
+      pl: React i Next.js, gdy funkcja wymaga jednej osoby odpowiedzialnej za całość; wcześniej Angular i Polymer.
+    technologies: [react, nextjs, gatsby, angular, javascript]
+  - id: data
+    title: { en: "Data and testing", pl: "Dane i testy" }
+    text:
+      en: SQL Server schema design and migrations, unit, integration and mutation testing.
+      pl: Projektowanie schematów i migracje SQL Server, testy jednostkowe, integracyjne i mutacyjne.
+    technologies: [sql-server, unit-testing, integration-testing, stryker]
+
+education:
+  - degree: { en: "Master of Engineering", pl: "Magister inżynier" }
+    field: { en: "Applied Computer Science", pl: "Informatyka stosowana" }
+    school: { en: "Wrocław University of Science and Technology", pl: "Politechnika Wrocławska" }
+    start: 2013-02
+    end: 2014-06
+  - degree: { en: "Bachelor of Engineering", pl: "Inżynier" }
+    field: { en: "Electronics", pl: "Elektronika" }
+    school: { en: "Wrocław University of Science and Technology", pl: "Politechnika Wrocławska" }
+    start: 2009-10
+    end: 2013-02
+
+courses:
+  - title: Attacking and Protecting Web Applications
+    date: 2019-05
+
+languages:
+  - name: { en: "English", pl: "Angielski" }
+    level: B2
+
+interests:
+  - { en: "Practical applications of AI in daily work", pl: "Praktyczne zastosowania AI w codziennej pracy" }
+  - { en: "Cybersecurity", pl: "Cyberbezpieczeństwo" }
+  - { en: "Quantum physics and astronomy", pl: "Fizyka kwantowa i astronomia" }
+  - { en: "Geopolitics and modern history", pl: "Geopolityka i historia najnowsza" }
+
+gdprConsent:
+  en: >-
+    I consent to the processing of my personal data included in this document for the purposes of the recruitment
+    process, in accordance with the General Data Protection Regulation (GDPR) and other applicable laws.
+  pl: >-
+    Wyrażam zgodę na przetwarzanie moich danych osobowych zawartych w tym dokumencie na potrzeby procesu rekrutacji,
+    zgodnie z Rozporządzeniem o Ochronie Danych Osobowych (RODO) i innymi obowiązującymi przepisami.

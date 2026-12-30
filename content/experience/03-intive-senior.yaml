@@ -1,0 +1,64 @@
+id: intive-senior
+company: intive
+role: Senior Software Engineer
+client: null
+contract: false
+start: 2020-07
+end: 2024-11
+location: { en: "Remote", pl: "Zdalnie" }
+domain: { en: "E-commerce, endpoint security, web platforms", pl: "E-commerce, endpoint security, platformy webowe" }
+tags: [backend, cloud, devops, architecture, fullstack]
+technologies: [dotnet, csharp, aspnet-mvc, python, java, microservices, react, nextjs, gatsby, javascript, css, graphql, contentful, terraform, github-actions, jenkins, trunk-based, mach, cloud-native, endpoint-security, rest]
+summary:
+  en: >-
+    Senior engineer on client projects from headless e-commerce to endpoint security, working across .NET, Python, Java
+    and React codebases.
+  pl: >-
+    Senior engineer w projektach dla klientów, od e-commerce headless po endpoint security, pracujący w kodzie .NET,
+    Python, Java i React.
+achievements: []
+architecture:
+  - en: Took part in designing an e-commerce platform on MACH principles (microservices, API-first, cloud-native, headless).
+    pl: Udział w projektowaniu platformy e-commerce według zasad MACH (microservices, API-first, cloud-native, headless).
+  - en: Prepared technical solutions as written tech notes for product teams in the USA and India.
+    pl: Przygotowywanie rozwiązań technicznych w formie notatek dla zespołów produktowych w USA i Indiach.
+responsibilities:
+  - en: Managed infrastructure with Terraform to keep development and production environments consistent.
+    pl: Zarządzanie infrastrukturą w Terraform w celu zachowania spójności środowisk deweloperskich i produkcyjnych.
+  - en: Automated integration and delivery with GitHub Actions for feature-branch and trunk-based flows; built Jenkins pipeline elements.
+    pl: Automatyzacja integracji i dostarczania w GitHub Actions dla feature branch i trunk-based; elementy pipeline'ów Jenkins.
+  - en: Built features in .NET MVC, Python 3 microservices and Java 11 microservices.
+    pl: Rozwój funkcji w .NET MVC, mikroserwisach Python 3 i mikroserwisach Java 11.
+challenges:
+  - en: Moving between .NET, Python and Java services in teams spread across the USA, Canada and India.
+    pl: Praca naprzemiennie w usługach .NET, Python i Java w zespołach rozproszonych między USA, Kanadą i Indiami.
+leadership:
+  - en: Led frontend development in Next.js on the e-commerce platform.
+    pl: Prowadzenie rozwoju frontendu w Next.js na platformie e-commerce.
+  - en: Mentored junior developers, proposed working practices and helped QA understand code-level behaviour.
+    pl: Mentoring młodszych programistów, proponowanie praktyk pracy i wsparcie QA w zrozumieniu działania kodu.
+engagements:
+  - name: MARS
+    generic: { en: "E-commerce platform", pl: "Platforma e-commerce" }
+    technologies: [mach, nextjs, terraform, github-actions, contentful]
+    text:
+      en: MACH e-commerce platform. Architecture discussions, Terraform infrastructure, CI/CD, Next.js frontend lead and Contentful integration.
+      pl: Platforma e-commerce MACH. Dyskusje architektoniczne, infrastruktura w Terraform, CI/CD, prowadzenie frontendu Next.js i integracja z Contentful.
+  - name: BlackBerry SIS / UEBA / UES
+    generic: { en: "Unified endpoint security", pl: "Unified endpoint security" }
+    technologies: [java, microservices, endpoint-security]
+    text:
+      en: Features, defect resolution and integrations between subsystems, including Microsoft Intune, in Java 11 microservices.
+      pl: Nowe funkcje, usuwanie defektów i integracje między podsystemami, w tym z Microsoft Intune, w mikroserwisach Java 11.
+  - name: BlackBerry Persona Desktop
+    generic: { en: "Endpoint security console", pl: "Konsola endpoint security" }
+    technologies: [aspnet-mvc, python, jenkins, endpoint-security]
+    text:
+      en: New features in the .NET MVC application (Cylance) and configuration and implementation of Python 3 microservices.
+      pl: Nowe funkcje w aplikacji .NET MVC (Cylance) oraz konfiguracja i implementacja mikroserwisów Python 3.
+  - name: intive 3.0
+    generic: { en: "Corporate website", pl: "Strona korporacyjna" }
+    technologies: [gatsby, react, graphql, contentful, css]
+    text:
+      en: Page engine in Gatsby that renders content from a generic Contentful model through GraphQL.
+      pl: Silnik stron w Gatsby renderujący treść z generycznego modelu Contentful przez GraphQL.

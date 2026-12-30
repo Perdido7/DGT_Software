@@ -1,0 +1,17 @@
+# Deny by default: only what the image build needs is sent to the Docker daemon.
+*
+!package.json
+!package-lock.json
+!content
+!cv/package.json
+!cv/output/*.pdf
+!cv/output/*.docx
+!src
+!tests/e2e/package.json
+**/node_modules
+**/dist
+**/bin
+**/obj
+**/.env*
+**/*.local.*
+source-materials

@@ -1,0 +1,63 @@
+id: mach-commerce
+kind: commercial
+position: intive-senior
+title: { en: "A headless commerce platform on MACH", pl: "Platforma e-commerce headless w modelu MACH" }
+teaser:
+  en: Next.js storefront, headless content and Terraform-managed infrastructure for an e-commerce platform.
+  pl: Frontend Next.js, treść headless i infrastruktura w Terraform dla platformy e-commerce.
+technologies: [mach, nextjs, react, contentful, terraform, github-actions, trunk-based, cloud-native]
+sections:
+  - id: context
+    basis: verified
+    text:
+      en: An e-commerce platform intended to be scalable and responsive, with product and marketing content that editors can change without a release.
+      pl: Platforma e-commerce, która miała być skalowalna i responsywna, z treścią produktową i marketingową zmienianą przez redaktorów bez wydania.
+  - id: problem
+    basis: verified
+    text:
+      en: Combine independent services, a content system and a fast storefront into one coherent shopping experience.
+      pl: Połączyć niezależne usługi, system treści i szybki frontend w jedno spójne doświadczenie zakupowe.
+  - id: constraints
+    basis: verified
+    points:
+      - { en: "MACH principles (microservices, API-first, cloud-native, headless)", pl: "Zasady MACH (microservices, API-first, cloud-native, headless)" }
+      - { en: "Consistent development and production environments", pl: "Spójne środowiska deweloperskie i produkcyjne" }
+      - { en: "Both feature-branch and trunk-based delivery flows", pl: "Przepływy dostarczania feature branch i trunk-based" }
+  - id: architecture
+    basis: verified
+    text:
+      en: A Next.js frontend consumes backend services and Contentful through APIs. Terraform describes the infrastructure for every environment.
+      pl: Frontend Next.js korzysta z usług backendowych i Contentful przez API. Infrastrukturę każdego środowiska opisuje Terraform.
+  - id: implementation
+    basis: verified
+    text:
+      en: I led frontend development, integrated Contentful, managed Terraform infrastructure, automated workflows in GitHub Actions and took part in architecture design.
+      pl: Prowadziłem rozwój frontendu, zintegrowałem Contentful, zarządzałem infrastrukturą w Terraform, automatyzowałem procesy w GitHub Actions i brałem udział w projektowaniu architektury.
+  - id: tradeoffs
+    basis: commentary
+    text:
+      en: Headless composition lets each part change on its own schedule. The price is more network boundaries per page, so caching and graceful degradation have to be designed from the start.
+      pl: Kompozycja headless pozwala zmieniać każdą część we własnym rytmie. Ceną jest więcej granic sieciowych na stronę, więc cache i łagodną degradację trzeba zaprojektować od początku.
+  - id: testing
+    basis: verified
+    text:
+      en: I supported QA with explanations of code-level behaviour and mentored junior developers on the team.
+      pl: Wspierałem QA, wyjaśniając działanie komponentów na poziomie kodu, i byłem mentorem młodszych programistów w zespole.
+  - id: deployment
+    basis: verified
+    text:
+      en: GitHub Actions ran integration and delivery. Terraform kept environments consistent between development and production.
+      pl: Integrację i dostarczanie obsługiwał GitHub Actions. Terraform utrzymywał spójność środowisk deweloperskich i produkcyjnych.
+diagram:
+  caption: { en: "Illustrative view of a MACH storefront", pl: "Poglądowy schemat sklepu w modelu MACH" }
+  nodes:
+    - { id: shopper, kind: client, x: 0, y: 2, label: { en: "Shopper", pl: "Klient sklepu" } }
+    - { id: next, kind: gateway, x: 2, y: 2, label: Next.js }
+    - { id: cms, kind: external, x: 4, y: 0, label: Contentful }
+    - { id: services, kind: service, x: 5, y: 2, label: { en: "Commerce services", pl: "Usługi commerce" } }
+    - { id: tf, kind: pipeline, x: 3, y: 4, label: Terraform + GitHub Actions }
+  edges:
+    - { from: shopper, to: next, kind: request }
+    - { from: next, to: cms, kind: data, label: { en: "content API", pl: "API treści" } }
+    - { from: next, to: services, kind: request, label: API }
+    - { from: tf, to: services, kind: event, label: { en: "provision", pl: "provisioning" } }

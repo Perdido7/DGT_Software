@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-platform",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "workspaces": ["content", "cv", "src/frontend", "tests/e2e"],
+  "scripts": {
+    "content": "npm run build -w content"
+  }
+}

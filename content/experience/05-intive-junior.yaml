@@ -1,0 +1,27 @@
+id: intive-junior
+company: intive
+role: Junior Software Engineer
+client: null
+contract: false
+start: 2017-03
+end: 2018-05
+location: Wrocław
+domain: { en: "Internal business systems", pl: "Wewnętrzne systemy biznesowe" }
+tags: [backend, fullstack]
+technologies: [dynamics, javascript]
+summary:
+  en: Development of a time-tracking system and administration of Dynamics 365.
+  pl: Rozwój systemu ewidencji czasu pracy i administracja Dynamics 365.
+achievements: []
+architecture: []
+responsibilities:
+  - en: Resolved defects, corrected database structures and built new features in the time-tracking system.
+    pl: Usuwanie defektów, poprawki struktur bazy i nowe funkcje w systemie ewidencji czasu pracy.
+  - en: Administered Dynamics 365 and integrated it with Office 365.
+    pl: Administracja Dynamics 365 i integracja z Office 365.
+  - en: Identified customer requirements, recommended technologies and supported users.
+    pl: Rozpoznawanie wymagań klientów, rekomendowanie technologii i wsparcie użytkowników.
+  - en: Took part in user acceptance testing and prepared design documentation.
+    pl: Udział w testach akceptacyjnych UAT i przygotowywanie dokumentacji projektowej.
+challenges: []
+leadership: []

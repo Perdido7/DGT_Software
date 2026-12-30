@@ -1,0 +1,69 @@
+id: this-platform
+kind: personal
+position: null
+title: { en: "This site: a modular monolith that sleeps", pl: "Ta strona: modularny monolit, który śpi" }
+teaser:
+  en: One container serves the site, the API and private analytics. It scales to zero when nobody is reading.
+  pl: Jeden kontener serwuje stronę, API i prywatną analitykę. Gdy nikt nie czyta, skaluje się do zera.
+technologies: [dotnet, aspnet-core, react, typescript, threejs, table-storage, container-apps, entra-id, bicep, docker, github-actions, playwright, unit-testing, integration-testing, health-checks]
+sections:
+  - id: context
+    basis: verified
+    text:
+      en: A portfolio has to load quickly for a recruiter, prove engineering skill to an architect, and tell me which channel brought the visit.
+      pl: Portfolio musi szybko otworzyć się rekruterowi, pokazać umiejętności architektowi i powiedzieć mi, który kanał przyniósł wizytę.
+  - id: problem
+    basis: verified
+    text:
+      en: Measure interest without identifying anyone, keep the running cost close to zero, and never let analytics take the site down.
+      pl: Mierzyć zainteresowanie bez identyfikowania kogokolwiek, utrzymać koszt bliski zera i nie pozwolić, by analityka zatrzymała stronę.
+  - id: constraints
+    basis: verified
+    points:
+      - { en: "No cookies, browser identifiers or stored IP addresses for visitors", pl: "Bez cookies, identyfikatorów przeglądarki i zapisywania adresów IP odwiedzających" }
+      - { en: "The container may stop at any moment and its disk is disposable", pl: "Kontener może zatrzymać się w każdej chwili, a jego dysk jest ulotny" }
+      - { en: "Every CV and page must come from one content model", pl: "Każde CV i każda strona muszą pochodzić z jednego modelu treści" }
+  - id: architecture
+    basis: verified
+    text:
+      en: A single ASP.NET Core application serves prerendered React pages and a small API. Azure Table Storage keeps anonymous events, reached with a managed identity instead of a connection string.
+      pl: Jedna aplikacja ASP.NET Core serwuje prerenderowane strony React i małe API. Azure Table Storage przechowuje anonimowe zdarzenia, a dostęp odbywa się przez managed identity zamiast connection stringa.
+  - id: implementation
+    basis: verified
+    text:
+      en: An event and all the daily counters it affects are written in one storage transaction. A repeated event fails the whole transaction, so nothing is counted twice. Conflicts between replicas are retried with ETags.
+      pl: Zdarzenie i wszystkie dzienne liczniki, na które wpływa, zapisywane są w jednej transakcji. Powtórzone zdarzenie odrzuca całą transakcję, więc nic nie liczy się podwójnie. Konflikty między replikami są ponawiane z użyciem ETagów.
+  - id: tradeoffs
+    basis: verified
+    points:
+      - { en: "Scale to zero saves money and costs the first visitor a cold start", pl: "Skalowanie do zera oszczędza pieniądze, a kosztuje pierwszego gościa zimny start" }
+      - { en: "Cookieless analytics cannot count unique visitors, so the dashboard does not pretend to", pl: "Analityka bez cookies nie policzy unikalnych użytkowników, więc panel tego nie udaje" }
+      - { en: "Table Storage has no aggregation, so counters are computed on write", pl: "Table Storage nie agreguje danych, więc liczniki powstają przy zapisie" }
+  - id: security
+    basis: verified
+    text:
+      en: The dashboard requires Microsoft Entra ID sign-in and an explicit administrator policy checked on the server. The public endpoint accepts only an allowlist of event types, with payload and rate limits.
+      pl: Panel wymaga logowania Microsoft Entra ID i jawnej polityki administratora sprawdzanej na serwerze. Publiczny endpoint przyjmuje tylko dozwolone typy zdarzeń, z limitami rozmiaru i częstotliwości.
+  - id: testing
+    basis: verified
+    text:
+      en: Unit, integration, concurrency, end-to-end and accessibility tests, plus automated checks that open the generated PDFs and read them back.
+      pl: Testy jednostkowe, integracyjne, współbieżności, end-to-end i dostępności oraz automatyczne kontrole, które otwierają wygenerowane PDF-y i odczytują ich treść.
+  - id: deployment
+    basis: verified
+    text:
+      en: Bicep templates and GitHub Actions workflows with federated credentials describe the deployment to Azure Container Apps.
+      pl: Wdrożenie do Azure Container Apps opisują szablony Bicep i workflow GitHub Actions z federacją tożsamości.
+diagram:
+  caption: { en: "Architecture of this site", pl: "Architektura tej strony" }
+  nodes:
+    - { id: visitor, kind: client, x: 0, y: 2, label: { en: "Recruiter or visitor", pl: "Rekruter lub gość" } }
+    - { id: app, kind: service, x: 3, y: 2, label: ASP.NET Core + React }
+    - { id: entra, kind: security, x: 3, y: 0, label: Entra ID }
+    - { id: tables, kind: database, x: 6, y: 2, label: Table Storage }
+    - { id: ci, kind: pipeline, x: 3, y: 4, label: GitHub Actions + Bicep }
+  edges:
+    - { from: visitor, to: app, kind: request, label: HTTPS }
+    - { from: app, to: entra, kind: request, label: { en: "admin sign-in", pl: "logowanie admina" } }
+    - { from: app, to: tables, kind: data, label: managed identity }
+    - { from: ci, to: app, kind: event, label: deploy }

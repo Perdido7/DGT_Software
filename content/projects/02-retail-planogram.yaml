@@ -1,0 +1,76 @@
+id: retail-planogram
+kind: commercial
+position: link-group
+title: { en: "Planogram microservices on two clouds", pl: "Mikroserwisy planogramów w dwóch chmurach" }
+teaser:
+  en: Building .NET services for retail space planning, and running the Kubernetes environments underneath them.
+  pl: Budowa usług .NET do planowania przestrzeni sklepowej i utrzymanie środowisk Kubernetes, na których działają.
+technologies: [dotnet, microservices, kubernetes, azure, gcp, react, trunk-based, stryker, unit-testing, integration-testing]
+sections:
+  - id: context
+    basis: verified
+    text:
+      en: A planogram describes where each product stands on a shelf. The system was a key component of a large ecosystem for store operations, product placement and data-driven decisions.
+      pl: Planogram opisuje, gdzie na półce stoi każdy produkt. System był kluczowym elementem dużego ekosystemu operacji sklepowych, rozmieszczenia produktów i decyzji opartych na danych.
+  - id: problem
+    basis: verified
+    text:
+      en: Develop new functionality and keep the system reliable and scalable at the same time, with one team responsible for both.
+      pl: Rozwijać nowe funkcje i jednocześnie utrzymać niezawodność i skalowalność systemu, przy jednym zespole odpowiedzialnym za oba cele.
+  - id: constraints
+    basis: verified
+    points:
+      - { en: "Environments in both Microsoft Azure and Google Cloud", pl: "Środowiska jednocześnie w Microsoft Azure i Google Cloud" }
+      - { en: "Trunk-based development with continuous releases", pl: "Trunk-based development z ciągłymi wydaniami" }
+      - { en: "An international team of analysts, architects, developers and QA", pl: "Międzynarodowy zespół analityków, architektów, programistów i QA" }
+  - id: architecture
+    basis: verified
+    text:
+      en: .NET microservices in a distributed architecture, deployed to Kubernetes, with API integrations to the rest of the ecosystem and React on the client side.
+      pl: Mikroserwisy .NET w architekturze rozproszonej, wdrażane na Kubernetes, z integracjami API do reszty ekosystemu i Reactem po stronie klienta.
+  - id: implementation
+    basis: verified
+    text:
+      en: My work covered the full cycle, from business and technical analysis through solution design and documentation to implementation, tests and production deployment.
+      pl: Moja praca obejmowała pełny cykl, od analizy biznesowej i technicznej, przez projekt rozwiązania i dokumentację, po implementację, testy i wdrożenie produkcyjne.
+  - id: tradeoffs
+    basis: commentary
+    text:
+      en: Two clouds widen the operational surface. Kubernetes gives a common deployment model, but identity, networking and managed services still differ, so the abstraction should stop at the workload.
+      pl: Dwie chmury zwiększają zakres utrzymania. Kubernetes daje wspólny model wdrożeń, ale tożsamość, sieć i usługi zarządzane nadal się różnią, więc abstrakcja powinna kończyć się na workloadzie.
+  - id: security
+    basis: verified
+    text:
+      en: Security and code-quality analysis was part of the regular development process.
+      pl: Analiza bezpieczeństwa i jakości kodu była częścią regularnego procesu rozwoju.
+  - id: testing
+    basis: verified
+    text:
+      en: Unit and integration coverage stayed at about 90%. Stryker mutation testing showed whether those tests would notice a wrong change.
+      pl: Pokrycie testami jednostkowymi i integracyjnymi utrzymywało się na poziomie około 90%. Testy mutacyjne Stryker pokazywały, czy testy zauważą błędną zmianę.
+  - id: deployment
+    basis: verified
+    text:
+      en: I handled Kubernetes deployments, configuration and troubleshooting, contributed to the CI/CD pipelines and supported production releases.
+      pl: Zajmowałem się wdrożeniami, konfiguracją i diagnostyką Kubernetesa, współtworzyłem pipeline'y CI/CD i wspierałem wydania produkcyjne.
+  - id: outcomes
+    basis: verified
+    text:
+      en: About 90% test coverage maintained on services in production use, across two cloud platforms.
+      pl: Około 90% pokrycia testami utrzymane w usługach używanych produkcyjnie, na dwóch platformach chmurowych.
+diagram:
+  caption: { en: "Illustrative view of services on Kubernetes in two clouds", pl: "Poglądowy schemat usług na Kubernetes w dwóch chmurach" }
+  nodes:
+    - { id: pipeline, kind: pipeline, x: 0, y: 4, label: { en: "CI/CD from trunk", pl: "CI/CD z trunka" } }
+    - { id: ui, kind: client, x: 0, y: 1, label: { en: "React client", pl: "Klient React" } }
+    - { id: api, kind: gateway, x: 2, y: 1, label: API }
+    - { id: svc-a, kind: service, x: 4, y: 0, label: { en: "Services on Azure", pl: "Usługi w Azure" } }
+    - { id: svc-b, kind: service, x: 4, y: 3, label: { en: "Services on Google Cloud", pl: "Usługi w Google Cloud" } }
+    - { id: eco, kind: external, x: 7, y: 1, label: { en: "Store ecosystem", pl: "Ekosystem sklepowy" } }
+  edges:
+    - { from: ui, to: api, kind: request }
+    - { from: api, to: svc-a, kind: request }
+    - { from: api, to: svc-b, kind: request }
+    - { from: svc-a, to: eco, kind: data, label: API }
+    - { from: svc-b, to: eco, kind: data, label: API }
+    - { from: pipeline, to: svc-b, kind: event, label: deploy }

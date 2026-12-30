@@ -1,0 +1,25 @@
+id: quadient
+company: Quadient
+role: PSO Consultant
+client: null
+contract: false
+start: 2013-08
+end: 2015-05
+location: Wrocław
+domain: { en: "Customer communications for the financial sector", pl: "Komunikacja z klientem w sektorze finansowym" }
+tags: [backend]
+technologies: [inspire]
+summary:
+  en: Technical consulting and implementation of customer-communication projects for financial-sector clients.
+  pl: Konsulting techniczny i realizacja projektów komunikacji z klientem dla sektora finansowego.
+achievements: []
+architecture: []
+responsibilities:
+  - en: Designed solutions for financial-sector clients and gave them technical consulting.
+    pl: Projektowanie rozwiązań dla klientów z sektora finansowego i doradztwo techniczne.
+  - en: Automated processes with Inspire Designer, Inspire Automation and Inspire Interactive.
+    pl: Automatyzacja procesów w Inspire Designer, Inspire Automation i Inspire Interactive.
+  - en: Managed databases, data models and project documentation.
+    pl: Zarządzanie bazami danych, modelami danych i dokumentacją projektową.
+challenges: []
+leadership: []

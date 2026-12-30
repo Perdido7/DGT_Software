@@ -1,0 +1,27 @@
+id: dsr
+company: DSR S.A.
+role: ASP.NET MVC Programmer
+client: null
+contract: false
+start: 2015-05
+end: 2017-03
+location: Wrocław
+domain: { en: "Manufacturing (ERP, MES, APS, SFC)", pl: "Produkcja (ERP, MES, APS, SFC)" }
+tags: [backend, fullstack, architecture]
+technologies: [dotnet, csharp, aspnet-mvc, wcf, soap, javascript, css]
+summary:
+  en: Design and development of manufacturing software for production companies.
+  pl: Projektowanie i rozwój oprogramowania dla firm produkcyjnych.
+achievements: []
+architecture:
+  - en: Defined system architecture for applications.
+    pl: Definiowanie architektury aplikacji.
+responsibilities:
+  - en: Co-created ASP.NET applications for production companies and oversaw releases.
+    pl: Współtworzenie aplikacji ASP.NET dla firm produkcyjnych i nadzór nad wydaniami.
+  - en: Developed WCF services handling JSON and SOAP requests to integrate external programs.
+    pl: Rozwój usług WCF obsługujących żądania JSON i SOAP w integracjach z programami zewnętrznymi.
+  - en: Developed company products in the ERP, MES, APS and SFC areas and prepared design documentation.
+    pl: Rozwój produktów firmy w obszarach ERP, MES, APS i SFC oraz przygotowywanie dokumentacji projektowej.
+challenges: []
+leadership: []

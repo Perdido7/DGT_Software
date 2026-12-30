@@ -1,0 +1,58 @@
+id: endpoint-security
+kind: commercial
+position: intive-senior
+title: { en: "Services behind an endpoint-security product", pl: "Usługi produktu endpoint security" }
+teaser:
+  en: Feature work across .NET, Python and Java services for security products used on company devices.
+  pl: Rozwój funkcji w usługach .NET, Python i Java dla produktów chroniących urządzenia firmowe.
+technologies: [aspnet-mvc, python, java, microservices, jenkins, endpoint-security]
+sections:
+  - id: context
+    basis: verified
+    text:
+      en: Endpoint-security products composed of an established .NET MVC application, newer microservices and integrations with other systems.
+      pl: Produkty endpoint security złożone z dojrzałej aplikacji .NET MVC, nowszych mikroserwisów i integracji z innymi systemami.
+  - id: problem
+    basis: verified
+    text:
+      en: Add features to the existing application, introduce new microservices beside it, and keep subsystem integrations working.
+      pl: Dodawać funkcje do istniejącej aplikacji, wprowadzać obok niej nowe mikroserwisy i utrzymywać działające integracje podsystemów.
+  - id: constraints
+    basis: verified
+    points:
+      - { en: "Three runtimes: .NET, Python 3 and Java 11", pl: "Trzy środowiska: .NET, Python 3 i Java 11" }
+      - { en: "Teams in the USA, Canada and India", pl: "Zespoły w USA, Kanadzie i Indiach" }
+      - { en: "Integration with external device management (Microsoft Intune)", pl: "Integracja z zewnętrznym zarządzaniem urządzeniami (Microsoft Intune)" }
+  - id: architecture
+    basis: verified
+    text:
+      en: Features were split between the .NET MVC application and microservices in Python and Java, connected through subsystem integrations.
+      pl: Funkcje podzielono między aplikację .NET MVC a mikroserwisy w Pythonie i Javie, połączone integracjami podsystemów.
+  - id: implementation
+    basis: verified
+    text:
+      en: I discussed features and defects with the business team, wrote the technical solution as a tech note, then implemented it and worked with QA to release it.
+      pl: Omawiałem funkcje i defekty z zespołem biznesowym, opisywałem rozwiązanie w notatce technicznej, a następnie implementowałem je i współpracowałem z QA przy wydaniu.
+  - id: tradeoffs
+    basis: commentary
+    text:
+      en: Growing services next to a mature application avoids a rewrite, but both sides then share responsibility for data. Clear ownership of each record prevents most of the resulting defects.
+      pl: Rozwijanie usług obok dojrzałej aplikacji pozwala uniknąć przepisywania, ale obie strony dzielą odpowiedzialność za dane. Jasny właściciel każdego rekordu zapobiega większości wynikających z tego defektów.
+  - id: deployment
+    basis: verified
+    text:
+      en: I created pipeline elements in Jenkins.
+      pl: Tworzyłem elementy pipeline'ów w Jenkins.
+diagram:
+  caption: { en: "Illustrative view of services beside an established application", pl: "Poglądowy schemat usług obok dojrzałej aplikacji" }
+  nodes:
+    - { id: admin, kind: client, x: 0, y: 1, label: { en: "Security admin", pl: "Administrator" } }
+    - { id: console, kind: service, x: 2, y: 1, label: { en: ".NET MVC console", pl: "Konsola .NET MVC" } }
+    - { id: py, kind: worker, x: 5, y: 0, label: { en: "Python services", pl: "Usługi Python" } }
+    - { id: java, kind: worker, x: 5, y: 3, label: { en: "Java services", pl: "Usługi Java" } }
+    - { id: intune, kind: external, x: 7, y: 3, label: { en: "Device management", pl: "Zarządzanie urządzeniami" } }
+  edges:
+    - { from: admin, to: console, kind: request }
+    - { from: console, to: py, kind: request }
+    - { from: console, to: java, kind: request }
+    - { from: java, to: intune, kind: data, label: { en: "integration", pl: "integracja" } }

@@ -1,0 +1,75 @@
+# basis: verified   = every statement traces to the source CV
+#        commentary = general engineering reasoning about this kind of system, labelled as such in the UI
+id: smartiq-migration
+kind: commercial
+position: smart-communications
+title: { en: "Replacing a forms engine with services", pl: "Zastąpienie silnika formularzy usługami" }
+teaser:
+  en: A SmartIQ-based solution became a set of WCF services speaking SOAP, REST and webhooks, with Okta in front.
+  pl: Rozwiązanie oparte na SmartIQ stało się zestawem usług WCF obsługujących SOAP, REST i webhooki, chronionych przez Okta.
+technologies: [dotnet, wcf, azure, soap, rest, webhooks, okta, smartiq, soa]
+sections:
+  - id: context
+    basis: verified
+    text:
+      en: A client in the Asia-Pacific region relied on a document and forms solution built on the Intelledox SmartIQ engine. It needed modern, scalable integration with the systems around it.
+      pl: Klient z regionu Azji i Pacyfiku korzystał z rozwiązania dokumentowo-formularzowego na silniku Intelledox SmartIQ. Potrzebował nowoczesnej, skalowalnej integracji z otaczającymi systemami.
+  - id: problem
+    basis: verified
+    text:
+      en: Move the existing solution from the engine to a service-oriented architecture, without breaking the business processes that already depended on it.
+      pl: Przenieść istniejące rozwiązanie z silnika do architektury usługowej, nie zakłócając procesów biznesowych, które już od niego zależały.
+  - id: constraints
+    basis: verified
+    points:
+      - { en: "Consumers used different styles of communication", pl: "Odbiorcy używali różnych stylów komunikacji" }
+      - { en: "Request payloads had to be wrapped in envelopes to meet enterprise integration standards", pl: "Żądania musiały być opakowane w koperty zgodne ze standardami integracji enterprise" }
+      - { en: "The client's security and coding standards applied to every service", pl: "Każdą usługę obowiązywały standardy bezpieczeństwa i kodowania klienta" }
+  - id: architecture
+    basis: verified
+    text:
+      en: WCF web services expose the endpoints. They accept SOAP and REST requests, send and receive webhooks for event-driven communication, and run on Microsoft Azure.
+      pl: Endpointy wystawiają usługi WCF. Przyjmują żądania SOAP i REST, obsługują webhooki w komunikacji zdarzeniowej i działają w Microsoft Azure.
+  - id: implementation
+    basis: verified
+    text:
+      en: I configured a SmartIQ environment to understand and verify existing behaviour, designed the migration strategy, built the services, then refined them with the client from test results.
+      pl: Skonfigurowałem środowisko SmartIQ, aby zrozumieć i zweryfikować istniejące zachowanie, zaprojektowałem strategię migracji, zbudowałem usługi, a potem dopracowałem je z klientem na podstawie wyników testów.
+  - id: tradeoffs
+    basis: commentary
+    text:
+      en: Supporting SOAP and REST side by side costs a second contract to version and test. It pays off when consumers cannot all move at once, which is typical for enterprise integration.
+      pl: Równoległa obsługa SOAP i REST to drugi kontrakt do wersjonowania i testowania. Opłaca się, gdy odbiorcy nie mogą przejść jednocześnie, co jest typowe w integracjach enterprise.
+  - id: security
+    basis: verified
+    text:
+      en: Authentication and authorization were implemented with Okta, in line with the client's enterprise security standards.
+      pl: Uwierzytelnianie i autoryzację zaimplementowano z użyciem Okta, zgodnie ze standardami bezpieczeństwa klienta.
+  - id: testing
+    basis: verified
+    text:
+      en: Testing scenarios and validation criteria were gathered with the client as requirements, and the solution was adjusted after each validation round.
+      pl: Scenariusze testowe i kryteria walidacji zebrano z klientem jako wymagania, a rozwiązanie korygowano po kolejnych rundach walidacji.
+  - id: deployment
+    basis: verified
+    text:
+      en: I planned and coordinated the final production deployment so that the switch caused minimal disruption.
+      pl: Zaplanowałem i koordynowałem końcowe wdrożenie produkcyjne tak, aby przełączenie powodowało minimalne zakłócenia.
+  - id: outcomes
+    basis: verified
+    text:
+      en: The service-based solution went to production within the four-month contract.
+      pl: Rozwiązanie usługowe trafiło na produkcję w ramach czteromiesięcznego kontraktu.
+diagram:
+  caption: { en: "Illustrative view of the target integration style", pl: "Poglądowy schemat docelowego stylu integracji" }
+  nodes:
+    - { id: consumers, kind: client, x: 0, y: 2, label: { en: "Enterprise systems", pl: "Systemy enterprise" } }
+    - { id: okta, kind: security, x: 2, y: 0, label: { en: "Identity (Okta)", pl: "Tożsamość (Okta)" } }
+    - { id: services, kind: service, x: 3, y: 2, label: { en: "WCF services", pl: "Usługi WCF" } }
+    - { id: azure, kind: cloud, x: 6, y: 2, label: { en: "Azure services", pl: "Usługi Azure" } }
+    - { id: subscribers, kind: external, x: 5, y: 4, label: { en: "Webhook receivers", pl: "Odbiorcy webhooków" } }
+  edges:
+    - { from: consumers, to: services, kind: request, label: SOAP / REST }
+    - { from: services, to: okta, kind: request, label: { en: "verify token", pl: "weryfikacja tokenu" } }
+    - { from: services, to: azure, kind: data, label: { en: "hosting and data", pl: "hosting i dane" } }
+    - { from: services, to: subscribers, kind: event, label: webhook }

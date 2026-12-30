@@ -1,0 +1,41 @@
+id: smart-communications
+company: Smart Communications
+role: Senior Software Engineer
+client:
+  name: Aon (APAC)
+  generic: { en: "a global professional-services firm in APAC", pl: "globalna firma usług profesjonalnych w regionie APAC" }
+contract: true
+start: 2024-11
+end: 2025-02
+location: { en: "Remote", pl: "Zdalnie" }
+domain: { en: "Enterprise document and forms automation", pl: "Automatyzacja dokumentów i formularzy enterprise" }
+tags: [backend, cloud, architecture]
+technologies: [dotnet, csharp, wcf, azure, soap, rest, webhooks, event-driven, okta, smartiq, soa]
+summary:
+  en: >-
+    Migrated a solution built on the Intelledox SmartIQ engine to a service-oriented architecture based on WCF web
+    services, working directly with the client.
+  pl: >-
+    Migracja rozwiązania opartego na silniku Intelledox SmartIQ do architektury usługowej na usługach WCF,
+    w bezpośredniej współpracy z klientem.
+achievements:
+  - en: "Planned and coordinated the final production deployment, keeping disruption to existing business processes minimal."
+    pl: "Zaplanowanie i koordynacja końcowego wdrożenia produkcyjnego przy minimalnym zakłóceniu procesów biznesowych."
+architecture:
+  - en: Designed and executed the migration strategy from SmartIQ to a WCF service-oriented architecture.
+    pl: Zaprojektowanie i realizacja strategii migracji z SmartIQ do architektury usługowej WCF.
+  - en: Designed service endpoints for SOAP, REST and webhook communication, including enveloped payloads required by enterprise standards.
+    pl: Zaprojektowanie endpointów dla komunikacji SOAP, REST i webhooków, z kopertami komunikatów wymaganymi przez standardy enterprise.
+responsibilities:
+  - en: Implemented authentication and authorization with Okta.
+    pl: Implementacja uwierzytelniania i autoryzacji z użyciem Okta.
+  - en: Integrated the solution with Microsoft Azure services for hosting and scaling.
+    pl: Integracja rozwiązania z usługami Microsoft Azure na potrzeby hostingu i skalowania.
+  - en: Set up and configured the SmartIQ environment used during migration.
+    pl: Uruchomienie i konfiguracja środowiska SmartIQ używanego podczas migracji.
+challenges:
+  - en: Replacing the engine behind live integrations while meeting the client's integration, security and coding standards.
+    pl: Wymiana silnika stojącego za działającymi integracjami przy zachowaniu standardów integracji, bezpieczeństwa i kodowania klienta.
+leadership:
+  - en: Gathered functional and non-functional requirements with the client and refined the solution from validation results.
+    pl: Zbieranie z klientem wymagań funkcjonalnych i niefunkcjonalnych oraz dopracowanie rozwiązania na podstawie wyników walidacji.

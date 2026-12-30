@@ -1,0 +1,92 @@
+# How I work. Drafted from the source CV (reliability, automation, operational stability, maintainability,
+# "infrastructure and deployment as integral parts of software engineering"). Wording needs owner sign-off:
+# see MISSING_INFORMATION.md, section "Statements written in your voice".
+
+about:
+  lead:
+    en: Code is finished when it has been running in production for a while and nobody had to think about it.
+    pl: Kod jest skończony dopiero wtedy, gdy działa na produkcji od jakiegoś czasu i nikt nie musiał o nim myśleć.
+  paragraphs:
+    - en: >-
+        I started in customer-communication and manufacturing systems, moved through enterprise web development, and
+        spent the last years on distributed platforms where I both wrote the services and ran the clusters under them.
+        That path is why I treat infrastructure, deployment and reliability as part of software engineering, not as
+        someone else's next step.
+      pl: >-
+        Zaczynałem od systemów komunikacji z klientem i systemów produkcyjnych, potem były aplikacje webowe klasy
+        enterprise, a ostatnie lata to platformy rozproszone, na których pisałem usługi i utrzymywałem klastry pod
+        nimi. Dlatego infrastrukturę, wdrożenie i niezawodność traktuję jako część inżynierii oprogramowania, a nie
+        jako kolejny krok, który wykona ktoś inny.
+    - en: >-
+        When a problem is complicated, I first look for the part that is expensive to reverse: the data model, the
+        contract between systems, the rollout order. Those get a written design and a conversation. Everything else can
+        be decided in the pull request.
+      pl: >-
+        Gdy problem jest złożony, najpierw szukam tej części, którą najdrożej będzie odwrócić: modelu danych, kontraktu
+        między systemami, kolejności wdrożenia. Te decyzje dostają opis i rozmowę. Resztę można rozstrzygnąć
+        w pull requeście.
+    - en: >-
+        I have worked with teams in Europe, the USA, Canada, India and the APAC region, mostly remotely. That taught me
+        to write things down, to explain code to testers and analysts, and to help less experienced developers find the
+        answer themselves.
+      pl: >-
+        Pracowałem z zespołami z Europy, USA, Kanady, Indii i regionu APAC, głównie zdalnie. Nauczyło mnie to
+        zapisywać ustalenia, tłumaczyć kod testerom i analitykom oraz pomagać mniej doświadczonym programistom
+        dochodzić do odpowiedzi samodzielnie.
+  outside:
+    en: Away from work I read about physics, astronomy and geopolitics.
+    pl: Poza pracą czytam o fizyce, astronomii i geopolityce.
+
+principles:
+  - id: operate
+    title: { en: "Whoever builds it understands how it runs", pl: "Kto buduje, ten rozumie, jak to działa" }
+    text:
+      en: Deployment, configuration and failure behaviour are design inputs. I have maintained the Kubernetes environments my services ran on, so I design for the person on call.
+      pl: Wdrożenie, konfiguracja i zachowanie przy awarii to dane wejściowe projektu. Utrzymywałem środowiska Kubernetes, na których działały moje usługi, więc projektuję z myślą o osobie na dyżurze.
+  - id: small-steps
+    title: { en: "Small changes on the trunk", pl: "Małe zmiany na trunku" }
+    text:
+      en: Trunk-based delivery with automated checks keeps each release boring. Big-bang merges hide the risk until it is too late to act on it.
+      pl: Trunk-based development z automatycznymi kontrolami sprawia, że każde wydanie jest nudne. Wielkie scalenia ukrywają ryzyko, aż jest za późno na reakcję.
+  - id: tests-that-fail
+    title: { en: "Tests have to be able to fail", pl: "Test musi umieć nie przejść" }
+    text:
+      en: Coverage says which lines ran, not whether anything was checked. That is why I pair high coverage with mutation testing.
+      pl: Pokrycie mówi, które linie się wykonały, a nie czy cokolwiek sprawdzono. Dlatego wysokie pokrycie łączę z testami mutacyjnymi.
+  - id: fewer-parts
+    title: { en: "The fewest parts that solve the problem", pl: "Najmniej elementów, które rozwiązują problem" }
+    text:
+      en: Every queue, cache and service is something to secure, monitor and explain. I add one when a requirement asks for it.
+      pl: Każda kolejka, cache i usługa to coś, co trzeba zabezpieczyć, monitorować i wyjaśnić. Dodaję je, gdy wymaga tego wymaganie.
+
+areas:
+  - id: decisions
+    title: { en: "Making architecture decisions", pl: "Podejmowanie decyzji architektonicznych" }
+    text:
+      en: I write down the context, the options and what we give up, then choose. The seven decision records behind this site follow that format and are in its repository.
+      pl: Zapisuję kontekst, opcje i to, z czego rezygnujemy, a potem wybieram. Siedem rekordów decyzji stojących za tą stroną ma ten format i znajduje się w jej repozytorium.
+    basis: { en: "Technical notes and design documentation in five roles", pl: "Notatki techniczne i dokumentacja projektowa w pięciu rolach" }
+  - id: leadership
+    title: { en: "Technical leadership", pl: "Przywództwo techniczne" }
+    text:
+      en: I have mentored junior developers, proposed working practices to teams and led frontend development on an e-commerce platform. A formal Technical Lead role is the next step I am aiming for.
+      pl: Byłem mentorem młodszych programistów, proponowałem zespołom praktyki pracy i prowadziłem rozwój frontendu platformy e-commerce. Formalna rola Technical Leada to mój następny cel.
+    basis: { en: "Mentoring and frontend lead work at Intive", pl: "Mentoring i prowadzenie frontendu w Intive" }
+  - id: platform
+    title: { en: "Cloud and DevOps", pl: "Chmura i DevOps" }
+    text:
+      en: Azure and Google Cloud environments, Kubernetes deployments and troubleshooting, Terraform modules, GitHub Actions and Jenkins pipelines.
+      pl: Środowiska Azure i Google Cloud, wdrożenia i diagnostyka Kubernetesa, moduły Terraform, pipeline'y GitHub Actions i Jenkins.
+    basis: { en: "Production work in 2020–2026", pl: "Praca produkcyjna w latach 2020–2026" }
+  - id: security
+    title: { en: "Security and reliability", pl: "Bezpieczeństwo i niezawodność" }
+    text:
+      en: Okta-based authentication and authorization in enterprise integrations, and feature work on endpoint-security products. I also took a course on attacking and protecting web applications in 2019.
+      pl: Uwierzytelnianie i autoryzacja przez Okta w integracjach enterprise oraz rozwój funkcji w produktach endpoint security. W 2019 roku ukończyłem też kurs atakowania i zabezpieczania aplikacji webowych.
+    basis: { en: "Commercial work plus a 2019 course", pl: "Praca komercyjna i kurs z 2019 roku" }
+  - id: ai
+    title: { en: "AI in engineering", pl: "AI w inżynierii" }
+    text:
+      en: I follow AI development closely and apply it in daily engineering work. I have no commercial AI product delivery to show yet, so I list it as a direction.
+      pl: Śledzę rozwój AI i stosuję ją w codziennej pracy inżynierskiej. Nie mam jeszcze komercyjnego wdrożenia produktu AI, więc podaję ją jako kierunek.
+    basis: { en: "Direction, not commercial experience", pl: "Kierunek rozwoju, nie doświadczenie komercyjne" }

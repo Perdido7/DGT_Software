@@ -1,0 +1,32 @@
+node_modules/
+dist/
+dist-ssr/
+bin/
+obj/
+*.user
+*.log
+*.tsbuildinfo
+.vs/
+.vscode/*
+.idea/
+.DS_Store
+TestResults/
+test-results/
+playwright-report/
+coverage/
+
+# Build outputs copied into the web app
+src/frontend/public/cv/
+src/backend/**/wwwroot/
+
+# Local emulator state and configuration
+.azurite/
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+infrastructure/bicep/*.local.bicepparam
+
+# Private originals: never commit, never copy into an image
+source-materials/*
+!source-materials/README.md

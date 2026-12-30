@@ -1,0 +1,46 @@
+id: intive-engineer
+company: intive
+role: Software Engineer
+client: null
+contract: false
+start: 2018-05
+end: 2020-07
+location: Wrocław
+domain: { en: "Financial forecasting and business applications", pl: "Prognozy finansowe i aplikacje biznesowe" }
+tags: [backend, fullstack, architecture]
+technologies: [dotnet, csharp, aspnet-core, sql-server, angular, polymer, javascript, css, jenkins, rest, unit-testing]
+summary:
+  en: Full stack development of business applications in .NET, SQL Server, Angular and Polymer.
+  pl: Rozwój full stack aplikacji biznesowych w .NET, SQL Server, Angular i Polymer.
+achievements: []
+architecture:
+  - en: Designed and implemented system architecture together with the system architect.
+    pl: Projektowanie i implementacja architektury systemu wspólnie z architektem.
+  - en: Designed application architecture from the product owner's requirements.
+    pl: Projektowanie architektury aplikacji na podstawie wymagań product ownera.
+responsibilities:
+  - en: Built backend services, Web API endpoints and unit tests.
+    pl: Tworzenie usług backendowych, endpointów Web API i testów jednostkowych.
+  - en: Designed SQL Server tables, relationships, triggers and migrations, and carried out data transformations.
+    pl: Projektowanie tabel, relacji, triggerów i migracji SQL Server oraz transformacje danych.
+  - en: Built pages and components in Angular and Polymer 2.
+    pl: Tworzenie stron i komponentów w Angular i Polymer 2.
+challenges:
+  - en: One forecasting product delivered as web, desktop and mobile applications.
+    pl: Jeden produkt do prognoz dostarczany jako aplikacja webowa, desktopowa i mobilna.
+leadership:
+  - en: Mentored less experienced developers in web development and helped testers trace issues in code.
+    pl: Mentoring mniej doświadczonych programistów w obszarze web i pomoc testerom w lokalizowaniu błędów w kodzie.
+engagements:
+  - name: RL360 Illustration System
+    generic: { en: "Financial forecasting system", pl: "System prognoz finansowych" }
+    technologies: [dotnet, sql-server, angular]
+    text:
+      en: Features for a forecasting system with web, desktop (.NET Core) and mobile (Xamarin) versions.
+      pl: Funkcje systemu prognoz w wersji webowej, desktopowej (.NET Core) i mobilnej (Xamarin).
+  - name: LegTrace2
+    generic: { en: "Business web application", pl: "Biznesowa aplikacja webowa" }
+    technologies: [dotnet, sql-server, polymer, jenkins]
+    text:
+      en: Architecture, data model, services and views for a .NET and Polymer 2 application with Jenkins CI.
+      pl: Architektura, model danych, usługi i widoki aplikacji w .NET i Polymer 2 z CI w Jenkins.

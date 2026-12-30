@@ -1,0 +1,41 @@
+id: link-group
+company: Link Group
+role: Senior Software Engineer
+client:
+  name: Hitachi
+  generic: { en: "an international technology company", pl: "międzynarodowa firma technologiczna" }
+contract: true
+start: 2025-02
+end: 2026-03
+location: { en: "Remote", pl: "Zdalnie" }
+domain: { en: "Retail operations", pl: "Operacje handlu detalicznego" }
+tags: [backend, cloud, devops, architecture, fullstack]
+technologies: [dotnet, csharp, aspnet-core, azure, gcp, kubernetes, react, github-actions, trunk-based, microservices, cloud-native, rest, unit-testing, integration-testing, stryker, production-support]
+summary:
+  en: >-
+    Developed and maintained a planogram system within a large store-operations ecosystem. It supports product placement
+    and data-driven decisions for an external retail client.
+  pl: >-
+    Rozwój i utrzymanie systemu planogramów w dużym ekosystemie operacji sklepowych. System wspiera rozmieszczenie
+    produktów i decyzje oparte na danych u zewnętrznego klienta z branży retail.
+achievements:
+  - en: Maintained about 90% unit and integration test coverage and checked test quality with Stryker mutation testing.
+    pl: Utrzymanie około 90% pokrycia testami jednostkowymi i integracyjnymi oraz kontrola jakości testów testami mutacyjnymi Stryker.
+architecture:
+  - en: Took features from business and technical analysis through solution design and technical documentation to production.
+    pl: Prowadzenie funkcji od analizy biznesowej i technicznej, przez projekt rozwiązania i dokumentację techniczną, po produkcję.
+responsibilities:
+  - en: Developed .NET microservices, backend services and API integrations in a distributed architecture.
+    pl: Rozwój mikroserwisów .NET, usług backendowych i integracji API w architekturze rozproszonej.
+  - en: Operated Kubernetes clusters, including deployments, configuration and troubleshooting.
+    pl: Utrzymanie klastrów Kubernetes, w tym wdrożenia, konfiguracja i diagnostyka.
+  - en: Managed environments in Microsoft Azure and Google Cloud and supported production releases.
+    pl: Zarządzanie środowiskami w Microsoft Azure i Google Cloud oraz wsparcie wydań produkcyjnych.
+  - en: Contributed to CI/CD pipelines and a trunk-based delivery strategy.
+    pl: Współtworzenie pipeline'ów CI/CD i strategii trunk-based development.
+challenges:
+  - en: Keeping one delivery model across two cloud platforms while the services stayed in production use.
+    pl: Utrzymanie jednego modelu dostarczania na dwóch platformach chmurowych przy usługach stale używanych na produkcji.
+leadership:
+  - en: Worked with analysts, architects and QA in an international, cross-functional Scrum team.
+    pl: Współpraca z analitykami, architektami i QA w międzynarodowym, interdyscyplinarnym zespole Scrum.

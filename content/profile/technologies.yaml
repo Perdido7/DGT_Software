@@ -1,0 +1,141 @@
+# evidence:
+#   commercial - named in at least one position (positions are derived from content/experience)
+#   declared   - listed in the source CV's skills, without a role that describes it
+#   this-site  - used to build this portfolio; no commercial claim
+#   direction  - interest or learning goal
+domains:
+  - { id: backend, title: { en: "Backend", pl: "Backend" } }
+  - { id: frontend, title: { en: "Frontend", pl: "Frontend" } }
+  - { id: cloud, title: { en: "Cloud", pl: "Chmura" } }
+  - { id: distributed, title: { en: "Distributed systems", pl: "Systemy rozproszone" } }
+  - { id: architecture, title: { en: "Architecture", pl: "Architektura" } }
+  - { id: databases, title: { en: "Data", pl: "Dane" } }
+  - { id: messaging, title: { en: "Integration and messaging", pl: "Integracja i komunikaty" } }
+  - { id: devops, title: { en: "DevOps", pl: "DevOps" } }
+  - { id: testing, title: { en: "Testing", pl: "Testy" } }
+  - { id: observability, title: { en: "Observability", pl: "Obserwowalność" } }
+  - { id: security, title: { en: "Security", pl: "Bezpieczeństwo" } }
+  - { id: ai, title: { en: "AI", pl: "AI" } }
+
+items:
+  - { id: dotnet, label: .NET, domain: backend, evidence: commercial, note: { en: "The backbone of my work since 2015, from ASP.NET MVC to microservices.", pl: "Podstawa mojej pracy od 2015 roku, od ASP.NET MVC po mikroserwisy." } }
+  - { id: csharp, label: "C#", domain: backend, evidence: commercial, note: { en: "Primary language across the .NET roles.", pl: "Główny język w rolach .NET." } }
+  - { id: aspnet-core, label: ASP.NET Core, domain: backend, evidence: commercial, note: { en: "Web APIs and services on .NET Core and later.", pl: "Web API i usługi na .NET Core i nowszych." } }
+  - { id: aspnet-mvc, label: ASP.NET MVC, domain: backend, evidence: commercial, note: { en: "Manufacturing systems at DSR and an endpoint-security console.", pl: "Systemy produkcyjne w DSR i konsola endpoint security." } }
+  - { id: wcf, label: WCF, domain: backend, evidence: commercial, note: { en: "SOAP and JSON services for enterprise integrations.", pl: "Usługi SOAP i JSON dla integracji enterprise." } }
+  - { id: python, label: Python 3, domain: backend, evidence: commercial, note: { en: "Configured and implemented microservices.", pl: "Konfiguracja i implementacja mikroserwisów." } }
+  - { id: java, label: Java 11, domain: backend, evidence: commercial, note: { en: "Microservice features and subsystem integrations.", pl: "Funkcje mikroserwisów i integracje podsystemów." } }
+
+  - { id: react, label: React, domain: frontend, evidence: commercial, note: { en: "Used with Gatsby, Next.js and in retail systems.", pl: "Używany z Gatsby, Next.js i w systemach retail." } }
+  - { id: nextjs, label: Next.js, domain: frontend, evidence: commercial, note: { en: "Led frontend development of an e-commerce platform.", pl: "Prowadzenie frontendu platformy e-commerce." } }
+  - { id: gatsby, label: Gatsby, domain: frontend, evidence: commercial, note: { en: "Static page engine driven by CMS models.", pl: "Silnik stron statycznych sterowany modelami CMS." } }
+  - { id: angular, label: Angular, domain: frontend, evidence: commercial, note: { en: "Views and components for financial forecasting tools.", pl: "Widoki i komponenty narzędzi do prognoz finansowych." } }
+  - { id: polymer, label: Polymer 2, domain: frontend, evidence: commercial, note: { en: "Web-component frontend on LegTrace2.", pl: "Frontend oparty na web components w LegTrace2." } }
+  - { id: javascript, label: JavaScript, domain: frontend, evidence: commercial, note: { en: "In use since 2015, starting with jQuery views.", pl: "Używany od 2015 roku, początkowo z jQuery." } }
+  - { id: typescript, label: TypeScript, domain: frontend, evidence: this-site, note: { en: "This site is written in strict TypeScript. The source CV does not name it.", pl: "Ta strona jest napisana w TypeScript w trybie strict. Źródłowe CV go nie wymienia." } }
+  - { id: css, label: CSS / Sass / LESS, domain: frontend, evidence: commercial, note: { en: "Styling with CSS3 and both preprocessors.", pl: "Stylowanie w CSS3 i obu preprocesorach." } }
+  - { id: threejs, label: Three.js, domain: frontend, evidence: this-site, note: { en: "The interactive scenes on this site.", pl: "Interaktywne sceny na tej stronie." } }
+
+  - { id: azure, label: Microsoft Azure, domain: cloud, evidence: commercial, note: { en: "Hosting and environment management for .NET services.", pl: "Hosting i zarządzanie środowiskami usług .NET." } }
+  - { id: gcp, label: Google Cloud, domain: cloud, evidence: commercial, note: { en: "Environment management alongside Azure.", pl: "Zarządzanie środowiskami równolegle z Azure." } }
+  - { id: aws, label: AWS, domain: cloud, evidence: declared, note: { en: "Listed among my cloud skills, without a role that describes it in detail.", pl: "Wymieniony wśród umiejętności chmurowych, bez roli, która opisuje go szczegółowo." } }
+  - { id: container-apps, label: Azure Container Apps, domain: cloud, evidence: this-site, note: { en: "Target host for this site.", pl: "Docelowy hosting tej strony." } }
+
+  - { id: kubernetes, label: Kubernetes, domain: distributed, evidence: commercial, note: { en: "Deployments, configuration and troubleshooting of clusters.", pl: "Wdrożenia, konfiguracja i diagnostyka klastrów." } }
+  - { id: microservices, label: Microservices, domain: distributed, evidence: commercial, note: { en: "Developed in .NET, Python and Java.", pl: "Rozwijane w .NET, Pythonie i Javie." } }
+
+  - { id: soa, label: Service-oriented architecture, domain: architecture, evidence: commercial, note: { en: "Target architecture of a SmartIQ migration.", pl: "Docelowa architektura migracji SmartIQ." } }
+  - { id: mach, label: MACH architecture, domain: architecture, evidence: commercial, note: { en: "Microservices, API-first, cloud-native, headless e-commerce.", pl: "Mikroserwisy, API-first, cloud-native, headless w e-commerce." } }
+  - { id: cloud-native, label: Cloud-native design, domain: architecture, evidence: commercial, note: { en: "Design approach on retail and e-commerce platforms.", pl: "Podejście projektowe na platformach retail i e-commerce." } }
+
+  - { id: sql-server, label: SQL Server, domain: databases, evidence: commercial, note: { en: "Schemas, relationships, triggers, migrations and data transformations.", pl: "Schematy, relacje, triggery, migracje i transformacje danych." } }
+  - { id: contentful, label: Contentful, domain: databases, evidence: commercial, note: { en: "Headless content models on two projects.", pl: "Modele treści headless w dwóch projektach." } }
+  - { id: table-storage, label: Azure Table Storage, domain: databases, evidence: this-site, note: { en: "Stores this site's anonymous analytics.", pl: "Przechowuje anonimową analitykę tej strony." } }
+
+  - { id: rest, label: REST, domain: messaging, evidence: commercial, note: { en: "Web API endpoints and enterprise integrations.", pl: "Endpointy Web API i integracje enterprise." } }
+  - { id: soap, label: SOAP, domain: messaging, evidence: commercial, note: { en: "Contracts with enveloped payloads for enterprise clients.", pl: "Kontrakty z kopertami komunikatów dla klientów enterprise." } }
+  - { id: webhooks, label: Webhooks, domain: messaging, evidence: commercial, note: { en: "Event-driven communication between systems.", pl: "Komunikacja zdarzeniowa między systemami." } }
+  - { id: event-driven, label: Event-driven design, domain: messaging, evidence: commercial, note: { en: "Practised through webhooks. The CV names no message broker, so none is claimed.", pl: "Praktykowane przez webhooki. CV nie wymienia brokera komunikatów, więc nie jest deklarowany." } }
+  - { id: graphql, label: GraphQL, domain: messaging, evidence: commercial, note: { en: "Queries against Contentful.", pl: "Zapytania do Contentful." } }
+  - { id: smartiq, label: Intelledox SmartIQ, domain: messaging, evidence: commercial, note: { en: "Set up and configured during a migration.", pl: "Uruchomienie i konfiguracja w ramach migracji." } }
+  - { id: inspire, label: Quadient Inspire, domain: messaging, evidence: commercial, note: { en: "Customer-communication projects for the financial sector.", pl: "Projekty komunikacji z klientem dla sektora finansowego." } }
+  - { id: dynamics, label: Dynamics 365, domain: messaging, evidence: commercial, note: { en: "Administration and Office 365 integration.", pl: "Administracja i integracja z Office 365." } }
+
+  - { id: terraform, label: Terraform, domain: devops, evidence: commercial, note: { en: "Consistent development and production environments.", pl: "Spójne środowiska deweloperskie i produkcyjne." } }
+  - { id: github-actions, label: GitHub Actions, domain: devops, evidence: commercial, note: { en: "CI/CD for feature-branch and trunk-based flows.", pl: "CI/CD dla feature branch i trunk-based." } }
+  - { id: jenkins, label: Jenkins, domain: devops, evidence: commercial, note: { en: "Continuous integration and pipeline elements.", pl: "Ciągła integracja i elementy pipeline'ów." } }
+  - { id: trunk-based, label: Trunk-based delivery, domain: devops, evidence: commercial, note: { en: "Release strategy on two platforms.", pl: "Strategia wydań na dwóch platformach." } }
+  - { id: docker, label: Docker, domain: devops, evidence: this-site, note: { en: "This site ships as a container. The source CV does not name Docker.", pl: "Ta strona działa jako kontener. Źródłowe CV nie wymienia Dockera." } }
+  - { id: bicep, label: Bicep, domain: devops, evidence: this-site, note: { en: "Describes this site's Azure resources.", pl: "Opisuje zasoby Azure tej strony." } }
+
+  - { id: unit-testing, label: Unit testing, domain: testing, evidence: commercial, note: { en: "Part of delivery since 2018.", pl: "Część dostarczania od 2018 roku." } }
+  - { id: integration-testing, label: Integration testing, domain: testing, evidence: commercial, note: { en: "Included in the roughly 90% coverage target.", pl: "Objęte celem około 90% pokrycia." } }
+  - { id: stryker, label: Stryker mutation testing, domain: testing, evidence: commercial, note: { en: "Checks whether tests can detect a broken change.", pl: "Sprawdza, czy testy wykryją błędną zmianę." } }
+  - { id: playwright, label: Playwright, domain: testing, evidence: this-site, note: { en: "End-to-end and accessibility tests of this site.", pl: "Testy end-to-end i dostępności tej strony." } }
+
+  - { id: health-checks, label: Structured logs and health checks, domain: observability, evidence: this-site, note: { en: "How this site reports its state. Monitoring tools used commercially are not named in the CV.", pl: "Tak ta strona raportuje swój stan. CV nie wymienia narzędzi monitoringu z projektów komercyjnych." } }
+  - { id: production-support, label: Production support, domain: observability, evidence: commercial, note: { en: "Environment configuration, troubleshooting and production stability.", pl: "Konfiguracja środowisk, diagnostyka i stabilność produkcji." } }
+
+  - { id: okta, label: Okta, domain: security, evidence: commercial, note: { en: "Authentication and authorization in an enterprise integration.", pl: "Uwierzytelnianie i autoryzacja w integracji enterprise." } }
+  - { id: endpoint-security, label: Endpoint security products, domain: security, evidence: commercial, note: { en: "Feature work on Cylance-based and unified endpoint security products.", pl: "Rozwój funkcji w produktach Cylance i unified endpoint security." } }
+  - { id: entra-id, label: Microsoft Entra ID, domain: security, evidence: this-site, note: { en: "Protects this site's private dashboard.", pl: "Chroni prywatny panel tej strony." } }
+
+  - { id: ai-engineering, label: AI-assisted engineering, domain: ai, evidence: direction, note: { en: "Applied in daily work. A direction, not a commercial specialization.", pl: "Stosowane w codziennej pracy. Kierunek, nie komercyjna specjalizacja." } }
+
+# Conceptual relations. Shared positions add further links automatically.
+relations:
+  - [csharp, dotnet]
+  - [dotnet, aspnet-core]
+  - [dotnet, aspnet-mvc]
+  - [dotnet, wcf]
+  - [wcf, soap]
+  - [wcf, soa]
+  - [aspnet-core, rest]
+  - [aspnet-core, microservices]
+  - [microservices, kubernetes]
+  - [microservices, python]
+  - [microservices, java]
+  - [microservices, event-driven]
+  - [event-driven, webhooks]
+  - [kubernetes, azure]
+  - [kubernetes, gcp]
+  - [terraform, azure]
+  - [terraform, cloud-native]
+  - [mach, microservices]
+  - [mach, nextjs]
+  - [mach, contentful]
+  - [graphql, contentful]
+  - [gatsby, graphql]
+  - [react, nextjs]
+  - [react, gatsby]
+  - [react, typescript]
+  - [react, threejs]
+  - [javascript, react]
+  - [javascript, angular]
+  - [javascript, polymer]
+  - [javascript, css]
+  - [sql-server, dotnet]
+  - [github-actions, trunk-based]
+  - [github-actions, terraform]
+  - [jenkins, python]
+  - [stryker, unit-testing]
+  - [unit-testing, integration-testing]
+  - [integration-testing, dotnet]
+  - [okta, soap]
+  - [okta, rest]
+  - [smartiq, wcf]
+  - [endpoint-security, python]
+  - [endpoint-security, java]
+  - [production-support, kubernetes]
+  - [health-checks, aspnet-core]
+  - [container-apps, docker]
+  - [container-apps, azure]
+  - [bicep, azure]
+  - [table-storage, azure]
+  - [entra-id, azure]
+  - [playwright, typescript]
+  - [ai-engineering, dotnet]
+  - [ai-engineering, github-actions]
+  - [aws, terraform]
+  - [cloud-native, kubernetes]
+  - [dynamics, rest]
