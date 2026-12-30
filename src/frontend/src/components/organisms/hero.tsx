@@ -86,7 +86,7 @@ export function Hero() {
         </div>
 
         <div className="relative max-lg:-mx-3 max-lg:pb-28 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[32%]">
-          <div className={cn('lg:absolute lg:inset-0 lg:grid lg:place-items-center lg:pr-[3vw] lg:pb-14', show3d && 'lg:hidden')}>
+          <div className={cn('lg:absolute lg:inset-0 lg:grid lg:place-items-center lg:pr-[3vw] lg:pb-14 transition-[opacity,visibility] duration-700', show3d && 'lg:invisible lg:opacity-0')}>
             <IsoBoard
               className="mx-auto max-w-[54rem]"
               title={ui.hero.boardLabel}

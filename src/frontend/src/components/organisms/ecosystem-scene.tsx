@@ -71,13 +71,15 @@ export default function EcosystemScene({ model, labels, running, title, onToggle
   );
 }
 
-/** The 2D board stays on screen until the scene has drawn something to replace it with. */
+/** The 2D board stays until the scene has drawn. The first frames only compile shaders and can take long, so they do not count. */
 function FirstFrame({ onReady }: { onReady: () => void }) {
-  const drawn = useRef(false);
+  const frames = useRef(0);
+  const invalidate = useThree((s) => s.invalidate);
   useFrame(() => {
-    if (drawn.current) return;
-    drawn.current = true;
-    requestAnimationFrame(onReady);
+    if (frames.current > 3) return;
+    frames.current++;
+    if (frames.current > 3) requestAnimationFrame(onReady);
+    else invalidate();
   });
   return null;
 }
