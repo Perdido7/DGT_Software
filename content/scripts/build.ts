@@ -1,9 +1,14 @@
 // Validates content/** and writes one resolved, publishable JSON file per locale to content/dist.
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { contentSchema, locales, type Locale, type PublicContent, type SourceContent } from '../schema/index.ts';
+
+/** Unchanged files keep their timestamp, so a running dev server does not reload for nothing. */
+function writeIfChanged(path: string, text: string) {
+  if (!existsSync(path) || readFileSync(path, 'utf8') !== text) writeFileSync(path, text);
+}
 
 const root = join(import.meta.dirname, '..');
 const readYaml = (path: string): unknown => parse(readFileSync(join(root, path), 'utf8'));
@@ -70,7 +75,7 @@ if (import.meta.main) {
   const source = loadContent();
   const dist = join(root, 'dist');
   mkdirSync(dist, { recursive: true });
-  for (const locale of locales) writeFileSync(join(dist, `${locale}.json`), JSON.stringify(toPublic(source, locale)));
-  writeFileSync(join(dist, 'schema.json'), JSON.stringify(z.toJSONSchema(contentSchema, { io: 'input' }), null, 2));
+  for (const locale of locales) writeIfChanged(join(dist, `${locale}.json`), JSON.stringify(toPublic(source, locale)));
+  writeIfChanged(join(dist, 'schema.json'), JSON.stringify(z.toJSONSchema(contentSchema, { io: 'input' }), null, 2));
   console.log(`content: ${source.positions.length} positions, ${source.projects.length} projects, ${source.technologies.items.length} technologies`);
 }

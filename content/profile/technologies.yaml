@@ -73,7 +73,7 @@ items:
   - { id: stryker, label: Stryker mutation testing, domain: testing, evidence: commercial, note: { en: "Checks whether tests can detect a broken change.", pl: "Sprawdza, czy testy wykryją błędną zmianę." } }
   - { id: playwright, label: Playwright, domain: testing, evidence: this-site, note: { en: "End-to-end and accessibility tests of this site.", pl: "Testy end-to-end i dostępności tej strony." } }
 
-  - { id: health-checks, label: Structured logs and health checks, domain: observability, evidence: this-site, note: { en: "How this site reports its state. Monitoring tools used commercially are not named in the CV.", pl: "Tak ta strona raportuje swój stan. CV nie wymienia narzędzi monitoringu z projektów komercyjnych." } }
+  - { id: health-checks, label: Logs and health checks, domain: observability, evidence: this-site, note: { en: "How this site reports its state. Monitoring tools used commercially are not named in the CV.", pl: "Tak ta strona raportuje swój stan. CV nie wymienia narzędzi monitoringu z projektów komercyjnych." } }
   - { id: production-support, label: Production support, domain: observability, evidence: commercial, note: { en: "Environment configuration, troubleshooting and production stability.", pl: "Konfiguracja środowisk, diagnostyka i stabilność produkcji." } }
 
   - { id: okta, label: Okta, domain: security, evidence: commercial, note: { en: "Authentication and authorization in an enterprise integration.", pl: "Uwierzytelnianie i autoryzacja w integracji enterprise." } }

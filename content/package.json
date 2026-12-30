@@ -7,7 +7,11 @@
     ".": "./schema/index.ts",
     "./build": "./scripts/build.ts",
     "./en.json": "./dist/en.json",
-    "./pl.json": "./dist/pl.json"
+    "./pl.json": "./dist/pl.json",
+    "./ui/en": "./translations/en.ts",
+    "./ui/pl": "./translations/pl.ts",
+    "./playground/en": "./translations/playground.en.ts",
+    "./playground/pl": "./translations/playground.pl.ts"
   },
   "scripts": {
     "build": "node scripts/build.ts"
