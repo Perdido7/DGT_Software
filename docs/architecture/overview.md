@@ -71,7 +71,9 @@ The home page tells one story in a fixed order: `hero`, `skills`, `roadmap`, `wo
 
 Every page is prerendered in both languages and complete without JavaScript, including the whole tree of the roadmap. Sections below the first screen hydrate when they come near. The build also stores a Brotli copy of every text file, and the server sends it to browsers that accept it; other encodings are produced per request.
 
-**The skills** come from two files. `competencies` in `profile.yaml` puts every technology into exactly one area, which is one leaf. The build compares the roles with `recentSince` in `technologies.yaml` and marks each technology as recent, earlier, declared or used only on this site. The home page, the recruiter page and the CVs read the same result. The lab shows the relations between the technologies instead, by domain.
+**The skills** come from two files. `competencies` in `profile.yaml` puts every technology into exactly one area, which is one leaf. The build adds up the time in the roles that name a technology and turns the years into a level from 1 to 5; the thresholds are in `content/schema/levels.ts`. Years stated by the owner in `technologies.yaml` replace the computed ones. The home page shows the level as a twig, and the recruiter page orders its lists by it. Technologies used only in this project appear only in the lab. The CVs show no levels; they compare the roles with `recentSince` to list older technologies separately. The lab shows the relations between the technologies instead, by domain.
+
+**The owl** on the branch is decoration. It blinks with a CSS animation that changes only `transform`, pauses while the owl is off the screen and does not run with reduced motion.
 
 **The tree** is drawn by code from `src/frontend/src/lib/tree`, with a fixed random seed, so the server and the browser draw the same one. The reading position decides its age; the drawing is changed directly in the document, and React only learns which stage is being read. With reduced motion the tree is complete from the start.
 

@@ -31,14 +31,52 @@ After an answer, edit the YAML file in the table and run `npm run content && npm
 
 | # | Question | Until then |
 | --- | --- | --- |
-| 14 | In which role did you use AWS? It is listed without one. | Marked "declared", not "commercial". |
+| 14 | In which role did you use AWS, or for how many years? It is listed without a role. | Shown at the lowest level. |
 | 15 | C# is never named in the CV, only .NET and ASP.NET. | Marked commercial, because .NET backend work implies it. Please confirm. |
-| 16 | Have you used PostgreSQL, Redis, Helm, Docker, TypeScript, message brokers or monitoring tools commercially? | None is claimed as commercial experience. TypeScript and Docker appear only as technologies of this site. Running AI tools in containers is stated in your words, without naming a container tool. |
+| 16 | Have you used PostgreSQL, Redis, Helm, Docker, TypeScript, message brokers or monitoring tools commercially? | None is claimed as commercial experience. TypeScript and Docker are used in this project, so they appear only on the technology map in the lab, not among the skills. Running AI tools in containers is stated in your words, without naming a container tool. |
 | 17 | The CV writes ".NET Standard (web version)". Did it mean ASP.NET? | Written as .NET. |
-| 18 | Answered on 30 December 2026: about two years of fluent work with AI tools, including Cursor, GitHub Copilot and Claude. Still open: is there a client or a project where you used them that you may name? | The tools are marked "declared". No client, project or number is given. |
-| 19 | Have you used SQL Server, Dynamics 365, Quadient Inspire, Angular or Polymer after July 2020? The CV names them only in older roles. | Shown as "earlier". Everything named in a role since July 2020 counts as current; the date is `recentSince`. |
+| 18 | Answered on 30 December 2026: about two years of fluent work with AI tools, including Cursor, GitHub Copilot and Claude. Still open: is there a client or a project where you used them that you may name? | The tools are shown at level 2, from these two years. No client, project or number is given. |
+| 19 | Have you used SQL Server, Dynamics 365, Quadient Inspire, Angular or Polymer after July 2020? The CV names them only in older roles. | The years stop in July 2020. The Premium CV lists these technologies as earlier ones; the date is `recentSince`. |
+| 20 | Are the levels in the table below right? | The site shows them as computed. |
 
-Change these in `content/profile/technologies.yaml` and, for question 19, in the role in `content/experience/`.
+Each answer is a change of one line:
+
+- **A role used the technology:** add its id to `technologies` of the role in `content/experience/`. If the technology is marked `declared` or `this-site`, change its `evidence` to `commercial` in `content/profile/technologies.yaml`.
+- **You know the years, but no role names it:** in `technologies.yaml` set `evidence: declared, stated: { years: 3, source: "owner, date" }`.
+- **The computed years are wrong:** add only `stated`. It replaces the computed value.
+
+### Years and levels, please confirm
+
+The skills section shows a level as a twig with up to five leaflets. The build adds up the time in the roles that name a technology. An overlap counts once and a gap does not count. The result is an **upper bound**: a role of four years that names a technology does not prove four years with it.
+
+| Level | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Years | under 1 | from 1 | from 3 | from 7 | from 10 |
+
+| Technology | Years | Level |
+| --- | ---: | ---: |
+| .NET, C# | 9.7 | 4 |
+| JavaScript | 9.5 | 4 |
+| CSS / Sass / LESS | 8.3 | 4 |
+| REST | 7.8 | 4 |
+| Jenkins | 6.5 | 3 |
+| ASP.NET MVC | 6.2 | 3 |
+| React, GitHub Actions | 5.4 | 3 |
+| Python 3, Java 11, Next.js, Gatsby, Terraform, GraphQL, Contentful | 4.3 | 3 |
+| ASP.NET Core | 3.3 | 3 |
+| Angular, Polymer 2, SQL Server | 2.2 | 2 |
+| WCF, SOAP | 2.1 | 2 |
+| Cursor, GitHub Copilot, Claude | 2, as you said | 2 |
+| Quadient Inspire | 1.8 | 2 |
+| Microsoft Azure | 1.3 | 2 |
+| Dynamics 365 | 1.2 | 2 |
+| Google Cloud, Kubernetes, Stryker | 1.1 | 2 |
+| Webhooks, Intelledox SmartIQ, Okta | 0.3 | 1 |
+| AWS | no role | 1 |
+
+Look first at **Azure, Google Cloud and Kubernetes**. The opening text presents them as main skills, and the roles give them only level 2.
+
+Ways of working, such as microservices or unit testing, are listed without a level.
 
 ## Values on the roadmap, reviewed
 
