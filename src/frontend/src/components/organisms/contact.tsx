@@ -5,6 +5,7 @@ import { useBundle } from '@/app/bundle';
 import { Button } from '@/components/atoms/button';
 import { Section } from '@/components/atoms/section';
 import { CvTable } from '@/components/molecules/cv-table';
+import { ProfileLinks } from '@/components/molecules/profile-links';
 import { analytics } from '@/lib/analytics';
 
 export function Contact() {
@@ -38,16 +39,7 @@ export function Contact() {
               {copied ? <CheckIcon data-icon="inline-start" /> : <CopyIcon data-icon="inline-start" />}
               <span aria-live="polite">{copied ? ui.contact.copied : ui.contact.copy}</span>
             </Button>
-            {contact.linkedin && (
-              <a className="link" href={contact.linkedin} rel="noopener" onClick={() => analytics.track('link_click', 'linkedin')}>
-                {ui.contact.linkedin}
-              </a>
-            )}
-            {contact.github && (
-              <a className="link" href={contact.github} rel="noopener" onClick={() => analytics.track('link_click', 'github')}>
-                {ui.contact.github}
-              </a>
-            )}
+            <ProfileLinks repository />
           </div>
           <p className="mt-8 text-muted-foreground">{content.profile.cooperation.join('. ')}.</p>
         </div>

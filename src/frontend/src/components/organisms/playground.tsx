@@ -1,7 +1,7 @@
 import { PauseIcon, PlayIcon, RotateCcwIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
-import { useBundle } from '@/app/bundle';
+import { usePlayground, useUi } from '@/app/bundle';
 import { Button } from '@/components/atoms/button';
 import { Label } from '@/components/atoms/label';
 import { Section } from '@/components/atoms/section';
@@ -19,7 +19,8 @@ import type { Scenario } from '@/lib/sim/simulation';
 import { cn } from '@/lib/utils';
 
 export function Playground() {
-  const { ui, playground } = useBundle();
+  const ui = useUi();
+  const playground = usePlayground();
   const [active, setActive] = useState(scenarios[0]!.id);
 
   return (
@@ -27,7 +28,7 @@ export function Playground() {
       <Tabs value={active} onValueChange={(value) => setActive(value as string)}>
         <TabsList aria-label={ui.playground.scenario} className="mb-6 h-auto! max-w-full flex-wrap justify-start gap-1 bg-transparent p-0">
           {scenarios.map((s) => (
-            <TabsTrigger key={s.id} value={s.id} className="h-10 flex-none border border-border bg-background px-3.5 data-active:border-request/70 data-active:bg-request/12 dark:data-active:border-request/60 dark:data-active:bg-request/12">
+            <TabsTrigger key={s.id} value={s.id} className="h-10 flex-none border border-border bg-background px-3.5 data-active:border-brand/70 data-active:bg-brand/12 dark:data-active:border-brand/60 dark:data-active:bg-brand/12">
               {playground[s.id]!.name}
             </TabsTrigger>
           ))}
@@ -46,7 +47,8 @@ const initialValues = (scenario: Scenario) =>
   Object.fromEntries(scenario.controls.flatMap((c) => (c.type === 'button' ? [] : [[c.id, c.initial]]))) as Record<string, number | boolean>;
 
 function Lab({ scenario }: { scenario: Scenario }) {
-  const { ui, playground } = useBundle();
+  const ui = useUi();
+  const playground = usePlayground();
   const text = playground[scenario.id]!;
   const t = ui.playground;
   const [run, setRun] = useState(0);
@@ -84,7 +86,7 @@ function Lab({ scenario }: { scenario: Scenario }) {
           <div className="grid flex-1 place-items-center overflow-hidden px-2 pt-4 pb-2 sm:px-6">
             <IsoBoard
               className="max-w-[46rem]"
-              title={t.boardLabel(text.name)}
+              title={t.boardLabel({ name: text.name })}
               nodes={nodes}
               edges={scenario.board.edges}
               states={sim.nodes}

@@ -2,7 +2,9 @@ import type { ReactNode } from 'react';
 
 import { useBundle } from '@/app/bundle';
 import { CvTable } from '@/components/molecules/cv-table';
+import { Portrait } from '@/components/atoms/portrait';
 import { CvMenu } from '@/components/molecules/cv-menu';
+import { ProfileLinks } from '@/components/molecules/profile-links';
 import { analytics } from '@/lib/analytics';
 import { formatPeriod } from '@/lib/format';
 
@@ -17,10 +19,15 @@ export function RecruiterPage() {
   return (
     <div className="shell pt-10 pb-24 sm:pt-14">
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-        <div>
-          <h1 className="text-[clamp(2rem,1.5rem+2vw,3.1rem)]">{profile.identity.fullName}</h1>
-          <p className="mt-2 text-xl font-medium">{profile.identity.headline}</p>
-          <p className="text-muted-foreground">{profile.identity.positioning.join(', ')}</p>
+        <div className="flex gap-5 sm:items-end sm:gap-7">
+          <div className="w-24 shrink-0 sm:w-32">
+            <Portrait sizes="8rem" className="rounded-lg" />
+          </div>
+          <div>
+            <h1 className="text-[clamp(2rem,1.5rem+2vw,3.1rem)]">{profile.identity.fullName}</h1>
+            <p className="mt-2 text-xl font-medium">{profile.identity.headline}</p>
+            <p className="text-muted-foreground">{profile.identity.positioning.join(', ')}</p>
+          </div>
         </div>
         <CvMenu />
       </header>
@@ -88,13 +95,9 @@ export function RecruiterPage() {
             <a className="link break-all" href={`mailto:${profile.contact.email}`} onClick={() => analytics.once('contact_click', 'email')}>
               {profile.contact.email}
             </a>
-            {profile.contact.linkedin && (
-              <p className="mt-1.5">
-                <a className="link" href={profile.contact.linkedin} rel="noopener" onClick={() => analytics.track('link_click', 'linkedin')}>
-                  {ui.contact.linkedin}
-                </a>
-              </p>
-            )}
+            <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+              <ProfileLinks repository />
+            </p>
           </Block>
           <Block title={t.cooperation}>
             {profile.cooperation.map((c) => (

@@ -24,7 +24,7 @@ interface Props {
 type Controls = ComponentRef<typeof OrbitControls>;
 
 const colorOf = (evidence: Evidence, p: Palette) =>
-  ({ commercial: p.request, declared: p.dim, 'this-site': p.data, direction: p.event })[evidence];
+  ({ commercial: p.request, declared: p.dim, 'this-site': p.data })[evidence];
 
 const HOME: [number, number, number] = [27, 34, 27];
 const ZOOM = { min: 0.8, max: 3 };

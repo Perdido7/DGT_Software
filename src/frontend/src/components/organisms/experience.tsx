@@ -1,6 +1,7 @@
 import { PlusIcon } from 'lucide-react';
 import { AnimatePresence, domAnimation, LazyMotion, m } from 'motion/react';
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
 import type { Position, ProfileTag } from '@portfolio/content';
 
 import { useBundle } from '@/app/bundle';
@@ -32,19 +33,16 @@ export function Experience() {
     requestAnimationFrame(() => document.getElementById(`role-${id}`)?.scrollIntoView({ block: 'start' }));
   };
 
-  // Links such as #role-link-group from other sections open the role they point to.
+  // Links such as /experience#role-link-group open the role they point to.
+  const { hash, key } = useLocation();
   useEffect(() => {
-    const follow = () => {
-      const id = window.location.hash.replace('#role-', '');
-      if (content.positions.some((p) => p.id === id)) reveal(id);
-    };
-    follow();
-    window.addEventListener('hashchange', follow);
-    return () => window.removeEventListener('hashchange', follow);
-  }, [content]);
+    if (!hash.startsWith('#role-')) return;
+    const frame = requestAnimationFrame(() => reveal(hash.replace('#role-', '')));
+    return () => cancelAnimationFrame(frame);
+  }, [hash, key]);
 
   return (
-    <Section id="experience" title={ui.experience.title} intro={ui.experience.intro} className="border-t">
+    <Section id="experience" title={ui.experience.title} intro={ui.experience.intro} level={1}>
       <CareerBar onSelect={reveal} active={tag} />
       <div className="mt-10 mb-4 flex flex-wrap items-center gap-x-4 gap-y-3">
         <span id="experience-filter" className="text-sm text-muted-foreground">
@@ -67,7 +65,7 @@ export function Experience() {
           ))}
         </ToggleGroup>
         <span className="text-sm text-muted-foreground" aria-live="polite">
-          {ui.experience.count(shown.length)}
+          {ui.experience.count({ count: shown.length })}
         </span>
       </div>
       <LazyMotion features={domAnimation} strict>
@@ -98,7 +96,7 @@ function Role({ position: p, open, onToggle }: { position: Position; open: boole
       <article className="grid gap-x-12 gap-y-1 py-7 md:grid-cols-[11rem_minmax(0,1fr)]">
         <p className="tabular pt-1 text-sm text-muted-foreground">{formatPeriod(p.start, p.end, locale, ui.present)}</p>
         <div>
-          <h3 className="text-[1.35rem]">
+          <h2 className="text-[1.35rem]">
             <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={`details-${p.id}`} className="group flex w-full items-start gap-4 text-left">
               <span className="flex-1">
                 {p.role}
@@ -106,7 +104,7 @@ function Role({ position: p, open, onToggle }: { position: Position; open: boole
               </span>
               <PlusIcon aria-hidden="true" className={cn('mt-0.5 size-5 shrink-0 text-muted-foreground transition-transform group-hover:text-foreground', open && 'rotate-45')} />
             </button>
-          </h3>
+          </h2>
           <p className="mt-1.5 text-sm text-muted-foreground">
             {[p.domain, p.client && `${t.client}: ${p.client}`, p.contract && t.contract, p.location].filter(Boolean).join(' · ')}
           </p>
@@ -127,7 +125,7 @@ function Role({ position: p, open, onToggle }: { position: Position; open: boole
                     ([title, items]) =>
                       items.length > 0 && (
                         <div key={title}>
-                          <h4>{title}</h4>
+                          <h3>{title}</h3>
                           <ul className="mt-2 space-y-2 text-[0.96875rem] text-muted-foreground">
                             {items.map((item) => (
                               <li key={item}>{item}</li>
@@ -138,7 +136,7 @@ function Role({ position: p, open, onToggle }: { position: Position; open: boole
                   )}
                   {p.engagements.length > 0 && (
                     <div className="lg:col-span-2">
-                      <h4>{t.engagements}</h4>
+                      <h3>{t.engagements}</h3>
                       <dl className="mt-2 grid gap-x-10 gap-y-4 text-[0.96875rem] lg:grid-cols-2">
                         {p.engagements.map((e) => (
                           <div key={e.name}>
@@ -150,7 +148,7 @@ function Role({ position: p, open, onToggle }: { position: Position; open: boole
                     </div>
                   )}
                   <div className="lg:col-span-2">
-                    <h4>{t.technologies}</h4>
+                    <h3>{t.technologies}</h3>
                     <TechList ids={p.technologies} className="mt-2" />
                   </div>
                 </div>

@@ -1,5 +1,6 @@
 import type { Bundle } from './bundle';
 import { localize } from './bundle';
+import { textUrls } from './texts';
 
 /** Set at build time from VITE_SITE_URL. Without it, absolute URLs (canonical, sitemap, Open Graph) are left out. */
 export const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '');
@@ -13,7 +14,7 @@ export interface PageMeta {
   jsonLd?: object;
 }
 
-export const publicPaths = (bundle: Bundle) => ['/', '/recruiter', '/privacy', ...bundle.content.projects.map((p) => `/work/${p.id}`)];
+export const publicPaths = (bundle: Bundle) => ['/', '/experience', '/lab', '/recruiter', '/privacy', ...bundle.content.projects.map((p) => `/work/${p.id}`)];
 
 export function metaFor(path: string, { ui, content, locale }: Bundle): PageMeta {
   const { profile } = content;
@@ -37,9 +38,11 @@ export function metaFor(path: string, { ui, content, locale }: Bundle): PageMeta
       jsonLd: { '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: locale, mainEntity: person },
     };
   }
+  if (path === '/experience') return { title: ui.meta.experienceTitle, description: ui.meta.experienceDescription, path, index: true };
+  if (path === '/lab') return { title: ui.meta.labTitle, description: ui.meta.labDescription, path, index: true };
   if (path === '/privacy') return { title: ui.meta.privacyTitle, description: ui.meta.privacyDescription, path, index: true };
   const project = content.projects.find((p) => path === `/work/${p.id}`);
-  if (project) return { title: ui.meta.workTitle(project.title), description: project.teaser, path, index: true };
+  if (project) return { title: ui.meta.workTitle({ title: project.title }), description: project.teaser, path, index: true };
   return { title: ui.meta.notFoundTitle, description: ui.notFound.text, path, index: false };
 }
 
@@ -49,6 +52,8 @@ export function headHtml(meta: PageMeta, bundle: Bundle) {
   const absolute = (path: string) => `${siteUrl}${path}`;
   const tags = [
     `<title>${escape(meta.title)}</title>`,
+    // The script asks for these files only after it has started. Announced here, they arrive together with it.
+    ...textUrls(meta.path, bundle.locale).map((url) => `<link rel="preload" href="${url}" as="fetch" type="application/json" crossorigin="anonymous">`),
     `<meta name="description" content="${escape(meta.description)}">`,
     `<meta property="og:type" content="${meta.path.startsWith('/work/') ? 'article' : 'profile'}">`,
     `<meta property="og:title" content="${escape(meta.title)}">`,

@@ -1,55 +1,27 @@
-import { ArrowRightIcon, PauseIcon, PlayIcon, RotateCcwIcon } from 'lucide-react';
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { ArrowDownIcon, ArrowRightIcon } from 'lucide-react';
+import { useEffect } from 'react';
 
 import { useBundle } from '@/app/bundle';
-import { Button, buttonVariants } from '@/components/atoms/button';
+import { buttonVariants } from '@/components/atoms/button';
+import { Portrait } from '@/components/atoms/portrait';
+import { Branch } from '@/components/molecules/branch';
 import { CvMenu } from '@/components/molecules/cv-menu';
-import { IsoBoard } from '@/components/molecules/iso-board';
-import { useEngineClock } from '@/hooks/use-engine-clock';
-import { supports3D, useHydrated, useIdle, useMedia, useReducedMotion, useVisible } from '@/hooks/use-media';
+import { ProfileLinks } from '@/components/molecules/profile-links';
+import { useVisible } from '@/hooks/use-media';
 import { analytics } from '@/lib/analytics';
-import { Ecosystem, ecosystemBoard, type EcosystemNode } from '@/lib/sim/ecosystem';
-import { cn } from '@/lib/utils';
-
-const EcosystemScene = lazy(() => import('./ecosystem-scene'));
 
 export function Hero() {
   const { ui, content } = useBundle();
-  const { identity, valueProposition, contact, availability } = content.profile;
+  const { identity, valueProposition, experienceLabel, availability } = content.profile;
   const [ref, visible] = useVisible<HTMLElement>();
-  const [paused, setPaused] = useState(false);
-  const model = useMemo(() => new Ecosystem(), []);
-  const idle = useIdle();
-  const running = visible && idle && !paused;
-  const { refresh } = useEngineClock(model.engine, running);
-
   useEffect(() => {
     if (visible) analytics.sectionView('hero');
   }, [visible]);
 
-  const nodes = useMemo(() => ecosystemBoard.nodes.map((n) => ({ ...n, label: ui.hero.nodes[n.id as EcosystemNode] })), [ui]);
-  const status = model.status();
-  const template = ui.hero.status[status];
-  const message = typeof template === 'function' ? template(model.queue) : template;
-  const anyDown = nodes.some((n) => model.isDown(n.id as EcosystemNode));
-  const toggle = (id: string) => {
-    model.toggle(id as EcosystemNode);
-    analytics.once('graph_interaction');
-    refresh();
-  };
-  const actionLabel = (id: string) => {
-    const node = id as EcosystemNode;
-    return (model.isDown(node) ? ui.hero.bring : ui.hero.take)(ui.hero.nodes[node]);
-  };
-  const use3d = use3dScene(idle);
-  const [sceneReady, setSceneReady] = useState(false);
-  const show3d = use3d && sceneReady;
-  const coarse = useMedia('(pointer: coarse)');
-
   return (
-    <section ref={ref} id="hero" className="relative isolate overflow-clip border-b">
-      <div className="shell grid lg:min-h-[min(46rem,calc(100svh-4rem))] lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] lg:items-center">
-        <div className="relative z-10 pt-14 pb-6 sm:pt-20 lg:py-16">
+    <section ref={ref} id="hero" className="overflow-clip">
+      <div className="shell grid items-center gap-x-16 gap-y-10 pt-10 pb-14 sm:pt-16 lg:min-h-[min(46rem,calc(100svh-4rem))] lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:py-16 xl:gap-x-24">
+        <div>
           <h1 className="text-display">
             {identity.fullName.split(' ').map((part) => (
               <span key={part} className="block">
@@ -59,7 +31,8 @@ export function Hero() {
           </h1>
           <p className="mt-6 text-xl font-semibold tracking-tight">{identity.headline}</p>
           <p className="mt-1 text-muted-foreground">{identity.positioning.join(', ')}</p>
-          <p className="text-lead mt-6 max-w-md">{valueProposition}</p>
+          <p className="text-lead mt-6 max-w-xl">{valueProposition}</p>
+          <p className="mt-3 text-muted-foreground">{experienceLabel}.</p>
           {availability && <p className="mt-4">{availability}</p>}
           <div className="mt-8 flex flex-wrap items-center gap-2.5">
             <CvMenu />
@@ -67,80 +40,18 @@ export function Hero() {
               {ui.hero.contact}
               <ArrowRightIcon data-icon="inline-end" />
             </a>
-            {contact.linkedin && (
-              <a
-                href={contact.linkedin}
-                rel="noopener"
-                className={buttonVariants({ variant: 'ghost', size: 'lg' })}
-                onClick={() => analytics.track('link_click', 'linkedin')}
-              >
-                {ui.contact.linkedin}
-              </a>
-            )}
-            {contact.github && (
-              <a href={contact.github} rel="noopener" className={buttonVariants({ variant: 'ghost', size: 'lg' })} onClick={() => analytics.track('link_click', 'github')}>
-                {ui.contact.github}
-              </a>
-            )}
+            <ProfileLinks className={buttonVariants({ variant: 'ghost', size: 'lg' })} />
           </div>
+          <a href="#roadmap" className="link mt-10 inline-flex items-center gap-2 font-medium text-brand max-lg:hidden">
+            {ui.hero.next}
+            <ArrowDownIcon className="size-4" aria-hidden="true" />
+          </a>
         </div>
-
-        <div className="relative max-lg:-mx-3 max-lg:pb-28 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[32%]">
-          <div className={cn('lg:absolute lg:inset-0 lg:grid lg:place-items-center lg:pr-[3vw] lg:pb-14 transition-[opacity,visibility] duration-700', show3d && 'lg:invisible lg:opacity-0')}>
-            <IsoBoard
-              className="mx-auto max-w-[54rem]"
-              title={ui.hero.boardLabel}
-              nodes={nodes}
-              edges={ecosystemBoard.edges}
-              states={model.nodes}
-              {...(visible && idle && !show3d && { engine: model.engine })}
-              onSelect={toggle}
-              isSelectable={(id) => id !== 'clients'}
-              actionLabel={(n) => actionLabel(n.id)}
-            />
-          </div>
-          {use3d && (
-            <Suspense fallback={null}>
-              <EcosystemScene model={model} labels={ui.hero.nodes} running={running} onToggle={toggle} onReady={() => setSceneReady(true)} actionLabel={actionLabel} title={ui.hero.boardLabel} />
-            </Suspense>
-          )}
-        </div>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-0 z-10">
-        <div className="shell flex flex-wrap items-center justify-end gap-x-4 gap-y-2 pb-5">
-          <p aria-live="polite" className={cn('max-w-xl text-sm lg:text-right', anyDown ? 'text-foreground' : 'text-muted-foreground')}>
-            {status === 'ok' && !anyDown ? (coarse ? ui.hero.hintTouch : ui.hero.hint) : message}
-          </p>
-          <div className="flex gap-1.5">
-            {anyDown && (
-              <Button
-                variant="secondary"
-                size="lg"
-                onClick={() => {
-                  model.restore();
-                  refresh();
-                }}
-              >
-                <RotateCcwIcon data-icon="inline-start" />
-                {ui.hero.restore}
-              </Button>
-            )}
-            <Button variant="ghost" size="icon-lg" onClick={() => setPaused(!paused)} aria-label={paused ? ui.hero.play : ui.hero.pause}>
-              {paused ? <PlayIcon /> : <PauseIcon />}
-            </Button>
-          </div>
+        <div className="relative w-56 max-lg:order-first sm:w-64 lg:w-full">
+          <Portrait sizes="(min-width: 64rem) 21rem, 16rem" />
+          <Branch className="absolute -bottom-8 -left-16 w-36 -rotate-38 max-lg:left-auto max-lg:-right-16 max-lg:-scale-x-100 max-lg:rotate-38 lg:-bottom-10 lg:-left-32 lg:w-60" />
         </div>
       </div>
     </section>
   );
-}
-
-/** 3D is an enhancement: wide screens with WebGL and without a reduced-motion preference, once the page is idle. */
-function use3dScene(idle: boolean) {
-  const hydrated = useHydrated();
-  const wide = useMedia('(min-width: 64rem)');
-  const reduced = useReducedMotion();
-  const eligible = hydrated && wide && !reduced && idle;
-  return useMemo(() => eligible && supports3D(), [eligible]);
 }

@@ -43,9 +43,9 @@ export function TechnologyPanel({ floating, technology, related, onSelect }: Pro
           <ul className="mt-1.5 space-y-1 text-sm">
             {roles.map((p) => (
               <li key={p.id}>
-                <a href={`#role-${p.id}`} className="link">
+                <Link to={href(`/experience#role-${p.id}`)} className="link">
                   {p.company}
-                </a>
+                </Link>
                 <span className="text-muted-foreground">, {formatPeriod(p.start, p.end, locale, ui.present)}</span>
               </li>
             ))}

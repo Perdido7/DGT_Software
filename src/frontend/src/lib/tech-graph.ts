@@ -1,7 +1,7 @@
 import type { Evidence, Technology } from '@portfolio/content';
 
 export const evidenceColor: Record<Evidence, string> = {
-  commercial: 'bg-request', declared: 'bg-muted-foreground', 'this-site': 'bg-data', direction: 'bg-event',
+  commercial: 'bg-request', declared: 'bg-muted-foreground', 'this-site': 'bg-data',
 };
 
 /** Direct neighbours of every technology. */

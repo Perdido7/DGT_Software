@@ -25,7 +25,7 @@ export function TraceWaterfall({ trace, nodes }: { trace: Trace | null; nodes: R
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-xs text-muted-foreground">{ui.playground.traceOf(trace.id, Math.round(total))}</p>
+      <p className="mt-3 text-xs text-muted-foreground">{ui.playground.traceOf({ trace: trace.id, duration: Math.round(total) })}</p>
     </div>
   );
 }

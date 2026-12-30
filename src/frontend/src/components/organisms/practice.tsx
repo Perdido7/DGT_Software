@@ -1,51 +1,51 @@
-import { useBundle } from '@/app/bundle';
+import { ArrowRightIcon } from 'lucide-react';
+import { Link } from 'react-router';
+
+import { useBundle, useHref } from '@/app/bundle';
 import { Section } from '@/components/atoms/section';
-import { formatMonth, formatPeriod } from '@/lib/format';
 
 export function Practice() {
-  const { ui, content, locale } = useBundle();
-  const { education, courses, languages } = content.profile;
+  const { ui, content } = useBundle();
+  const href = useHref();
+  const { lead, decisions, principles, ai } = content.practice;
+  const tools = content.technologies.items.filter((t) => ai.technologies.includes(t.id));
   return (
-    <Section id="practice" title={ui.practice.title} className="border-t">
-      <dl className="grid gap-x-12 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,15rem)]">
-        {content.practice.areas.map((a) => (
-          <div key={a.id} className="col-span-full grid gap-x-12 gap-y-2 border-t py-6 md:grid-cols-subgrid">
-            <dt className="text-lg leading-snug font-semibold tracking-tight">{a.title}</dt>
-            <dd>{a.text}</dd>
-            <dd className="text-sm text-muted-foreground md:col-start-2 lg:col-start-auto">
-              <span className="sr-only">{ui.practice.basis}: </span>
-              {a.basis}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <h3 className="mt-20 text-2xl">{ui.education.title}</h3>
-      <div className="mt-6 grid gap-x-12 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-        {education.map((e) => (
-          <div key={e.start}>
-            <p className="font-semibold">{e.degree}</p>
-            <p>{e.field}</p>
-            <p className="text-sm text-muted-foreground">
-              {e.school}, {formatPeriod(e.start, e.end, locale, ui.present)}
-            </p>
-          </div>
-        ))}
-        {courses.map((c) => (
-          <div key={c.title}>
-            <p className="font-semibold">{ui.education.courses}</p>
-            <p lang="en">{c.title}</p>
-            <p className="text-sm text-muted-foreground">{formatMonth(c.date, locale)}</p>
-          </div>
-        ))}
-        <div>
-          <p className="font-semibold">{ui.education.languages}</p>
-          {languages.map((l) => (
-            <p key={l.name}>
-              {l.name}, {l.level}
-            </p>
+    <Section id="practice" title={ui.practice.title} intro={ui.practice.intro} className="border-t">
+      <div className="rounded-xl border border-brand/35 bg-brand/8 p-6 sm:p-10">
+        <h3 className="text-2xl">{ui.practice.ai}</h3>
+        <p className="text-lead mt-4 max-w-3xl">{ai.lead}</p>
+        <dl className="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-3">
+          {ai.points.map((p) => (
+            <div key={p.id}>
+              <dt className="text-lg font-semibold tracking-tight">{p.title}</dt>
+              <dd className="mt-1.5 text-muted-foreground">{p.text}</dd>
+            </div>
           ))}
+        </dl>
+        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-brand/25 pt-5 font-medium">
+          {tools.map((t) => (
+            <li key={t.id}>{t.label}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-16 grid gap-x-16 gap-y-10 lg:grid-cols-2">
+        <div>
+          <p className="text-[clamp(1.4rem,1.1rem+1.2vw,2rem)] leading-[1.25] font-medium tracking-tight">{lead}</p>
+          <p className="mt-6 text-muted-foreground">{decisions}</p>
+          <Link to={href('/experience#areas')} className="link mt-6 inline-flex items-center gap-1.5 font-medium">
+            {ui.practice.more}
+            <ArrowRightIcon className="size-4" aria-hidden="true" />
+          </Link>
         </div>
+        <dl className="divide-y border-y">
+          {principles.map((p) => (
+            <div key={p.id} className="py-6">
+              <dt className="text-lg font-semibold tracking-tight">{p.title}</dt>
+              <dd className="mt-2 text-muted-foreground">{p.text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </Section>
   );

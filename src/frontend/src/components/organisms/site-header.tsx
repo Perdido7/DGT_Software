@@ -1,8 +1,11 @@
 import { MenuIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router';
 
-import { localize, useBundle, useHref, withoutLocale } from '@/app/bundle';
+import { useBundle, useHref, withoutLocale } from '@/app/bundle';
+import { useLanguageSwitch } from '@/app/language';
+import { preloadPage } from '@/app/routes';
+import { loadTextsFor } from '@/app/texts';
 import { Button, buttonVariants } from '@/components/atoms/button';
 import { Logo } from '@/components/atoms/logo';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/atoms/sheet';
@@ -14,16 +17,35 @@ export function SiteHeader() {
   const href = useHref();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const other = locale === 'en' ? 'pl' : 'en';
+  const language = useLanguageSwitch();
   const isRecruiter = withoutLocale(pathname) === '/recruiter';
   const links = [
-    ['/#experience', ui.nav.experience],
+    ['/#roadmap', ui.nav.path],
     ['/#work', ui.nav.work],
-    ['/#playground', ui.nav.playground],
-    ['/#technology', ui.nav.technology],
+    ['/#practice', ui.nav.practice],
+    ['/experience', ui.nav.experience],
+    ['/lab', ui.nav.lab],
     ['/#contact', ui.nav.contact],
   ] as const;
   const recruiterLink = isRecruiter ? (['/', ui.recruiter.switch] as const) : (['/recruiter', ui.nav.recruiter] as const);
+
+  /** Pages in their own files are fetched as soon as the visitor points at a link to them. */
+  const prefetch = (path: string) => () => {
+    void Promise.all([preloadPage(path), loadTextsFor(path, locale)]).catch(() => {});
+  };
+  const languageLink = {
+    to: language.href,
+    hrefLang: language.other,
+    lang: language.other,
+    onPointerEnter: language.prefetch,
+    onFocus: language.prefetch,
+    onClick: (event: MouseEvent) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      setOpen(false);
+      void language.change();
+    },
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
@@ -34,7 +56,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label={ui.nav.main} className="hidden items-center lg:flex">
           {links.map(([to, label]) => (
-            <Link key={to} to={href(to)} className="px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <Link key={to} to={href(to)} onPointerEnter={prefetch(to)} onFocus={prefetch(to)} className="px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
               {label}
             </Link>
           ))}
@@ -43,13 +65,11 @@ export function SiteHeader() {
           {recruiterLink[1]}
         </Link>
         <Link
-          to={localize(other, withoutLocale(pathname))}
-          hrefLang={other}
-          lang={other}
+          {...languageLink}
           className={cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'max-sm:hidden')}
           aria-label={ui.nav.languageLabel}
         >
-          {other.toUpperCase()}
+          {language.other.toUpperCase()}
         </Link>
         <ThemeToggle />
         <Sheet open={open} onOpenChange={setOpen}>
@@ -66,7 +86,7 @@ export function SiteHeader() {
                   {label}
                 </Link>
               ))}
-              <Link to={localize(other, withoutLocale(pathname))} onClick={() => setOpen(false)} hrefLang={other} lang={other} className="py-3">
+              <Link {...languageLink} className="py-3">
                 {ui.nav.language}
               </Link>
             </nav>
