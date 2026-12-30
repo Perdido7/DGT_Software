@@ -1,6 +1,6 @@
 # Production deployment
 
-These steps have not been run against Azure yet. Templates and workflows are checked for syntax and types only.
+These steps have not been run against Azure yet. The Bicep template and the Deploy workflow are checked for syntax and types only.
 
 Two ways lead to the same result and use the same template and parameters: [by hand](#by-hand) or with [GitHub Actions](#github-actions). Both need the [preparation](#preparation).
 

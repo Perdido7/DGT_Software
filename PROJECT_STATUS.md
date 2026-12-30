@@ -79,7 +79,7 @@ Local production container. The performance score varies strongly between runs o
 
 - Azure: deployment, managed identity, scaling, custom domain, real cold start, real cost
 - Sign-in with a real Entra ID tenant. The OpenID Connect flow and the policy are covered by integration tests.
-- The GitHub workflows. They were only checked with actionlint.
+- The GitHub workflows. The first CI and CodeQL runs were created on 30 December 2026 for commit `e56847f`, but GitHub assigned no runner to any of their ten jobs in the first 38 minutes, so there is no result yet. Dependabot's runs waited in the same way. The CI steps passed by hand in a fresh clone on the test machine, with Playwright's own Chromium for the browser tests; CodeQL has not run anywhere. `deploy.yml` has only been checked with actionlint.
 - The setup scripts against real Azure. They ran against a stub of the Azure CLI.
 - `docker compose up --build` exactly as written, because containers cannot reach each other on the test machine. The same images passed on a shared network.
 - DOCX files in Microsoft Word. They were checked in LibreOffice.
