@@ -97,6 +97,9 @@ public sealed class PortfolioApp : WebApplicationFactory<Program>
 
 internal static class TestSite
 {
+    /// <summary>Not real Brotli: a test only has to see which file was sent.</summary>
+    public const string PrecompressedPage = "precompressed";
+
     public const string AdminShell = "<h1>admin shell</h1>";
 
     public static readonly string LongScript = string.Concat(Enumerable.Repeat("console.log('portfolio');\n", 200));
@@ -107,6 +110,7 @@ internal static class TestSite
         Write("index.html", "<h1>home</h1>");
         Write("404.html", "<h1>not found page</h1>");
         Write("recruiter/index.html", "<h1>recruiter</h1>");
+        Write("recruiter/index.html.br", PrecompressedPage);
         Write("work/this-platform/index.html", "<h1>this platform</h1>");
         Write("pl/index.html", "<h1>strona główna</h1>");
         Write("admin/index.html", AdminShell);

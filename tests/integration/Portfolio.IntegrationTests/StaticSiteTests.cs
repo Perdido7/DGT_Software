@@ -93,6 +93,27 @@ public sealed class StaticSiteTests : IAsyncDisposable
     }
 
     [Theory]
+    [InlineData("gzip, br", "br")]
+    [InlineData("gzip", "gzip")]
+    [InlineData("br;q=0", null)]
+    [InlineData(null, null)]
+    public async Task Page_compressed_by_the_build_is_sent_only_to_browsers_that_accept_it(string? accepted, string? expected)
+    {
+        var client = _app.CreateClient();
+        client.DefaultRequestHeaders.TryAddWithoutValidation("Accept-Encoding", accepted);
+
+        var response = await client.GetAsync("/recruiter", TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(expected, response.Content.Headers.ContentEncoding.SingleOrDefault());
+        Assert.Equal("text/html", response.Content.Headers.ContentType?.MediaType);
+        Assert.Equal(CacheControlHeaderValue.Parse("no-cache"), response.Headers.CacheControl);
+        Assert.Contains("Accept-Encoding", response.Headers.Vary);
+        var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+        Assert.Equal(expected == "br", body == TestSite.PrecompressedPage);
+    }
+
+    [Theory]
     [InlineData("/")]
     [InlineData("/unknown")]
     [InlineData("/assets/app-3f2a.js")]

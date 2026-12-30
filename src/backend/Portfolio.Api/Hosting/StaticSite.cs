@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.IO.Compression;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.AspNetCore.StaticFiles;
@@ -8,6 +9,8 @@ namespace Portfolio.Api.Hosting;
 /// <summary>Serves the prerendered React build from wwwroot.</summary>
 public static class StaticSite
 {
+    private const string Precompressed = ".br";
+
     public static void AddStaticSite(this WebApplicationBuilder builder)
     {
         builder.Services.AddResponseCompression(options =>
@@ -31,7 +34,8 @@ public static class StaticSite
                 DefaultFileNames = ["index.html"],
                 RedirectToAppendTrailingSlash = false
             });
-            site.UseStaticFiles(new StaticFileOptions { OnPrepareResponse = SetCacheHeaders });
+            site.Use(PreferPrecompressedFile);
+            site.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = new SiteContentTypes(), OnPrepareResponse = SetHeaders });
         });
 
     /// <summary>
@@ -58,6 +62,24 @@ public static class StaticSite
         await context.Response.SendFileAsync(file, context.RequestAborted);
     }
 
+    // The build stores the text files compressed as far as Brotli can, which would take too long for every request.
+    // Other encodings are still produced here on the fly.
+    private static Task PreferPrecompressedFile(HttpContext context, RequestDelegate next)
+    {
+        var request = context.Request;
+        if ((HttpMethods.IsGet(request.Method) || HttpMethods.IsHead(request.Method))
+            && context.RequestServices.GetRequiredService<IWebHostEnvironment>().WebRootFileProvider.GetFileInfo(request.Path + Precompressed).Exists)
+        {
+            context.Response.Headers.Vary = "Accept-Encoding";
+            if (request.GetTypedHeaders().AcceptEncoding.Any(encoding => encoding.Value == "br" && encoding.Quality != 0))
+            {
+                request.Path += Precompressed;
+            }
+        }
+
+        return next(context);
+    }
+
     // The file provider ignores leading slashes, so "//admin/index.html" must be recognised as well.
     private static bool IsPublic(PathString path)
     {
@@ -65,12 +87,29 @@ public static class StaticSite
         return !normalized.StartsWithSegments("/admin") && !normalized.StartsWithSegments("/api");
     }
 
-    private static void SetCacheHeaders(StaticFileResponseContext file)
+    private static void SetHeaders(StaticFileResponseContext file)
     {
+        var headers = file.Context.Response.Headers;
+        var name = file.File.Name;
+        if (name.EndsWith(Precompressed, StringComparison.Ordinal))
+        {
+            name = name[..^Precompressed.Length];
+            headers.ContentEncoding = "br";
+        }
+
         // Names under /assets contain a content hash. Everything else keeps its name when its content changes.
-        file.Context.Response.Headers.CacheControl =
+        headers.CacheControl =
             file.Context.Request.Path.StartsWithSegments("/assets") ? "public, max-age=31536000, immutable"
-            : file.File.Name.EndsWith(".html", StringComparison.OrdinalIgnoreCase) ? "no-cache"
+            : name.EndsWith(".html", StringComparison.OrdinalIgnoreCase) ? "no-cache"
             : "public, max-age=3600";
+    }
+
+    /// <summary>A precompressed file has the type of the original one.</summary>
+    private sealed class SiteContentTypes : IContentTypeProvider
+    {
+        private readonly FileExtensionContentTypeProvider _types = new();
+
+        public bool TryGetContentType(string subpath, [MaybeNullWhen(false)] out string contentType) =>
+            _types.TryGetContentType(subpath.EndsWith(Precompressed, StringComparison.Ordinal) ? subpath[..^Precompressed.Length] : subpath, out contentType);
     }
 }

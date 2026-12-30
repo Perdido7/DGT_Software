@@ -1,6 +1,8 @@
 // Turns the client build into static HTML for every public route, plus sitemap.xml and robots.txt.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { promisify } from 'node:util';
+import { brotliCompress } from 'node:zlib';
 
 const root = join(import.meta.dirname, '..');
 const dist = join(root, 'dist');
@@ -44,5 +46,11 @@ if (siteUrl) {
 
 const cv = join(root, '../../cv/output');
 if (existsSync(cv)) cpSync(cv, join(dist, 'cv'), { recursive: true, filter: (f) => !/private|\.gitignore/.test(f) });
+
+// The server sends these copies to browsers that accept Brotli. The private area has none: it is not served as a file.
+const compress = promisify(brotliCompress);
+const texts = readdirSync(dist, { recursive: true, encoding: 'utf8' }).filter((f) => /\.(html|js|css|json|svg)$/.test(f) && !/^(admin|cv)\b/.test(f));
+await Promise.all(texts.map(async (f) => writeFileSync(join(dist, `${f}.br`), await compress(readFileSync(join(dist, f))))));
+
 rmSync(join(root, 'dist-ssr'), { recursive: true, force: true });
 console.log(`prerender: ${pages.length} pages`);
