@@ -108,7 +108,13 @@ function StageText({ stage }: { stage: Stage }) {
       <h3 className="mt-2 text-[clamp(1.5rem,1.3rem+0.8vw,2rem)]">{stage.title}</h3>
       {roles.length > 0 && (
         <p className="mt-2 text-sm text-muted-foreground">
-          {roles.map((p) => p.role).join(' → ')}, {roles[0]!.company}
+          {roles.map((p, i) => (
+            <span key={p.id}>
+              {i > 0 && <ArrowRightIcon className="mx-1.5 inline size-3.5" aria-hidden="true" />}
+              {p.role},{' '}
+            </span>
+          ))}
+          {roles[0]!.company}
         </p>
       )}
       <p className="mt-4">{stage.text}</p>

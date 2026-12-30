@@ -9,6 +9,7 @@ import { CvMenu } from '@/components/molecules/cv-menu';
 import { ProfileLinks } from '@/components/molecules/profile-links';
 import { useVisible } from '@/hooks/use-media';
 import { analytics } from '@/lib/analytics';
+import { heroPortraitSizes } from '@/lib/portrait';
 
 export function Hero() {
   const { ui, content } = useBundle();
@@ -48,7 +49,7 @@ export function Hero() {
           </a>
         </div>
         <div className="relative w-56 max-lg:order-first sm:w-64 lg:w-full">
-          <Portrait sizes="(min-width: 64rem) 21rem, 16rem" />
+          <Portrait sizes={heroPortraitSizes} />
           <Branch className="absolute -bottom-8 -left-16 w-36 -rotate-38 max-lg:left-auto max-lg:-right-16 max-lg:-scale-x-100 max-lg:rotate-38 lg:-bottom-14 lg:-left-32 lg:w-60" />
         </div>
       </div>

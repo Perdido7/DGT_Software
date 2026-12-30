@@ -123,7 +123,7 @@ export function growTree(seed = 20): Tree {
       const last = through.at(-1)!;
       through.push([last[0] + Math.cos(direction) * (length / parts), last[1] + Math.sin(direction) * (length / parts)]);
     }
-    const samples = depth === 1 ? 6 : 3;
+    const samples = depth === 1 ? 4 : 2;
     const points = curve(through, samples);
     const limb: Limb = { points, radii: points.map((_, k) => lerp(radius, 0.9, k / samples)), growth: [[start, 0], [end, 1]], bark: false };
     limbs.push(limb);
@@ -134,7 +134,7 @@ export function growTree(seed = 20): Tree {
         const s = Math.round(lerp(2, samples - 1, k / Math.max(1, twigs - 1)));
         branch(limb, s, (k % 2 ? 1 : -1) * Math.sign(side), length * between(0.34, 0.5), Math.max(1.6, radius * 0.45), lerp(start, end, 0.6), end + 0.12, stage, 2);
       }
-      addLeaf(points[3]!, stage, end);
+      addLeaf(points[2]!, stage, end);
     }
     addLeaf(points.at(-1)!, stage, end + between(0, 0.12));
     if (depth === 2 || random() < 0.5) addLeaf(mix(points.at(-2)!, points.at(-1)!, 0.2), stage, end + between(0, 0.15));
@@ -172,8 +172,8 @@ export function growTree(seed = 20): Tree {
       const y = last[1] + Math.sin(direction) * (length / 3);
       through.push([last[0] + Math.cos(direction) * (length / 3), Math.max(VIEW.ground + 12, y)]);
     }
-    const points = curve(through, 4);
-    limbs.push({ points, radii: points.map((_, k) => lerp(Math.max(1.6, parent.radii[i]! * 0.5), 0.5, k / 4)), growth: [[start, 0], [end, 1]], bark: false });
+    const points = curve(through, 3);
+    limbs.push({ points, radii: points.map((_, k) => lerp(Math.max(1.6, parent.radii[i]! * 0.5), 0.5, k / 3)), growth: [[start, 0], [end, 1]], bark: false });
   }
 
   // The seedling of the first job. Its leaves give way to the trunk.
@@ -273,7 +273,8 @@ export function drawWood({ limbs }: Tree, time: number): Wood {
   limbs.forEach((limb, index) => {
     const shape = shapeAt(limb, time);
     if (!shape) return;
-    wood.body += softLine(edge(shape, 1)) + softLine(edge(shape, -1).reverse(), 'L') + 'Z';
+    // A twig ends in one point. There are almost 200 of them in every prerendered home page, so the second point is worth saving.
+    wood.body += softLine(edge(shape, 1)) + softLine(edge(shape, -1).reverse().slice(limb.bark ? 0 : 1), 'L') + 'Z';
     if (!limb.bark) return;
 
     const middleNormal = shape.normals[Math.floor(shape.normals.length / 2)]!;

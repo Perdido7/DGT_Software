@@ -49,12 +49,28 @@ export function normals(points: Point[]): Point[] {
   });
 }
 
-const n = (value: number) => String(Math.round(value * 10) / 10);
-const xy = (p: Point) => `${n(p[0])} ${n(p[1])}`;
+const round = (value: number) => Math.round(value * 10) / 10;
 
-/** A soft line through the middle of every segment, with the points as handles. */
+/** Numbers in the shortest form a path allows, because the prerendered page carries all of them. */
+function numbers(values: number[]) {
+  let text = '';
+  for (const value of values) {
+    const short = String(round(value)).replace(/^(-?)0\./, '$1.');
+    text += text && !short.startsWith('-') ? ` ${short}` : short;
+  }
+  return text;
+}
+
+/** A soft line through the middle of every segment, with the points as handles. Written relative to the last point. */
 export function softLine(points: Point[], start: 'M' | 'L' = 'M') {
-  let d = start + xy(points[0]!);
-  for (let i = 1; i < points.length - 1; i++) d += `Q${xy(points[i]!)} ${xy(i === points.length - 2 ? points[i + 1]! : mix(points[i]!, points[i + 1]!, 0.5))}`;
-  return points.length === 2 ? d + `L${xy(points[1]!)}` : d;
+  let [x, y] = [round(points[0]![0]), round(points[0]![1])];
+  let d = start + numbers([x, y]);
+  if (points.length === 2) return `${d}l${numbers([points[1]![0] - x, points[1]![1] - y])}`;
+  for (let i = 1; i < points.length - 1; i++) {
+    const handle = points[i]!;
+    const end = i === points.length - 2 ? points[i + 1]! : mix(handle, points[i + 1]!, 0.5);
+    d += `q${numbers([handle[0] - x, handle[1] - y, end[0] - x, end[1] - y])}`;
+    [x, y] = [round(x + round(end[0] - x)), round(y + round(end[1] - y))];
+  }
+  return d;
 }

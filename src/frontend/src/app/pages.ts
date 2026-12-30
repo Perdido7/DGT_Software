@@ -1,6 +1,7 @@
 import type { Bundle } from './bundle';
 import { localize } from './bundle';
 import { textUrls } from './texts';
+import { heroPortraitSizes, portraitAvif } from '@/lib/portrait';
 
 /** Set at build time from VITE_SITE_URL. Without it, absolute URLs (canonical, sitemap, Open Graph) are left out. */
 export const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '');
@@ -53,7 +54,9 @@ export function headHtml(meta: PageMeta, bundle: Bundle) {
   const tags = [
     `<title>${escape(meta.title)}</title>`,
     // The script asks for these files only after it has started. Announced here, they arrive together with it.
-    ...textUrls(meta.path, bundle.locale).map((url) => `<link rel="preload" href="${url}" as="fetch" type="application/json" crossorigin="anonymous">`),
+    ...textUrls(meta.path, bundle.locale).map((url) => `<link rel="preload" href="${url}" as="fetch" type="application/json" crossorigin="anonymous" fetchpriority="low">`),
+    // The largest thing on the first screen. Without this it waits behind the scripts on a slow phone.
+    ...(meta.path === '/' ? [`<link rel="preload" as="image" type="image/avif" imagesrcset="${portraitAvif}" imagesizes="${heroPortraitSizes}" fetchpriority="high">`] : []),
     `<meta name="description" content="${escape(meta.description)}">`,
     `<meta property="og:type" content="${meta.path.startsWith('/work/') ? 'article' : 'profile'}">`,
     `<meta property="og:title" content="${escape(meta.title)}">`,
