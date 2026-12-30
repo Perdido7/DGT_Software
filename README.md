@@ -8,7 +8,7 @@ A bilingual portfolio (English and Polish) for a Senior Software Engineer, with 
 
 | Part | Address |
 | --- | --- |
-| Home page, one story: who I am today, the career as a growing tree, selected systems, how I work, contact | `/`, `/pl` |
+| Home page, one story: who I am today, my skills as leaves, the career as a growing tree, selected systems, how I work, contact | `/`, `/pl` |
 | Every role in detail, areas of practice, education | `/experience`, `/pl/experience` |
 | Lab: live 3D system model, architecture playground, technology map | `/lab`, `/pl/lab` |
 | One-page summary for recruiters, without 3D | `/recruiter`, `/pl/recruiter` |

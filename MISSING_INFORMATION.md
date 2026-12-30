@@ -12,7 +12,7 @@ After an answer, edit the YAML file in the table and run `npm run content && npm
 | 2 | Is the LinkedIn address `linkedin.com/in/dawidjaloszynski` correct? The PDF breaks it across two lines. | `contact.linkedin` in `profile.yaml` | The joined address is used. |
 | 3 | What is the address of the site? It is known after the Terraform bootstrap, as the output `site_url`. | `contact.website` in `profile.yaml` for the CVs, `VITE_SITE_URL` at build time for the site; both are step 3 in [production.md](docs/deployment/production.md) | The CVs have no website link. The site has no canonical URLs, link previews or sitemap. |
 | 4 | Do you accept launching analytics without a consent banner? Polish law has no exemption for audience measurement. | [privacy.md](docs/architecture/privacy.md); `VITE_ANALYTICS=off` builds the site without it | Built in and switched on. Nothing is deployed. |
-| 5 | Do the statements written in your voice sound like you, above all the eight values of the roadmap? | See the lists below | Published as drafts. |
+| 5 | Do the statements written in your voice sound like you? The eight values are done: you reviewed them on 30 December 2026. | See "Statements written in your voice" below | Published as drafts. |
 
 ## Gaps in the career history
 
@@ -36,12 +36,13 @@ After an answer, edit the YAML file in the table and run `npm run content && npm
 | 16 | Have you used PostgreSQL, Redis, Helm, Docker, TypeScript, message brokers or monitoring tools commercially? | None is claimed as commercial experience. TypeScript and Docker appear only as technologies of this site. Running AI tools in containers is stated in your words, without naming a container tool. |
 | 17 | The CV writes ".NET Standard (web version)". Did it mean ASP.NET? | Written as .NET. |
 | 18 | Answered on 30 December 2026: about two years of fluent work with AI tools, including Cursor, GitHub Copilot and Claude. Still open: is there a client or a project where you used them that you may name? | The tools are marked "declared". No client, project or number is given. |
+| 19 | Have you used SQL Server, Dynamics 365, Quadient Inspire, Angular or Polymer after July 2020? The CV names them only in older roles. | Shown as "earlier". Everything named in a role since July 2020 counts as current; the date is `recentSince`. |
 
-Change these in `content/profile/technologies.yaml`.
+Change these in `content/profile/technologies.yaml` and, for question 19, in the role in `content/experience/`.
 
-## Values on the roadmap, to confirm
+## Values on the roadmap, reviewed
 
-Each stage of the tree carries one value. Your CV describes the work of the stage; that you drew this lesson from it is a draft. Confirm, change or remove each one in `content/profile/roadmap.yaml`, field `value`.
+Each stage of the tree carries one value. The owner reviewed all eight on 30 December 2026 and left them without changes. They are in `content/profile/roadmap.yaml`, field `value`.
 
 | Stage | Polish | English | What it is based on |
 | --- | --- | --- | --- |
@@ -60,7 +61,7 @@ The titles and descriptions of the stages in the same file retell your CV and ne
 
 These texts are drafted from your CV and closing notes. The facts are yours, the wording is not. Read them before publishing:
 
-- `content/profile/practice.yaml`: About, principles, decisions, areas of practice, AI
+- `content/profile/practice.yaml`: opening text, teams and interests, principles, decisions, areas of practice, AI
 - `content/profile/profile.yaml`: value proposition and summary
 - `content/projects/*.yaml`: case studies. Trade-off sections are general commentary, and the diagrams of client projects are simplified illustrations; the page labels both. They are not the real architecture of a client.
 

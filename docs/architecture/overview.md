@@ -67,9 +67,11 @@ The application reaches storage with a user-assigned managed identity. Shared ke
 
 ## Pages and texts
 
-The home page tells one story in a fixed order: `hero`, `about`, `roadmap`, `work`, `practice`, `contact`. Details have their own pages: `/experience` and `/lab`. Old links such as `/#playground` and `/#role-link-group` are redirected in the browser, because a server never sees the part after `#`.
+The home page tells one story in a fixed order: `hero`, `skills`, `roadmap`, `work`, `practice`, `contact`. Details have their own pages: `/experience` and `/lab`. Old links such as `/#playground` and `/#role-link-group` are redirected in the browser, because a server never sees the part after `#`.
 
-Every page is prerendered in both languages and complete without JavaScript, including the whole tree of the roadmap. Sections below the first screen hydrate when they come near.
+Every page is prerendered in both languages and complete without JavaScript, including the whole tree of the roadmap. Sections below the first screen hydrate when they come near. The build also stores a Brotli copy of every text file, and the server sends it to browsers that accept it; other encodings are produced per request.
+
+**The skills** come from two files. `competencies` in `profile.yaml` puts every technology into exactly one area, which is one leaf. The build compares the roles with `recentSince` in `technologies.yaml` and marks each technology as recent, earlier, declared or used only on this site. The home page, the recruiter page and the CVs read the same result. The lab shows the relations between the technologies instead, by domain.
 
 **The tree** is drawn by code from `src/frontend/src/lib/tree`, with a fixed random seed, so the server and the browser draw the same one. The reading position decides its age; the drawing is changed directly in the document, and React only learns which stage is being read. With reduced motion the tree is complete from the start.
 
