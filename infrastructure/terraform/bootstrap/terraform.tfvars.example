@@ -1,0 +1,4 @@
+# Optional. Copy to terraform.tfvars, which Git ignores. Without the file the defaults in variables.tf apply.
+
+# custom_domain            = "www.example.com"
+# administrator_object_ids = ["00000000-0000-0000-0000-000000000000"]

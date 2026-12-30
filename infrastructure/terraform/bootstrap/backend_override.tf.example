@@ -1,0 +1,5 @@
+# Copy to backend_override.tf for the first apply only. It keeps the state on this computer until the storage
+# account for it exists. Then delete the copy and move the state with "terraform init -migrate-state".
+terraform {
+  backend "local" {}
+}

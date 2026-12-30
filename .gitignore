@@ -25,7 +25,16 @@ src/backend/**/wwwroot/
 .env.*
 !.env.example
 appsettings.Local.json
-infrastructure/bicep/*.local.bicepparam
+
+# Terraform: state and saved plans contain every value in clear text
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*_override.tf
+crash*.log
 
 # Private originals: never commit, never copy into an image
 source-materials/*
