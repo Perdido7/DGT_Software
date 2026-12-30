@@ -2,69 +2,90 @@
 # "infrastructure and deployment as integral parts of software engineering"). Wording needs owner sign-off:
 # see MISSING_INFORMATION.md, section "Statements written in your voice".
 
+# Who I am today. The path that led here is told in roadmap.yaml.
 about:
-  lead:
-    en: Code is finished when it has been running in production for a while and nobody had to think about it.
-    pl: Kod jest skończony dopiero wtedy, gdy działa na produkcji od jakiegoś czasu i nikt nie musiał o nim myśleć.
   paragraphs:
     - en: >-
-        I started in customer-communication and manufacturing systems, moved through enterprise web development, and
-        spent the last years on distributed platforms where I both wrote the services and ran the clusters under them.
-        That path is why I treat infrastructure, deployment and reliability as part of software engineering, not as
-        someone else's next step.
+        I write .NET services and look after the environments they run in: Kubernetes, Azure and Google Cloud, Terraform
+        and CI/CD. For me infrastructure, deployment and reliability are part of software engineering, not someone
+        else's next step.
       pl: >-
-        Zaczynałem od systemów komunikacji z klientem i systemów produkcyjnych, potem były aplikacje webowe klasy
-        enterprise, a ostatnie lata to platformy rozproszone, na których pisałem usługi i utrzymywałem klastry pod
-        nimi. Dlatego infrastrukturę, wdrożenie i niezawodność traktuję jako część inżynierii oprogramowania, a nie
-        jako kolejny krok, który wykona ktoś inny.
+        Piszę usługi w .NET i dbam o środowiska, w których działają: Kubernetes, Azure i Google Cloud, Terraform
+        i CI/CD. Infrastruktura, wdrożenie i niezawodność są dla mnie częścią inżynierii oprogramowania, a nie
+        kolejnym krokiem, który wykona ktoś inny.
     - en: >-
-        When a problem is complicated, I first look for the part that is expensive to reverse: the data model, the
-        contract between systems, the rollout order. Those get a written design and a conversation. Everything else can
-        be decided in the pull request.
-      pl: >-
-        Gdy problem jest złożony, najpierw szukam tej części, którą najdrożej będzie odwrócić: modelu danych, kontraktu
-        między systemami, kolejności wdrożenia. Te decyzje dostają opis i rozmowę. Resztę można rozstrzygnąć
-        w pull requeście.
-    - en: >-
-        I have worked with teams in Europe, the USA, Canada, India and the APAC region, mostly remotely. That taught me
-        to write things down, to explain code to testers and analysts, and to help less experienced developers find the
-        answer themselves.
+        I have worked with teams in Europe, the USA, Canada, India and the APAC region, mostly remotely. It taught me to
+        write things down and to explain code to testers and analysts, not only to developers.
       pl: >-
         Pracowałem z zespołami z Europy, USA, Kanady, Indii i regionu APAC, głównie zdalnie. Nauczyło mnie to
-        zapisywać ustalenia, tłumaczyć kod testerom i analitykom oraz pomagać mniej doświadczonym programistom
-        dochodzić do odpowiedzi samodzielnie.
+        zapisywać ustalenia i tłumaczyć kod także testerom i analitykom, nie tylko programistom.
   outside:
     en: Away from work I read about physics, astronomy and geopolitics.
     pl: Poza pracą czytam o fizyce, astronomii i geopolityce.
+
+lead:
+  en: Code is finished when it has been running in production for a while and nobody had to think about it.
+  pl: Kod jest skończony dopiero wtedy, gdy od jakiegoś czasu działa na produkcji i nikt nie musiał o nim myśleć.
+
+decisions:
+  en: >-
+    When a problem is complicated, I first look for the part that is expensive to reverse: the data model, the
+    contract between systems, the rollout order. Those get a written design and a conversation. Everything else can
+    be decided in the pull request.
+  pl: >-
+    Gdy problem jest złożony, najpierw szukam tego, co najtrudniej będzie odwrócić: modelu danych, kontraktu między
+    systemami, kolejności wdrożenia. Te decyzje opisuję i omawiam. Resztę można rozstrzygnąć w pull requeście.
+
+ai:
+  lead:
+    en: For about two years I have been using AI tools fluently, including Cursor, GitHub Copilot and Claude, to deliver new solutions.
+    pl: Od około dwóch lat biegle korzystam z narzędzi AI, w tym Cursor, GitHub Copilot i Claude, do wdrażania nowych rozwiązań.
+  points:
+    - id: context
+      title: { en: "Context first", pl: "Najpierw kontekst" }
+      text:
+        en: I build the context the tool needs for the task before I ask it for a solution.
+        pl: Zanim poproszę narzędzie o rozwiązanie, buduję kontekst potrzebny do zadania.
+    - id: tokens
+      title: { en: "Tokens under control", pl: "Tokeny pod kontrolą" }
+      text:
+        en: I watch how many tokens a task uses and keep the context to what matters.
+        pl: Pilnuję, ile tokenów zużywa zadanie, i zostawiam w kontekście to, co istotne.
+    - id: containers
+      title: { en: "Limited access", pl: "Ograniczony dostęp" }
+      text:
+        en: I run the tools in containers, so they can reach only what the task needs.
+        pl: Narzędzia uruchamiam w kontenerach, więc mają dostęp tylko do tego, czego wymaga zadanie.
+  technologies: [cursor, github-copilot, claude]
 
 principles:
   - id: operate
     title: { en: "Whoever builds it understands how it runs", pl: "Kto buduje, ten rozumie, jak to działa" }
     text:
       en: Deployment, configuration and failure behaviour are design inputs. I have maintained the Kubernetes environments my services ran on, so I design for the person on call.
-      pl: Wdrożenie, konfiguracja i zachowanie przy awarii to dane wejściowe projektu. Utrzymywałem środowiska Kubernetes, na których działały moje usługi, więc projektuję z myślą o osobie na dyżurze.
+      pl: O wdrożeniu, konfiguracji i zachowaniu przy awarii myślę już podczas projektowania. Utrzymywałem środowiska Kubernetes, na których działały moje usługi, więc projektuję z myślą o osobie na dyżurze.
   - id: small-steps
     title: { en: "Small changes on the trunk", pl: "Małe zmiany na trunku" }
     text:
       en: Trunk-based delivery with automated checks keeps each release boring. Big-bang merges hide the risk until it is too late to act on it.
-      pl: Trunk-based development z automatycznymi kontrolami sprawia, że każde wydanie jest nudne. Wielkie scalenia ukrywają ryzyko, aż jest za późno na reakcję.
+      pl: Praca na trunku i automatyczne kontrole sprawiają, że wydania są nudne, i o to chodzi. Wielkie scalenia ukrywają ryzyko do chwili, gdy na reakcję jest za późno.
   - id: tests-that-fail
     title: { en: "Tests have to be able to fail", pl: "Test musi umieć nie przejść" }
     text:
       en: Coverage says which lines ran, not whether anything was checked. That is why I pair high coverage with mutation testing.
-      pl: Pokrycie mówi, które linie się wykonały, a nie czy cokolwiek sprawdzono. Dlatego wysokie pokrycie łączę z testami mutacyjnymi.
+      pl: Pokrycie mówi, które linie się wykonały, a nie czy cokolwiek sprawdzono. Dlatego obok pokrycia sprawdzam też, czy testy zauważą celowo wprowadzony błąd.
   - id: fewer-parts
     title: { en: "The fewest parts that solve the problem", pl: "Najmniej elementów, które rozwiązują problem" }
     text:
       en: Every queue, cache and service is something to secure, monitor and explain. I add one when a requirement asks for it.
-      pl: Każda kolejka, cache i usługa to coś, co trzeba zabezpieczyć, monitorować i wyjaśnić. Dodaję je, gdy wymaga tego wymaganie.
+      pl: Każda kolejka, cache i usługa to coś, co trzeba zabezpieczyć, monitorować i wyjaśnić. Dodaję je dopiero wtedy, gdy są naprawdę potrzebne.
 
 areas:
   - id: decisions
     title: { en: "Making architecture decisions", pl: "Podejmowanie decyzji architektonicznych" }
     text:
-      en: I write down the context, the options and what we give up, then choose. The seven decision records behind this site follow that format and are in its repository.
-      pl: Zapisuję kontekst, opcje i to, z czego rezygnujemy, a potem wybieram. Siedem rekordów decyzji stojących za tą stroną ma ten format i znajduje się w jej repozytorium.
+      en: I write down the context, the options and what we give up, then choose. The eight decision records behind this site follow that format and are in its repository.
+      pl: Zapisuję kontekst, opcje i to, z czego rezygnujemy, a potem wybieram. Osiem rekordów decyzji stojących za tą stroną ma ten format i jest w jej repozytorium.
     basis: { en: "Technical notes and design documentation in five roles", pl: "Notatki techniczne i dokumentacja projektowa w pięciu rolach" }
   - id: leadership
     title: { en: "Technical leadership", pl: "Przywództwo techniczne" }
@@ -82,11 +103,5 @@ areas:
     title: { en: "Security and reliability", pl: "Bezpieczeństwo i niezawodność" }
     text:
       en: Okta-based authentication and authorization in enterprise integrations, and feature work on endpoint-security products. I also took a course on attacking and protecting web applications in 2019.
-      pl: Uwierzytelnianie i autoryzacja przez Okta w integracjach enterprise oraz rozwój funkcji w produktach endpoint security. W 2019 roku ukończyłem też kurs atakowania i zabezpieczania aplikacji webowych.
+      pl: Uwierzytelnianie i autoryzacja przez Okta w integracji z systemami klienta oraz rozwój funkcji w produktach endpoint security. W 2019 roku ukończyłem też kurs atakowania i zabezpieczania aplikacji webowych.
     basis: { en: "Commercial work plus a 2019 course", pl: "Praca komercyjna i kurs z 2019 roku" }
-  - id: ai
-    title: { en: "AI in engineering", pl: "AI w inżynierii" }
-    text:
-      en: I follow AI development closely and look for practical uses in daily work. I have no commercial AI product delivery to show yet, so I list it as a direction.
-      pl: Śledzę rozwój AI i szukam dla niej praktycznych zastosowań w codziennej pracy. Nie mam jeszcze komercyjnego wdrożenia produktu AI, więc podaję ją jako kierunek.
-    basis: { en: "Direction, not commercial experience", pl: "Kierunek rozwoju, nie doświadczenie komercyjne" }

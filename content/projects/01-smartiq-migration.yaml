@@ -23,7 +23,7 @@ sections:
     basis: verified
     points:
       - { en: "Consumers used different styles of communication", pl: "Odbiorcy używali różnych stylów komunikacji" }
-      - { en: "Request payloads had to be wrapped in envelopes to meet enterprise integration standards", pl: "Żądania musiały być opakowane w koperty zgodne ze standardami integracji enterprise" }
+      - { en: "Request payloads had to be wrapped in envelopes to meet enterprise integration standards", pl: "Żądania musiały być opakowane w koperty zgodne ze standardami integracji korporacyjnych" }
       - { en: "The client's security and coding standards applied to every service", pl: "Każdą usługę obowiązywały standardy bezpieczeństwa i kodowania klienta" }
   - id: architecture
     basis: verified
@@ -39,7 +39,7 @@ sections:
     basis: commentary
     text:
       en: Supporting SOAP and REST side by side costs a second contract to version and test. It pays off when consumers cannot all move at once, which is typical for enterprise integration.
-      pl: Równoległa obsługa SOAP i REST to drugi kontrakt do wersjonowania i testowania. Opłaca się, gdy odbiorcy nie mogą przejść jednocześnie, co jest typowe w integracjach enterprise.
+      pl: Równoległa obsługa SOAP i REST to drugi kontrakt do wersjonowania i testowania. Opłaca się, gdy odbiorcy nie mogą przejść jednocześnie, co jest typowe przy łączeniu systemów korporacyjnych.
   - id: security
     basis: verified
     text:
@@ -63,7 +63,7 @@ sections:
 diagram:
   caption: { en: "Illustrative view of the target integration style", pl: "Poglądowy schemat docelowego stylu integracji" }
   nodes:
-    - { id: consumers, kind: client, x: 0, y: 2, label: { en: "Enterprise systems", pl: "Systemy enterprise" } }
+    - { id: consumers, kind: client, x: 0, y: 2, label: { en: "Enterprise systems", pl: "Systemy korporacyjne" } }
     - { id: okta, kind: security, x: 2, y: 0, label: { en: "Identity (Okta)", pl: "Tożsamość (Okta)" } }
     - { id: services, kind: service, x: 3, y: 2, label: { en: "WCF services", pl: "Usługi WCF" } }
     - { id: azure, kind: cloud, x: 6, y: 2, label: { en: "Azure services", pl: "Usługi Azure" } }

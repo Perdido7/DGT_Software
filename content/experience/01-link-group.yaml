@@ -17,7 +17,7 @@ summary:
     and data-driven decisions for an external retail client.
   pl: >-
     Rozwój i utrzymanie systemu planogramów w dużym ekosystemie operacji sklepowych. System wspiera rozmieszczenie
-    produktów i decyzje oparte na danych u zewnętrznego klienta z branży handlu detalicznego.
+    produktów i decyzje oparte na danych u klienta z handlu detalicznego.
 achievements:
   - en: Maintained about 90% unit and integration test coverage and checked test quality with Stryker mutation testing.
     pl: Utrzymanie około 90% pokrycia testami jednostkowymi i integracyjnymi i sprawdzanie jakości testów narzędziem Stryker (testy mutacyjne).

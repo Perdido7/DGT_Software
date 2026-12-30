@@ -9,7 +9,8 @@ const slug = z.string().regex(/^[a-z0-9-]+$/);
 const httpsUrl = z.url({ protocol: /^https$/ });
 
 export const profileTags = ['backend', 'cloud', 'devops', 'architecture', 'fullstack'] as const;
-export const evidenceLevels = ['commercial', 'declared', 'this-site', 'direction'] as const;
+export const evidenceLevels = ['commercial', 'declared', 'this-site'] as const;
+export const treeParts = ['roots', 'trunk', 'branch', 'crown'] as const;
 export const nodeKinds = [
   'client', 'gateway', 'service', 'worker', 'broker', 'database', 'cache', 'external', 'cloud', 'security', 'pipeline',
 ] as const;
@@ -25,7 +26,8 @@ const profile = z.strictObject({
     email: z.email(),
     linkedin: httpsUrl.nullable(),
     github: httpsUrl.nullable(),
-    site: httpsUrl.nullable(),
+    repository: httpsUrl.nullable(),
+    website: httpsUrl.nullable(),
   }),
   availability: text.nullable(),
   cooperation: z.array(text),
@@ -43,7 +45,14 @@ const profile = z.strictObject({
 });
 
 const practice = z.strictObject({
-  about: z.strictObject({ lead: text, paragraphs: z.array(text), outside: text }),
+  about: z.strictObject({ paragraphs: z.array(text), outside: text }),
+  lead: text,
+  decisions: text,
+  ai: z.strictObject({
+    lead: text,
+    points: z.array(z.strictObject({ id: slug, title: text, text })),
+    technologies: z.array(slug),
+  }),
   principles: z.array(z.strictObject({ id: slug, title: text, text })),
   areas: z.array(z.strictObject({ id: slug, title: text, text, basis: text })),
 });
@@ -54,6 +63,21 @@ const technologies = z.strictObject({
     z.strictObject({ id: slug, label: text, domain: slug, evidence: z.enum(evidenceLevels), note: text }),
   ),
   relations: z.array(z.tuple([slug, slug])),
+});
+
+const roadmap = z.strictObject({
+  stages: z.array(
+    z.strictObject({
+      id: slug,
+      part: z.enum(treeParts),
+      source: z.union([z.literal('education'), z.literal('today'), z.array(slug).min(1)]),
+      title: text,
+      text,
+      value: z.strictObject({ title: text, text }),
+      technologies: z.array(slug),
+      skills: z.array(text),
+    }),
+  ),
 });
 
 const position = z.strictObject({
@@ -109,6 +133,7 @@ export const contentSchema = z
   .strictObject({
     profile,
     practice,
+    roadmap,
     technologies,
     positions: z.array(position).min(1),
     projects: z.array(project),
@@ -129,6 +154,8 @@ export const contentSchema = z
     c.profile.competencies.forEach((x) => checkTech(`competency ${x.id}`, x.technologies));
     c.projects.forEach((p) => checkTech(`project ${p.id}`, p.technologies));
 
+    checkTech('practice.ai', c.practice.ai.technologies);
+
     const usedCommercially = new Set<string>();
     c.positions.forEach((p, i) => {
       checkTech(`position ${p.id}`, p.technologies);
@@ -144,6 +171,20 @@ export const contentSchema = z
       if (t.evidence === 'commercial' && !usedCommercially.has(t.id)) fail(`${t.id} is marked commercial but no position uses it`);
       if (t.evidence !== 'commercial' && usedCommercially.has(t.id)) fail(`${t.id} is used in a position but not marked commercial`);
     }
+
+    let previous = '';
+    for (const s of c.roadmap.stages) {
+      checkTech(`stage ${s.id}`, s.technologies);
+      if (typeof s.source === 'string') continue;
+      const roles = c.positions.filter((p) => s.source.includes(p.id));
+      if (roles.length !== s.source.length) fail(`stage ${s.id}: unknown position`);
+      for (const t of s.technologies) if (!roles.some((p) => p.technologies.includes(t))) fail(`stage ${s.id}: ${t} is not used in its positions`);
+      const start = roles.map((p) => p.start).sort()[0] ?? '';
+      if (start < previous) fail(`stage ${s.id}: stages must be chronological`);
+      previous = start;
+    }
+    const told = c.roadmap.stages.flatMap((s) => (typeof s.source === 'string' ? [] : s.source));
+    for (const p of c.positions) if (!told.includes(p.id)) fail(`the roadmap leaves out ${p.id}`);
 
     for (const p of c.projects) {
       if (p.kind === 'commercial' && (!p.position || !positionIds.has(p.position))) fail(`project ${p.id}: needs a known position`);
@@ -175,6 +216,7 @@ export type Position = WithoutClientSecrets<R['positions'][number]>;
 export type Project = R['projects'][number];
 export type Technology = R['technologies']['items'][number] & { positions: string[]; projects: string[] };
 export type Diagram = Project['diagram'];
+export type Stage = Omit<R['roadmap']['stages'][number], 'source'> & { positions: string[]; period: { start: string; end: string | null } | null };
 export type NodeKind = (typeof nodeKinds)[number];
 export type EdgeKind = (typeof edgeKinds)[number];
 export type Evidence = (typeof evidenceLevels)[number];
@@ -185,6 +227,7 @@ export interface PublicContent {
   locale: Locale;
   profile: Omit<R['profile'], 'publication'>;
   practice: R['practice'];
+  roadmap: Stage[];
   technologies: { domains: R['technologies']['domains']; items: Technology[]; relations: [string, string][] };
   positions: Position[];
   projects: Project[];

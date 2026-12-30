@@ -1,0 +1,139 @@
+# The career told as a growing tree, from the roots to the crown.
+# `source` says where the dates come from: education, a list of positions, or today (no dates).
+# `technologies` must be used in those positions. `skills` are plain words for what was learned there.
+# Every value is a proposal drafted from the facts of its stage: see MISSING_INFORMATION.md.
+
+stages:
+  - id: education
+    part: roots
+    source: education
+    title: { en: "Electronics first, then computer science", pl: "Najpierw elektronika, potem informatyka" }
+    text:
+      en: I studied Electronics and then Applied Computer Science, both at Wrocław University of Science and Technology. I took my first job in software before I finished the second degree.
+      pl: Studiowałem elektronikę, a potem informatykę stosowaną, obie na Politechnice Wrocławskiej. Pierwszą pracę w branży zacząłem jeszcze przed końcem drugich studiów.
+    value:
+      title: { en: "Know what is underneath", pl: "Wiedzieć, co jest pod spodem" }
+      text:
+        en: I learned about hardware before software. I still like to understand the layer below the one I work on.
+        pl: Sprzęt poznałem wcześniej niż oprogramowanie. Do dziś lubię rozumieć warstwę pod tą, na której pracuję.
+    technologies: []
+    skills:
+      - { en: "Electronics", pl: "Elektronika" }
+      - { en: "Applied computer science", pl: "Informatyka stosowana" }
+
+  - id: first-job
+    part: roots
+    source: [quadient]
+    title: { en: "First job: consulting for finance", pl: "Pierwsza praca: konsulting dla finansów" }
+    text:
+      en: At Quadient I designed and built customer-communication projects for financial companies and advised them on the technical side.
+      pl: W Quadient projektowałem i realizowałem projekty komunikacji z klientem dla firm finansowych i doradzałem im od strony technicznej.
+    value:
+      title: { en: "Start from the client's problem", pl: "Zaczynać od problemu klienta" }
+      text:
+        en: I started out as a consultant, so I asked what the client needed before I chose how to build it.
+        pl: Zaczynałem jako konsultant, więc najpierw pytałem, czego potrzebuje klient, a dopiero potem wybierałem, jak to zbudować.
+    technologies: [inspire]
+    skills:
+      - { en: "Technical consulting", pl: "Doradztwo techniczne" }
+      - { en: "Process automation", pl: "Automatyzacja procesów" }
+      - { en: "Data models", pl: "Modele danych" }
+
+  - id: factories
+    part: trunk
+    source: [dsr]
+    title: { en: "Software for factories, in .NET", pl: "Oprogramowanie dla fabryk, w .NET" }
+    text:
+      en: At DSR I became a .NET programmer. I wrote ASP.NET applications and WCF services for manufacturing companies, defined their architecture and oversaw releases.
+      pl: W DSR zostałem programistą .NET. Pisałem aplikacje ASP.NET i usługi WCF dla firm produkcyjnych, definiowałem ich architekturę i nadzorowałem wydania.
+    value:
+      title: { en: "Stay responsible after the code is written", pl: "Odpowiadać także za to, co po kodzie" }
+      text:
+        en: I wrote the code and oversaw its release. Since then, a commit has never felt like the end of the job.
+        pl: Pisałem kod i pilnowałem jego wydania. Od tamtej pory commit nie jest dla mnie końcem pracy.
+    technologies: [dotnet, aspnet-mvc, wcf, soap]
+    skills:
+      - { en: "Application architecture", pl: "Architektura aplikacji" }
+      - { en: "Releases", pl: "Wydania" }
+
+  - id: intive-growth
+    part: branch
+    source: [intive-junior, intive-engineer]
+    title: { en: "From junior to designing systems", pl: "Od juniora do projektowania systemów" }
+    text:
+      en: I joined intive as a junior and worked on a time-tracking system. As a Software Engineer I went on to design data models and application architecture, some of it together with the system architect.
+      pl: Do intive dołączyłem jako junior i pracowałem nad systemem ewidencji czasu pracy. Już jako Software Engineer projektowałem modele danych i architekturę aplikacji, część z nich razem z architektem systemu.
+    value:
+      title: { en: "Share what you know", pl: "Dzielić się wiedzą" }
+      text:
+        en: I started mentoring less experienced developers and helping testers find the cause of a bug in the code.
+        pl: Zacząłem wspierać mniej doświadczonych programistów i pomagać testerom znajdować w kodzie przyczynę błędu.
+    technologies: [sql-server, aspnet-core, angular, unit-testing]
+    skills:
+      - { en: "Mentoring", pl: "Mentoring" }
+
+  - id: intive-senior
+    part: branch
+    source: [intive-senior]
+    title: { en: "Senior: beyond one language", pl: "Senior: więcej niż jeden język" }
+    text:
+      en: My longest role. For an e-commerce platform I worked on Terraform and CI/CD and led the Next.js frontend. For endpoint-security products I built features in .NET, Python and Java.
+      pl: Najdłuższy etap. Na platformie e-commerce pracowałem z Terraform i CI/CD oraz prowadziłem frontend w Next.js. W produktach endpoint security rozwijałem funkcje w .NET, Pythonie i Javie.
+    value:
+      title: { en: "Write decisions down", pl: "Zapisywać decyzje" }
+      text:
+        en: The product teams were in the USA and India, so I prepared solutions as written notes. A clear note works in every time zone.
+        pl: Zespoły produktowe pracowały w USA i Indiach, więc rozwiązania przygotowywałem jako notatki techniczne. Jasna notatka działa w każdej strefie czasowej.
+    technologies: [terraform, github-actions, nextjs, python, java, mach]
+    skills:
+      - { en: "Leading a frontend", pl: "Prowadzenie frontendu" }
+
+  - id: migration
+    part: branch
+    source: [smart-communications]
+    title: { en: "A migration from plan to production", pl: "Migracja od planu do produkcji" }
+    text:
+      en: A four-month contract for Aon in the APAC region. I designed and carried out the move from SmartIQ to WCF services, from the first requirements to the production rollout.
+      pl: Czteromiesięczny kontrakt dla Aon w regionie APAC. Zaprojektowałem i przeprowadziłem przejście ze SmartIQ na usługi WCF, od pierwszych wymagań po wdrożenie produkcyjne.
+    value:
+      title: { en: "Change without disruption", pl: "Zmieniać bez zakłóceń" }
+      text:
+        en: The client's processes had to keep working, so I planned the rollout as carefully as the code.
+        pl: Procesy klienta musiały działać dalej, więc wdrożenie zaplanowałem równie starannie jak kod.
+    technologies: [soa, okta, webhooks, azure]
+    skills:
+      - { en: "Requirements with the client", pl: "Wymagania zbierane z klientem" }
+      - { en: "Rollout planning", pl: "Planowanie wdrożenia" }
+
+  - id: clusters
+    part: branch
+    source: [link-group]
+    title: { en: "Services and the clusters under them", pl: "Usługi i klastry pod nimi" }
+    text:
+      en: For Hitachi I developed .NET microservices of a planogram system for retail. I also operated the Kubernetes clusters and managed the environments in Azure and Google Cloud.
+      pl: Dla Hitachi rozwijałem mikroserwisy .NET systemu planogramów dla handlu detalicznego. Utrzymywałem też klastry Kubernetes i zarządzałem środowiskami w Azure i Google Cloud.
+    value:
+      title: { en: "Check, do not assume", pl: "Sprawdzać, nie zakładać" }
+      text:
+        en: Test coverage was about 90%. Mutation testing showed whether those tests would notice a mistake.
+        pl: Pokrycie testami wynosiło około 90%. Testy mutacyjne pokazywały, czy te testy zauważą błąd.
+    technologies: [kubernetes, gcp, azure, microservices, stryker, trunk-based]
+    skills: []
+
+  - id: today
+    part: crown
+    source: today
+    title: { en: "The crown: how I build now", pl: "Korona: jak buduję dzisiaj" }
+    text:
+      en: .NET, cloud and architecture come together here. For about two years I have also been using AI tools fluently, including Cursor, GitHub Copilot and Claude, to deliver new solutions.
+      pl: Tu spotykają się .NET, chmura i architektura. Od około dwóch lat biegle korzystam też z narzędzi AI, w tym Cursor, GitHub Copilot i Claude, do wdrażania nowych rozwiązań.
+    value:
+      title: { en: "Use new tools, keep control", pl: "Korzystać z nowych narzędzi, zachować kontrolę" }
+      text:
+        en: I build the context, watch the token use and run the tools in containers that limit what they can reach.
+        pl: Buduję kontekst, pilnuję zużycia tokenów i uruchamiam narzędzia w kontenerach, które ograniczają ich dostęp.
+    technologies: [cursor, github-copilot, claude]
+    skills:
+      - { en: "Building context", pl: "Budowanie kontekstu" }
+      - { en: "Token control", pl: "Kontrola tokenów" }
+      - { en: "Containers for limited access", pl: "Kontenery ograniczające dostęp" }

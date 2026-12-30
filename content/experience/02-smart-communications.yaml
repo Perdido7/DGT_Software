@@ -8,7 +8,7 @@ contract: true
 start: 2024-11
 end: 2025-02
 location: { en: "Remote", pl: "Zdalnie" }
-domain: { en: "Enterprise document and forms automation", pl: "Automatyzacja dokumentów i formularzy enterprise" }
+domain: { en: "Enterprise document and forms automation", pl: "Automatyzacja dokumentów i formularzy w dużych firmach" }
 tags: [backend, cloud, architecture]
 technologies: [dotnet, csharp, wcf, azure, soap, rest, webhooks, event-driven, okta, smartiq, soa]
 summary:
@@ -25,7 +25,7 @@ architecture:
   - en: Designed and executed the migration strategy from SmartIQ to a WCF service-oriented architecture.
     pl: Zaprojektowanie i realizacja strategii migracji z SmartIQ do architektury usługowej WCF.
   - en: Designed service endpoints for SOAP, REST and webhook communication, including enveloped payloads required by enterprise standards.
-    pl: Zaprojektowanie endpointów dla komunikacji SOAP, REST i webhooków, z kopertami komunikatów wymaganymi przez standardy enterprise.
+    pl: Zaprojektowanie endpointów dla komunikacji SOAP, REST i webhooków, z kopertami komunikatów wymaganymi przez standardy klienta korporacyjnego.
 responsibilities:
   - en: Implemented authentication and authorization with Okta.
     pl: Implementacja uwierzytelniania i autoryzacji z użyciem Okta.

@@ -5,7 +5,7 @@ title: { en: "This site: a modular monolith that sleeps", pl: "Ta strona: modula
 teaser:
   en: One container serves the site, the API and private analytics. It scales to zero when nobody is reading.
   pl: Jeden kontener serwuje stronę, API i prywatną analitykę. Gdy nikt nie czyta, skaluje się do zera.
-technologies: [dotnet, aspnet-core, react, typescript, threejs, table-storage, container-apps, entra-id, bicep, docker, github-actions, playwright, unit-testing, integration-testing, health-checks]
+technologies: [dotnet, aspnet-core, react, typescript, threejs, table-storage, container-apps, entra-id, terraform, docker, github-actions, playwright, unit-testing, integration-testing, health-checks]
 sections:
   - id: context
     basis: verified
@@ -52,8 +52,8 @@ sections:
   - id: deployment
     basis: verified
     text:
-      en: Bicep templates and GitHub Actions workflows with federated credentials describe the deployment to Azure Container Apps.
-      pl: Wdrożenie do Azure Container Apps opisują szablony Bicep i workflow GitHub Actions z federacją tożsamości.
+      en: Terraform describes every Azure resource, the sign-in application and the identity of the pipeline. The GitHub Actions workflow is written to sign in with federated credentials and to apply exactly the plan I approve.
+      pl: Terraform opisuje wszystkie zasoby Azure, aplikację logowania i tożsamość pipeline'u. Workflow GitHub Actions jest przygotowany tak, by logować się przez federację tożsamości i zastosować dokładnie ten plan, który zatwierdzę.
 diagram:
   caption: { en: "Architecture of this site", pl: "Architektura tej strony" }
   nodes:
@@ -61,7 +61,7 @@ diagram:
     - { id: app, kind: service, x: 3, y: 2, label: ASP.NET Core + React }
     - { id: entra, kind: security, x: 3, y: 0, label: Entra ID }
     - { id: tables, kind: database, x: 6, y: 2, label: Table Storage }
-    - { id: ci, kind: pipeline, x: 3, y: 4, label: GitHub Actions + Bicep }
+    - { id: ci, kind: pipeline, x: 3, y: 4, label: GitHub Actions + Terraform }
   edges:
     - { from: visitor, to: app, kind: request, label: HTTPS }
     - { from: app, to: entra, kind: request, label: { en: "admin sign-in", pl: "logowanie admina" } }

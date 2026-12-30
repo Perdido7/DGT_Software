@@ -1,6 +1,6 @@
 # Canonical public profile. Every CV format and every website page is generated from content/**.
 # A value written as { en, pl } is translated; a plain string is language-neutral.
-# Phone number, photo and other personal data are intentionally NOT here: see MISSING_INFORMATION.md.
+# The phone number is intentionally NOT here: see MISSING_INFORMATION.md. The photo is content/assets/portrait.jpg.
 
 identity:
   fullName: Dawid Jałoszyński
@@ -11,7 +11,7 @@ identity:
     - { en: ".NET & Cloud", pl: ".NET i chmura" }
     - { en: "Distributed Systems", pl: "Systemy rozproszone" }
     - { en: "Software Architecture", pl: "Architektura oprogramowania" }
-    - { en: "AI Integration", pl: "Integracja AI" }
+    - { en: "AI-assisted engineering", pl: "Praca z narzędziami AI" }
 
 publication:
   # true  = client names appear as they do in the source CV
@@ -21,9 +21,13 @@ publication:
 contact:
   email: dawid.jaloszynski1@gmail.com
   linkedin: https://www.linkedin.com/in/dawidjaloszynski
-  github: null
-  # Public portfolio URL, printed on the CVs once the site has an address.
-  site: null
+  github: https://github.com/Perdido7
+  # The source code of this site.
+  repository: https://github.com/Perdido7/DGT_Software
+  # Address of the site: the output `site_url` of the Terraform bootstrap stack, step 3 in docs/deployment/production.md.
+  # While it is null, no CV mentions a website. After a change run:
+  #   npm run content && npm run build -w cv && npm run validate -w cv
+  website: null
 
 # null = nothing is claimed anywhere. Set { en, pl } only after the owner confirms it.
 availability: null
@@ -57,23 +61,25 @@ summary:
         infrastructure, CI/CD and production operations on Microsoft Azure and Google Cloud.
       pl: >-
         Senior Software Engineer z ponad 10-letnim komercyjnym doświadczeniem w projektowaniu, budowie i utrzymaniu
-        systemów rozproszonych. Łączy mocne zaplecze backendowe w .NET z praktyczną odpowiedzialnością za
-        infrastrukturę chmurową, CI/CD i środowiska produkcyjne w Microsoft Azure i Google Cloud.
+        systemów rozproszonych. Łączy backend w .NET z odpowiedzialnością za infrastrukturę chmurową, CI/CD
+        i środowiska produkcyjne w Azure i Google Cloud.
     - en: >-
         Has moved legacy systems to service-oriented platforms, delivered enterprise integrations over REST, SOAP
         and webhooks, and operated Kubernetes-based production environments. Works in distributed international
         teams alongside architects, platform teams and product stakeholders.
       pl: >-
-        Przenosił starsze systemy na platformy usługowe, dostarczał integracje enterprise oparte na REST, SOAP
-        i webhookach oraz utrzymywał produkcyjne środowiska Kubernetes. Pracuje w rozproszonych, międzynarodowych
+        Przenosił starsze systemy na platformy usługowe, łączył systemy korporacyjne przez REST, SOAP
+        i webhooki oraz utrzymywał produkcyjne środowiska Kubernetes. Pracuje w rozproszonych, międzynarodowych
         zespołach z architektami, zespołami platformowymi i interesariuszami produktu.
+    - en: >-
+        For about two years has been using AI tools fluently, including Cursor, GitHub Copilot and Claude, to deliver
+        new solutions: building context, controlling token use and running the tools in containers with limited access.
+      pl: >-
+        Od około dwóch lat biegle korzysta z narzędzi AI, w tym Cursor, GitHub Copilot i Claude, do wdrażania nowych
+        rozwiązań: buduje kontekst, pilnuje zużycia tokenów i uruchamia narzędzia w kontenerach o ograniczonym dostępie.
   direction:
-    en: >-
-      Growing towards Software Architect and Technical Lead roles. AI integration is an area of interest, not a
-      claimed specialization.
-    pl: >-
-      Rozwija się w kierunku ról Software Architect i Technical Lead. Integracja AI to obszar zainteresowań,
-      a nie deklarowana specjalizacja.
+    en: Growing towards Software Architect and Technical Lead roles.
+    pl: Rozwija się w kierunku ról Software Architect i Technical Lead.
 
 targetRoles:
   - Senior Software Engineer
@@ -87,28 +93,28 @@ targetRoles:
 # Outcomes traceable to a sentence in the source CV.
 achievements:
   - id: migration
-    title: { en: "SmartIQ to services in a four-month contract", pl: "Z SmartIQ do usług w ramach czteromiesięcznego kontraktu" }
+    title: { en: "SmartIQ to services in a four-month contract", pl: "Migracja SmartIQ w cztery miesiące" }
     text:
       en: Designed and executed the migration of a SmartIQ-based solution to a service-oriented architecture, including the production rollout.
-      pl: Zaprojektował i przeprowadził migrację rozwiązania opartego na SmartIQ do architektury usługowej, łącznie z wdrożeniem produkcyjnym.
+      pl: Projekt i przeniesienie rozwiązania SmartIQ do architektury usługowej, łącznie z wdrożeniem na produkcję.
     positions: [smart-communications]
   - id: coverage
     title: { en: "About 90% test coverage", pl: "Około 90% pokrycia testami" }
     text:
       en: Kept unit and integration coverage at about 90% on production microservices, checked with Stryker mutation testing.
-      pl: Utrzymywał około 90% pokrycia testami jednostkowymi i integracyjnymi w mikroserwisach produkcyjnych, weryfikując je testami mutacyjnymi Stryker.
+      pl: Utrzymanie około 90% pokrycia testami jednostkowymi i integracyjnymi w mikroserwisach produkcyjnych i sprawdzanie jakości tych testów narzędziem Stryker.
     positions: [link-group]
   - id: multicloud
     title: { en: "Two clouds, one delivery model", pl: "Dwie chmury, jeden model dostarczania" }
     text:
       en: Operated Kubernetes clusters and managed environments in both Azure and Google Cloud while developing the .NET services that ran there.
-      pl: Utrzymywał klastry Kubernetes i środowiska w Azure oraz Google Cloud, równolegle rozwijając działające na nich usługi .NET.
+      pl: Utrzymanie klastrów Kubernetes i środowisk w Azure oraz Google Cloud, równolegle z rozwojem działających na nich usług .NET.
     positions: [link-group]
   - id: polyglot
     title: { en: "Services in three languages", pl: "Usługi w trzech językach" }
     text:
       en: Delivered features across .NET, Python 3 and Java 11 services for endpoint-security products with teams in the USA, Canada and India.
-      pl: Dostarczał funkcje w usługach .NET, Python 3 i Java 11 dla produktów endpoint security, z zespołami z USA, Kanady i Indii.
+      pl: Rozwój funkcji w usługach .NET, Python 3 i Java 11 dla produktów endpoint security, z zespołami z USA, Kanady i Indii.
     positions: [intive-senior]
 
 competencies:
@@ -131,7 +137,7 @@ competencies:
       pl: CI/CD w GitHub Actions i Jenkins, trunk-based development, planowanie wydań i wsparcie produkcji.
     technologies: [github-actions, jenkins, trunk-based]
   - id: integration
-    title: { en: "Enterprise integration", pl: "Integracje enterprise" }
+    title: { en: "Enterprise integration", pl: "Integracja systemów" }
     text:
       en: REST, SOAP and webhook integrations with enterprise message standards and Okta-based access control.
       pl: Integracje REST, SOAP i webhooki zgodne z korporacyjnymi standardami komunikatów, z kontrolą dostępu przez Okta.
@@ -154,6 +160,12 @@ competencies:
       en: SQL Server schema design and migrations, unit, integration and mutation testing.
       pl: Projektowanie schematów i migracje SQL Server, testy jednostkowe, integracyjne i mutacyjne.
     technologies: [sql-server, unit-testing, integration-testing, stryker]
+  - id: ai
+    title: { en: "AI-assisted engineering", pl: "Praca z narzędziami AI" }
+    text:
+      en: About two years of fluent work with Cursor, GitHub Copilot and Claude, including context building, token control and containers that limit access.
+      pl: Około dwóch lat biegłej pracy z Cursor, GitHub Copilot i Claude, w tym budowanie kontekstu, kontrola tokenów i kontenery ograniczające dostęp.
+    technologies: [cursor, github-copilot, claude]
 
 education:
   - degree: { en: "Master of Engineering", pl: "Magister inżynier" }
@@ -176,7 +188,6 @@ languages:
     level: B2
 
 interests:
-  - { en: "Practical applications of AI in daily work", pl: "Praktyczne zastosowania AI w codziennej pracy" }
   - { en: "Cybersecurity", pl: "Cyberbezpieczeństwo" }
   - { en: "Quantum physics and astronomy", pl: "Fizyka kwantowa i astronomia" }
   - { en: "Geopolitics and modern history", pl: "Geopolityka i historia najnowsza" }
