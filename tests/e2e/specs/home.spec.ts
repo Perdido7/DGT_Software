@@ -1,17 +1,18 @@
 import { expect, test } from '@playwright/test';
 
-test('the hero model reacts when a component goes down', async ({ page }) => {
-  await page.goto('/');
-  const hero = page.locator('#hero');
-  await expect(hero.getByRole('button', { name: /API gateway/ })).toBeVisible();
-  await hero.getByRole('button', { name: /worker/i }).click();
-  await expect(hero.locator('[aria-live]')).toContainText(/worker/i);
-  await hero.getByRole('button', { name: 'Restore all' }).click();
-  await expect(hero.getByRole('button', { name: 'Restore all' })).toBeHidden();
+test('the system model reacts when a component goes down', async ({ page }) => {
+  await page.goto('/lab');
+  const model = page.locator('#model');
+  await expect(model.getByRole('button', { name: /API gateway/ })).toBeVisible();
+  await model.getByRole('button', { name: /worker/i }).click();
+  await expect(model.locator('[aria-live]')).toContainText(/worker/i);
+  await model.getByRole('button', { name: 'Restore all' }).click();
+  await expect(model.getByRole('button', { name: 'Restore all' })).toBeHidden();
 });
 
 test('the playground sends an order and shows its trace', async ({ page }) => {
   await page.goto('/#playground');
+  await expect(page).toHaveURL(/\/lab#playground$/);
   const lab = page.locator('#playground');
   await lab.getByRole('button', { name: 'Send order' }).click();
   await expect(lab.getByText(/ms in total/)).toBeVisible();
@@ -22,6 +23,8 @@ test('the playground sends an order and shows its trace', async ({ page }) => {
 
 test('a role opens with the keyboard and links lead to it', async ({ page }) => {
   await page.goto('/#role-smart-communications');
+  await expect(page).toHaveURL(/\/experience#role-smart-communications$/);
+  await expect(page.locator('#role-smart-communications')).toBeInViewport();
   await expect(page.locator('#role-smart-communications button')).toHaveAttribute('aria-expanded', 'true');
   const role = page.locator('#experience').getByRole('button', { name: 'Senior Software Engineer, intive', exact: true });
   await role.focus();
@@ -29,13 +32,17 @@ test('a role opens with the keyboard and links lead to it', async ({ page }) => 
   await expect(role).toHaveAttribute('aria-expanded', 'true');
 });
 
-test('the language switch keeps the page', async ({ page }) => {
-  await page.goto('/recruiter');
-  const menu = page.getByRole('button', { name: 'Menu' });
-  if (await menu.isVisible()) await menu.click();
-  await page.getByRole('link', { name: /polski/i }).first().click();
-  await expect(page).toHaveURL(/\/pl\/recruiter$/);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
+test('the lab is one click away from the projects, and the back button returns to the same place', async ({ page }) => {
+  await page.goto('/');
+  const open = page.locator('#work').getByRole('link', { name: 'Open the lab' });
+  await open.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  await open.click();
+  await expect(page.locator('#model').getByRole('button', { name: /API gateway/ })).toBeVisible();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.goBack();
+  await expect(open).toBeInViewport();
+  expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(150);
 });
 
 test('the theme choice survives a reload', async ({ page }) => {
@@ -49,7 +56,7 @@ test('the theme choice survives a reload', async ({ page }) => {
 test.describe('fallbacks', () => {
   test('reduced motion gets no 3D and a technology list', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/?force3d');
+    await page.goto('/lab?force3d');
     await page.locator('#technology').scrollIntoViewIfNeeded();
     await expect(page.locator('#technology').getByRole('button', { name: /^Kubernetes/ })).toBeVisible();
     await expect(page.locator('canvas')).toHaveCount(0);
@@ -62,7 +69,7 @@ test.describe('fallbacks', () => {
         return type.startsWith('webgl') ? null : (original as Function).call(this, type, ...rest);
       } as typeof original;
     });
-    await page.goto('/?force3d');
+    await page.goto('/lab?force3d');
     await page.locator('#technology').scrollIntoViewIfNeeded();
     await page.locator('#technology').getByRole('button', { name: /^Kubernetes/ }).click();
     await expect(page.locator('#technology').getByRole('heading', { name: 'Kubernetes' })).toBeVisible();

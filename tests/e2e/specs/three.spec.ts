@@ -7,12 +7,12 @@ test.setTimeout(150_000);
 test('3D scenes replace the board and the list, and stay usable without a pointer', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/?force3d');
-  await expect(page.locator('#hero canvas')).toBeVisible({ timeout: 60_000 });
-  await expect(page.locator('#hero svg[viewBox]').filter({ has: page.locator('ellipse') })).toBeHidden({ timeout: 60_000 });
-  await page.locator('#hero').getByRole('button', { name: /database/i }).focus();
+  await page.goto('/lab?force3d');
+  await expect(page.locator('#model canvas')).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('#model svg[viewBox]').filter({ has: page.locator('ellipse') })).toBeHidden({ timeout: 60_000 });
+  await page.locator('#model').getByRole('button', { name: /database/i }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#hero [aria-live]')).toContainText(/database/i, { timeout: 30_000 });
+  await expect(page.locator('#model [aria-live]')).toContainText(/database/i, { timeout: 30_000 });
 
   await page.locator('#technology').scrollIntoViewIfNeeded();
   await expect(page.locator('#technology canvas')).toBeVisible({ timeout: 60_000 });

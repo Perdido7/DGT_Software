@@ -24,7 +24,7 @@ export default defineConfig({
   use: { baseURL: url, trace: 'retain-on-failure', ...channel },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, ...channel } },
-    { name: 'phone', use: { ...devices['Pixel 7'], ...channel }, testMatch: /(pages|home)\.spec/ },
+    { name: 'phone', use: { ...devices['Pixel 7'], ...channel }, testMatch: /(pages|home|roadmap|language)\.spec/ },
   ],
   webServer: [
     {

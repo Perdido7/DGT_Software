@@ -27,6 +27,35 @@ test('visitors get no cookie, no stored identifier and no third-party request', 
   expect(foreign).toEqual([]);
 });
 
+test('every section and page of the site is one that the API accepts', async ({ page }) => {
+  const statuses: number[] = [];
+  const seen = new Set<string>();
+  page.on('response', (r) => r.url().endsWith('/api/analytics/events') && statuses.push(r.status()));
+  // The browser does not show the body of a beacon to the test, so the page hands it over.
+  await page.exposeFunction('sent', (body: string) => {
+    for (const e of (JSON.parse(body) as { events: { path: string; target?: string }[] }).events) seen.add(e.target ?? e.path);
+  });
+  await page.addInitScript(() => {
+    const original = navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon = (url, body) => {
+      void new Response(body).text().then((window as unknown as { sent: (body: string) => void }).sent);
+      return original(url, body);
+    };
+  });
+  const expected: string[] = [];
+  for (const path of ['/', '/experience', '/lab']) {
+    await page.goto(path);
+    expected.push(path);
+    for (const section of await page.locator('main section').all()) {
+      expected.push((await section.getAttribute('id'))!);
+      await section.evaluate((e) => window.scrollTo(0, scrollY + e.getBoundingClientRect().top - innerHeight / 4));
+      await page.waitForTimeout(250);
+    }
+    await expect.poll(() => expected.filter((e) => !seen.has(e)), { timeout: 20_000 }).toEqual([]);
+  }
+  expect(new Set(statuses)).toEqual(new Set([202]));
+});
+
 test('a campaign visit, its CV download and its e-mail click appear in the dashboard', async ({ page, browser }) => {
   const visitor = await (await browser.newContext()).newPage();
   const campaign = `e2e-${Date.now().toString(36)}`;

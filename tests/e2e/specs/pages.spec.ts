@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const pages = ['/', '/recruiter', '/privacy', '/work/smartiq-migration', '/work/this-platform', '/pl', '/pl/recruiter', '/pl/privacy', '/pl/work/retail-planogram'];
+const pages = ['/', '/experience', '/lab', '/recruiter', '/privacy', '/work/smartiq-migration', '/work/this-platform', '/pl', '/pl/experience', '/pl/lab', '/pl/recruiter', '/pl/privacy', '/pl/work/retail-planogram'];
 
 /** Collects everything the browser complains about: script errors, failed requests, policy violations. */
 function watch(page: Page) {
@@ -13,6 +13,8 @@ function watch(page: Page) {
 }
 
 async function expectAccessible(page: Page) {
+  // A colour in the middle of a fade is not a colour that anybody reads.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.effect?.getComputedTiming().endTime === Infinity));
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target} ${n.failureSummary}`).join(' | ')}`)).toEqual([]);
 }
@@ -31,10 +33,10 @@ for (const theme of ['dark', 'light'] as const)
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
       await expectAccessible(page);
-      if (path === '/' || path === '/pl') {
-        // Sections of the home page become interactive when they come near, so both states have to be right.
-        for (const id of ['experience', 'work', 'playground', 'technology', 'contact']) await page.locator(`#${id}`).scrollIntoViewIfNeeded();
-        await expect(page.locator('#technology').getByRole('button').first()).toBeVisible();
+      // Sections below the first screen become interactive when they come near, so both states have to be right.
+      const sections = await page.locator('main section').all();
+      if (sections.length > 1) {
+        for (const section of sections) await section.scrollIntoViewIfNeeded();
         await expectAccessible(page);
       }
       expect(problems).toEqual([]);
@@ -43,7 +45,7 @@ for (const theme of ['dark', 'light'] as const)
 test('narrow and wide screens do not scroll sideways', async ({ page }) => {
   for (const width of [320, 390, 768, 1024, 1920]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ['/', '/pl', '/recruiter', '/pl/work/endpoint-security']) {
+    for (const path of ['/', '/pl', '/pl/experience', '/pl/lab', '/recruiter', '/pl/work/endpoint-security']) {
       await page.goto(path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} at ${width}`).toBeLessThanOrEqual(0);
     }
@@ -64,7 +66,11 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Dawid\s+Jałoszyński/);
     await expect(page.getByRole('link', { name: /@/ })).toBeVisible();
     await page.goto('/pl');
-    await expect(page.locator('#experience')).toContainText('Link Group');
+    await expect(page.locator('#roadmap')).toContainText('Link Group');
+    await expect(page.locator('#roadmap ol > li')).toHaveCount(8);
+    await expect(page.locator('#roadmap svg use:visible').nth(200)).toBeAttached();
+    await page.goto('/pl/experience');
+    await expect(page.locator('#role-link-group')).toContainText('Hitachi');
   });
 });
 
