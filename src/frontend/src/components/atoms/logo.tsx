@@ -1,9 +1,8 @@
 export function Logo() {
   return (
-    <svg viewBox="0 0 24 26" className="h-6 w-auto shrink-0" aria-hidden="true">
-      <path d="M12 1l10.4 6L12 13 1.6 7z" fill="var(--request)" />
-      <path d="M1.6 9.4l10.4 6V24L1.6 18z" fill="var(--foreground)" opacity=".5" />
-      <path d="M22.4 9.4L12 15.4V24l10.4-6z" fill="var(--foreground)" opacity=".28" />
+    <svg viewBox="6 5 21 22" className="h-6 w-auto shrink-0" aria-hidden="true">
+      <path d="M8 25C5 14 12 6 26 6 20 11 14 17 8 25z" fill="var(--leaf-5)" />
+      <path d="M8 25C14 17 20 11 26 6 27 19 20 27 8 25z" fill="var(--leaf-3)" />
     </svg>
   );
 }

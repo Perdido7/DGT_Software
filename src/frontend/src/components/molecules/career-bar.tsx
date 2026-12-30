@@ -39,7 +39,7 @@ export function CareerBar({ active, onSelect }: Props) {
               // A role of a few months is narrower than a finger-sized target, so it may cover the edge of its neighbour.
               'min-w-6',
               monthIndex(p.end ?? p.start) - monthIndex(p.start) < 8 && 'z-1',
-              active !== 'all' && (p.tags.includes(active) ? 'bg-request/25 hover:bg-request/35' : 'opacity-45'),
+              active !== 'all' && (p.tags.includes(active) ? 'bg-brand/25 hover:bg-brand/35' : 'opacity-45'),
             )}
           >
             <span className="block truncate font-semibold max-lg:hidden">{p.company}</span>{' '}

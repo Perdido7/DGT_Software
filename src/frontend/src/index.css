@@ -6,8 +6,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Colour carries meaning on this site and is used for nothing else:
- *   request = synchronous call, event = asynchronous message, data = storage, failure = something is down.
+ * Colour carries meaning on this site:
+ *   green = the tree and everything that belongs to the person: the way forward, a value, the main action.
+ *   In diagrams: request = synchronous call, event = asynchronous message, data = storage, failure = something is down.
  */
 :root {
   --background: oklch(0.975 0.004 250);
@@ -16,8 +17,8 @@
   --card-foreground: var(--foreground);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.3 0.055 258);
-  --primary-foreground: oklch(0.985 0.003 250);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.99 0.01 150);
   --secondary: oklch(0.93 0.01 252);
   --secondary-foreground: var(--foreground);
   --muted: oklch(0.94 0.008 252);
@@ -27,8 +28,22 @@
   --destructive: oklch(0.54 0.19 27);
   --border: oklch(0.87 0.012 254);
   --input: oklch(0.8 0.015 254);
-  --ring: oklch(0.55 0.13 240);
+  --ring: oklch(0.5 0.12 152);
   --radius: 0.375rem;
+
+  --brand: oklch(0.43 0.105 152);
+  --leaf-1: oklch(0.4 0.075 156);
+  --leaf-2: oklch(0.48 0.095 153);
+  --leaf-3: oklch(0.57 0.115 149);
+  --leaf-4: oklch(0.66 0.13 145);
+  --leaf-5: oklch(0.75 0.135 139);
+  --leaf-6: oklch(0.82 0.15 125);
+  --bark: oklch(0.5 0.045 60);
+  --bark-shade: oklch(0.39 0.04 55);
+  --bark-groove: oklch(0.31 0.035 50);
+  --bark-ridge: oklch(0.66 0.045 70);
+  --soil: oklch(0.86 0.025 75);
+  --grass: oklch(0.6 0.115 143);
 
   --request: oklch(0.5 0.1 222);
   --event: oklch(0.5 0.19 292);
@@ -51,8 +66,8 @@
   --card-foreground: var(--foreground);
   --popover: oklch(0.235 0.029 261);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.94 0.014 240);
-  --primary-foreground: oklch(0.2 0.03 262);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.2 0.045 158);
   --secondary: oklch(0.275 0.03 260);
   --secondary-foreground: var(--foreground);
   --muted: oklch(0.255 0.028 260);
@@ -62,7 +77,21 @@
   --destructive: oklch(0.72 0.16 28);
   --border: oklch(0.32 0.03 259);
   --input: oklch(0.4 0.035 258);
-  --ring: oklch(0.78 0.11 215);
+  --ring: oklch(0.8 0.14 148);
+
+  --brand: oklch(0.82 0.145 147);
+  --leaf-1: oklch(0.33 0.06 158);
+  --leaf-2: oklch(0.42 0.08 155);
+  --leaf-3: oklch(0.52 0.105 150);
+  --leaf-4: oklch(0.63 0.125 146);
+  --leaf-5: oklch(0.74 0.135 141);
+  --leaf-6: oklch(0.85 0.15 128);
+  --bark: oklch(0.47 0.04 62);
+  --bark-shade: oklch(0.34 0.035 55);
+  --bark-groove: oklch(0.27 0.03 50);
+  --bark-ridge: oklch(0.6 0.045 70);
+  --soil: oklch(0.25 0.022 65);
+  --grass: oklch(0.5 0.1 147);
 
   --request: oklch(0.82 0.115 210);
   --event: oklch(0.74 0.14 293);
@@ -97,6 +126,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand: var(--brand);
   --color-request: var(--request);
   --color-event: var(--event);
   --color-data: var(--data);
@@ -151,7 +181,7 @@
     @apply outline-2 outline-offset-3 outline-ring;
   }
   ::selection {
-    background: color-mix(in oklch, var(--request) 35%, transparent);
+    background: color-mix(in oklch, var(--brand) 35%, transparent);
   }
   @media (prefers-reduced-motion: no-preference) {
     html:focus-within {
@@ -205,4 +235,10 @@
   header, footer, .no-print {
     display: none !important;
   }
+}
+
+/* The switch of language: a short cross-fade in which the header stays still. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
 }
