@@ -49,7 +49,7 @@ export function Hero() {
         </div>
         <div className="relative w-56 max-lg:order-first sm:w-64 lg:w-full">
           <Portrait sizes="(min-width: 64rem) 21rem, 16rem" />
-          <Branch className="absolute -bottom-8 -left-16 w-36 -rotate-38 max-lg:left-auto max-lg:-right-16 max-lg:-scale-x-100 max-lg:rotate-38 lg:-bottom-10 lg:-left-32 lg:w-60" />
+          <Branch className="absolute -bottom-8 -left-16 w-36 -rotate-38 max-lg:left-auto max-lg:-right-16 max-lg:-scale-x-100 max-lg:rotate-38 lg:-bottom-14 lg:-left-32 lg:w-60" />
         </div>
       </div>
     </section>

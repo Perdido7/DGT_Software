@@ -44,7 +44,7 @@ export function SystemModel() {
   return (
     <Section id="model" title={t.title} intro={t.intro} className="pt-0 sm:pt-0">
       <div ref={ref} className="overflow-hidden rounded-xl bg-plane">
-        <div className="relative grid place-items-center px-2 py-6 lg:h-[36rem]">
+        <div className="relative grid place-items-center py-6 sm:px-2 lg:h-[36rem]">
           <IsoBoard
             className={cn('mx-auto max-w-[54rem] transition-[opacity,visibility] duration-700', show3d && 'invisible opacity-0')}
             title={t.boardLabel}

@@ -121,7 +121,7 @@ export function IsoBoard({ title, nodes: placed, edges, spread = 1, states, engi
             style={at([px, py])}
             className={cn(
               labelClass,
-              'cursor-pointer outline-offset-2 transition-colors hover:text-request max-w-28 sm:max-w-none',
+              'cursor-pointer outline-offset-2 transition-colors hover:text-request max-w-28 max-sm:pt-2.5 sm:max-w-none',
               // The hit area extends below the label, over the drawn component.
               "after:absolute after:top-0 after:left-1/2 after:h-24 after:w-20 after:-translate-x-1/2 after:content-[''] max-sm:after:h-16 max-sm:after:w-14",
             )}
