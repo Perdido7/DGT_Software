@@ -20,6 +20,8 @@ async function expectAccessible(page: Page) {
 for (const theme of ['dark', 'light'] as const)
   for (const path of pages)
     test(`${path} is accessible, quiet and fits the screen, ${theme}`, async ({ page }) => {
+      // Two complete scans of the longest page take about half a minute on a slow machine.
+      test.slow(path === '/' || path === '/pl');
       const problems = watch(page);
       await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
       const response = await page.goto(path);

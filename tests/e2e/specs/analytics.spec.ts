@@ -4,6 +4,12 @@ import { expect, test, type Page } from '@playwright/test';
 
 test.describe.configure({ mode: 'serial' });
 
+// The first write creates the table. On a busy machine the fresh emulator can miss the two-second limit of the API, which then answers 503.
+test.beforeAll(async ({ request }) => {
+  const event = { id: '0b1f0a53-4b0e-4b43-9c1a-1c1c9a6b8f10', type: 'page_view', path: '/', lang: 'en', visit: true };
+  await expect.poll(async () => (await request.post('/api/analytics/events', { data: { events: [event] } })).status(), { timeout: 30_000 }).toBe(202);
+});
+
 const signIn = async (page: Page) => {
   await page.goto('/admin/signin?returnUrl=/admin/analytics');
   await expect(page.getByRole('heading', { level: 1, name: 'Analytics' })).toBeVisible();
