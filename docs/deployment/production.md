@@ -1,6 +1,6 @@
 # Production deployment
 
-These steps have not been run against Azure yet. The Terraform code passes validation, linting, a security scan and tests with mocked providers. A real `terraform plan` needs an Azure login, so only your first one shows whether Azure accepts everything. The workflows have not run on GitHub either.
+These steps have not been run against Azure yet. The Terraform code passes validation, linting, a security scan and tests with mocked providers. A real `terraform plan` needs an Azure login, so only your first one shows whether Azure accepts everything. CI and CodeQL have run and passed on GitHub; the Deploy workflow has not run yet.
 
 Terraform is split into two stacks:
 
