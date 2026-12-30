@@ -48,7 +48,7 @@ content/           profile, experience, case studies, translations and their sch
 cv/                CV generator, validator, generated files in cv/output
 src/frontend/      React 19, TypeScript, Vite, Tailwind, shadcn/ui, React Three Fiber
 src/backend/       .NET 10 Minimal API and a tool that creates sample data
-infrastructure/    Bicep templates and setup scripts
+infrastructure/    Terraform for Azure and Entra ID, smoke test
 tests/             unit, integration and end-to-end tests
 docs/              architecture, decisions (ADR), deployment
 .github/           CI, CodeQL, deployment, Dependabot

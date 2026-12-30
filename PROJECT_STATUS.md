@@ -15,9 +15,9 @@ To continue work, read [README.md](README.md) for the commands, then "Pending" b
 - [x] First-party analytics without cookies, with a protected dashboard, CSV export, monthly report and campaign links
 - [x] ASP.NET Core API: Entra ID sign-in, admin policy, rate limits, security headers, health checks
 - [x] Hardened container image and Docker Compose
-- [x] Bicep templates, setup scripts, GitHub Actions for CI, CodeQL and deployment
+- [x] Terraform for Azure and Entra ID, GitHub Actions for CI, CodeQL and deployment
 - [x] Unit, integration, browser and accessibility tests
-- [x] Architecture, threat model, privacy review, seven decision records, deployment, cost and maintenance documents
+- [x] Architecture, threat model, privacy review, eight decision records, deployment, cost and maintenance documents
 
 ## Current
 
@@ -56,7 +56,8 @@ Run on 30 December 2026 on a shared Linux machine without a GPU.
 | Container image: build and smoke test | passed |
 | Trivy scan of the image | no HIGH or CRITICAL findings |
 | `npm audit`, NuGet audit | no known vulnerabilities |
-| Bicep build and lint, actionlint, shellcheck | clean |
+| Terraform format, validation, TFLint, Trivy (HIGH and CRITICAL), actionlint, shellcheck | clean |
+| Terraform tests with mocked providers | 13 passed |
 
 ### Lighthouse
 
@@ -80,7 +81,7 @@ Local production container. The performance score varies strongly between runs o
 - Azure: deployment, managed identity, scaling, custom domain, real cold start, real cost
 - Sign-in with a real Entra ID tenant. The OpenID Connect flow and the policy are covered by integration tests.
 - The GitHub workflows. The first CI and CodeQL runs were created on 30 December 2026 for commit `e56847f`, but GitHub assigned no runner to any of their ten jobs in the first 38 minutes, so there is no result yet. Dependabot's runs waited in the same way. The CI steps passed by hand in a fresh clone on the test machine, with Playwright's own Chromium for the browser tests; CodeQL has not run anywhere. `deploy.yml` has only been checked with actionlint.
-- The setup scripts against real Azure. They ran against a stub of the Azure CLI.
+- Terraform against real Azure. Even `plan` needs a login, so only the code itself was checked. The custom domain and the first move of the state are the least certain parts.
 - `docker compose up --build` exactly as written, because containers cannot reach each other on the test machine. The same images passed on a shared network.
 - DOCX files in Microsoft Word. They were checked in LibreOffice.
 - 3D on real graphics hardware, and any physical phone or Safari

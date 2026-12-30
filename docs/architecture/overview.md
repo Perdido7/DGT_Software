@@ -61,7 +61,7 @@ flowchart LR
 | CV generator (PDF, DOCX, HTML) | `cv/` |
 | Site and dashboard | `src/frontend/` |
 | Application | `src/backend/Portfolio.Api/` |
-| Azure resources | `infrastructure/bicep/` |
+| Azure and Entra ID resources | `infrastructure/terraform/` |
 
 The application reaches storage with a user-assigned managed identity. Shared keys are disabled on the account, so no connection string exists in production.
 
@@ -171,15 +171,22 @@ flowchart TB
         logs["Log Analytics<br/>30 days, daily cap"]
         budget["Budget alert"]
     end
+    subgraph deployment["Azure resource group for the deployment"]
+        state[("State storage<br/>versioned, Entra ID only")]
+        pipeline["Identity of GitHub Actions"]
+    end
 
     actions -- "push" --> ghcr
-    actions -- "OIDC token, Bicep" --> rg
+    actions -- "OIDC token, Terraform" --> rg
+    actions -- "reads and writes the state" --> state
     ghcr -- "pull, no credential" --> app
     ingress --> app
     app -- "runs as" --> identity
     identity -- "2 data roles: one table, one blob container" --> account
     app -- "console and system logs" --> logs
 ```
+
+The owner creates both groups, the Container Apps environment, the content of the deployment group and the sign-in application once, with his own rights. GitHub Actions creates everything else and has no rights outside the platform group, except to its own state ([ADR 0008](../adr/0008-terraform-instead-of-bicep.md)).
 
 There is one environment and one region. A regional outage takes the site down; the generated CVs and all sources remain in Git.
 

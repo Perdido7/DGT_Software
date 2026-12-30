@@ -103,6 +103,8 @@ Free amounts: [Container Apps](https://azure.microsoft.com/en-us/pricing/details
 
 | Item | Cost |
 | --- | --- |
+| Storage of the Terraform state | Below 0.01 USD a month: 0.1 GB at 0.0196 USD and 1,000 write operations at 0.054 USD per 10,000 are 0.007 USD. A state is smaller than 1 MB. |
+| Container Apps environment without an app | Free. [Only replicas and requests are billed.](https://learn.microsoft.com/en-us/azure/container-apps/billing) |
 | GitHub Container Registry | [Currently free](https://docs.github.com/en/billing/concepts/product-billing/github-packages); GitHub promises one month of notice before a change. Azure Container Registry Basic would cost 0.1666 USD a day, about 5 USD a month. |
 | GitHub Actions | Free for public repositories. A private one uses the included minutes of the plan. |
 | Domain | `.com` 11.99 USD a year through [Azure](https://azure.microsoft.com/en-us/pricing/details/app-service/windows/); `.pl` 58.99 PLN net a year on renewal at [OVHcloud](https://www.ovhcloud.com/pl/domains/tld/). |
@@ -120,6 +122,6 @@ Container Apps prices per region, from the same API:
 
 ## Cost control
 
-- The template creates a budget with e-mail alerts at 50 % and 100 % of the amount and for a forecast above it. A budget **informs and stops nothing**, and cost data arrives hours late.
+- Terraform creates a budget with e-mail alerts at 50 % and 100 % of the amount and for a forecast above it. A budget **informs and stops nothing**, and cost data arrives hours late.
 - Compute is limited by two replicas, logs by the daily cap. Traffic and storage operations have no hard limit; the [threat model](../architecture/threat-model.md) covers abuse.
 - To stop all compute at once, see [maintenance](maintenance.md#stop-the-site).

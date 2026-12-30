@@ -79,12 +79,24 @@ bash tests/integration/docker-smoke.sh portfolio-platform:local
 
 ## Infrastructure
 
+Needs Terraform 1.17, [TFLint](https://github.com/terraform-linters/tflint) and [Trivy](https://trivy.dev). For each stack, `bootstrap` and `platform`:
+
 ```bash
-bicep lint infrastructure/bicep/main.bicep
-bicep build-params infrastructure/bicep/main.bicepparam --stdout > /dev/null
+terraform -chdir=infrastructure/terraform/platform init -backend=false
+terraform -chdir=infrastructure/terraform/platform validate
+terraform -chdir=infrastructure/terraform/platform test
 ```
 
-Both work offline and check syntax and types only. Whether Azure accepts the template is known after `what-if`; see [production.md](production.md).
+For both together, in `infrastructure/terraform`:
+
+```bash
+terraform fmt -check -recursive
+tflint --init
+tflint --recursive --config "$PWD/.tflint.hcl"
+trivy config --severity HIGH,CRITICAL .
+```
+
+None of this needs an Azure account: the tests mock the providers. Whether Azure accepts the resources is known after a real `plan`; see [production.md](production.md).
 
 ## What differs from production
 
