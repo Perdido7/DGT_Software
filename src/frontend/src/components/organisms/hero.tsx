@@ -6,7 +6,7 @@ import { Button, buttonVariants } from '@/components/atoms/button';
 import { CvMenu } from '@/components/molecules/cv-menu';
 import { IsoBoard } from '@/components/molecules/iso-board';
 import { useEngineClock } from '@/hooks/use-engine-clock';
-import { supportsWebGL, useHydrated, useMedia, useReducedMotion, useVisible } from '@/hooks/use-media';
+import { supportsWebGL, useHydrated, useIdle, useMedia, useReducedMotion, useVisible } from '@/hooks/use-media';
 import { analytics } from '@/lib/analytics';
 import { Ecosystem, ecosystemBoard, type EcosystemNode } from '@/lib/sim/ecosystem';
 import { cn } from '@/lib/utils';
@@ -19,7 +19,9 @@ export function Hero() {
   const [ref, visible] = useVisible<HTMLElement>();
   const [paused, setPaused] = useState(false);
   const model = useMemo(() => new Ecosystem(), []);
-  const { refresh } = useEngineClock(model.engine, visible && !paused);
+  const idle = useIdle();
+  const running = visible && idle && !paused;
+  const { refresh } = useEngineClock(model.engine, running);
 
   useEffect(() => {
     if (visible) analytics.sectionView('hero');
@@ -39,7 +41,7 @@ export function Hero() {
     const node = id as EcosystemNode;
     return (model.isDown(node) ? ui.hero.bring : ui.hero.take)(ui.hero.nodes[node]);
   };
-  const use3d = use3dScene();
+  const use3d = use3dScene(idle);
   const [sceneReady, setSceneReady] = useState(false);
   const show3d = use3d && sceneReady;
   const coarse = useMedia('(pointer: coarse)');
@@ -91,7 +93,7 @@ export function Hero() {
               nodes={nodes}
               edges={ecosystemBoard.edges}
               states={model.nodes}
-              {...(visible && !show3d && { engine: model.engine })}
+              {...(visible && idle && !show3d && { engine: model.engine })}
               onSelect={toggle}
               isSelectable={(id) => id !== 'clients'}
               actionLabel={(n) => actionLabel(n.id)}
@@ -99,7 +101,7 @@ export function Hero() {
           </div>
           {use3d && (
             <Suspense fallback={null}>
-              <EcosystemScene model={model} labels={ui.hero.nodes} running={visible && !paused} onToggle={toggle} onReady={() => setSceneReady(true)} actionLabel={actionLabel} title={ui.hero.boardLabel} />
+              <EcosystemScene model={model} labels={ui.hero.nodes} running={running} onToggle={toggle} onReady={() => setSceneReady(true)} actionLabel={actionLabel} title={ui.hero.boardLabel} />
             </Suspense>
           )}
         </div>
@@ -135,25 +137,12 @@ export function Hero() {
 }
 
 /** 3D is an enhancement: wide screens with WebGL and without a reduced-motion preference, once the page is idle. */
-function use3dScene() {
+function use3dScene(idle: boolean) {
   const hydrated = useHydrated();
   const wide = useMedia('(min-width: 64rem)');
   const reduced = useReducedMotion();
-  const [idle, setIdle] = useState(false);
-  const eligible = hydrated && wide && !reduced;
-
-  useEffect(() => {
-    if (!eligible) return;
-    const start = () => setIdle(supportsWebGL() && !hasSoftwareRendering());
-    if ('requestIdleCallback' in window) {
-      const handle = requestIdleCallback(start, { timeout: 2500 });
-      return () => cancelIdleCallback(handle);
-    }
-    const timer = setTimeout(start, 800);
-    return () => clearTimeout(timer);
-  }, [eligible]);
-
-  return eligible && idle;
+  const eligible = hydrated && wide && !reduced && idle;
+  return useMemo(() => eligible && supportsWebGL() && !hasSoftwareRendering(), [eligible]);
 }
 
 /** Without a GPU the scene would run at a few frames per second, so the SVG board is the better experience. */

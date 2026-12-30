@@ -18,6 +18,21 @@ const noop = () => () => {};
 /** False during prerendering and the first client render, so both produce the same markup. */
 export const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 
+/** True once the browser has finished the work of loading the page. Animations wait for it, so they never delay the first tap. */
+export function useIdle() {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    const start = () => setIdle(true);
+    if ('requestIdleCallback' in window) {
+      const handle = requestIdleCallback(start, { timeout: 2500 });
+      return () => cancelIdleCallback(handle);
+    }
+    const timer = setTimeout(start, 800);
+    return () => clearTimeout(timer);
+  }, []);
+  return idle;
+}
+
 export function useVisible<T extends Element>(rootMargin = '0px') {
   const ref = useRef<T>(null);
   const [visible, setVisible] = useState(false);

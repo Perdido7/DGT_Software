@@ -155,10 +155,10 @@ function Lab({ scenario }: { scenario: Scenario }) {
             ))}
             {byType('switch').map((c) => (
               <div key={c.id} className="flex items-center justify-between gap-4">
-                <Label htmlFor={`${scenario.id}-${c.id}`} className="font-normal">
+                <Label id={`${scenario.id}-${c.id}-label`} htmlFor={`${scenario.id}-${c.id}`} className="font-normal">
                   {text.controls[c.id]}
                 </Label>
-                <Switch id={`${scenario.id}-${c.id}`} checked={Boolean(values[c.id])} onCheckedChange={(v) => change(c.id, v)} />
+                <Switch id={`${scenario.id}-${c.id}`} aria-labelledby={`${scenario.id}-${c.id}-label`} checked={Boolean(values[c.id])} onCheckedChange={(v) => change(c.id, v)} />
               </div>
             ))}
           </div>

@@ -12,6 +12,11 @@ function watch(page: Page) {
   return problems;
 }
 
+async function expectAccessible(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target} ${n.failureSummary}`).join(' | ')}`)).toEqual([]);
+}
+
 for (const theme of ['dark', 'light'] as const)
   for (const path of pages)
     test(`${path} is accessible, quiet and fits the screen, ${theme}`, async ({ page }) => {
@@ -23,8 +28,13 @@ for (const theme of ['dark', 'light'] as const)
       await expect(page.locator('html')).toHaveAttribute('lang', path.startsWith('/pl') ? 'pl' : 'en');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
-      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target} ${n.failureSummary}`).join(' | ')}`)).toEqual([]);
+      await expectAccessible(page);
+      if (path === '/' || path === '/pl') {
+        // Sections of the home page become interactive when they come near, so both states have to be right.
+        for (const id of ['experience', 'work', 'playground', 'technology', 'contact']) await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+        await expect(page.locator('#technology').getByRole('button').first()).toBeVisible();
+        await expectAccessible(page);
+      }
       expect(problems).toEqual([]);
     });
 
