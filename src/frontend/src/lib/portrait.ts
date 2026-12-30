@@ -9,4 +9,4 @@ export const portraitAvif = `${avif320} 320w, ${avif480} 480w, ${avif780} 780w`;
 export const portraitWebp = `${webp320} 320w, ${webp480} 480w, ${webp780} 780w`;
 
 /** Width of the picture in the opening section. The preload in the head has to name the same one. */
-export const heroPortraitSizes = '(min-width: 64rem) 21rem, (min-width: 40rem) 16rem, 14rem';
+export const heroPortraitSizes = '(min-width: 64rem) 21rem, (min-width: 40rem) 14rem, 8rem';

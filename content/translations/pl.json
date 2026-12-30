@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeTitle": "Dawid Jałoszyński, Senior Software Engineer (.NET, chmura, systemy rozproszone)",
-    "homeDescription": "Portfolio Dawida Jałoszyńskiego, Senior Software Engineera: kim jest dzisiaj, jaką drogę przeszedł od 2013 roku, wybrane projekty, sposób pracy i CV do pobrania.",
+    "homeDescription": "Portfolio Dawida Jałoszyńskiego, Senior Software Engineera: co potrafi, jaką drogę przeszedł od 2013 roku, wybrane projekty, sposób pracy i CV do pobrania.",
     "recruiterTitle": "Dla rekruterów: Dawid Jałoszyński, Senior Software Engineer",
     "recruiterDescription": "Doświadczenie, umiejętności i rezultaty w 30 sekund, z CV do pobrania i danymi kontaktowymi.",
     "privacyTitle": "Informacja o prywatności: Dawid Jałoszyński",
@@ -28,7 +28,8 @@
     "languageLabel": "EN: switch language to English",
     "path": "Moja droga",
     "practice": "Jak pracuję",
-    "lab": "Laboratorium"
+    "lab": "Laboratorium",
+    "skills": "Co potrafię"
   },
   "cv": {
     "download": "Pobierz CV",
@@ -44,11 +45,17 @@
   "hero": {
     "contact": "Napisz do mnie",
     "photoAlt": "Portret Dawida Jałoszyńskiego",
-    "next": "Zobacz, jak tu dotarłem"
+    "next": "Zobacz, co potrafię"
   },
-  "about": {
-    "title": "Kim jestem dzisiaj",
-    "results": "Co dostarczyłem"
+  "skills": {
+    "title": "Co potrafię",
+    "intro": "Jeden liść to jeden obszar, a pod nim technologie z mojej pracy od {year} roku. Starsze i te bez roli w CV mają dopisek.",
+    "groups": {
+      "earlier": "Wcześniej",
+      "declared": "W CV, bez opisanej roli",
+      "this-site": "Tylko na tej stronie"
+    },
+    "map": "Zobacz na mapie, gdzie czego używałem"
   },
   "experience": {
     "title": "Doświadczenie",
@@ -115,7 +122,8 @@
       "text": "W laboratorium możesz rozłożyć na części mały system rozproszony: zatrzymać workera, przeciążyć gateway, wyczyścić cache. Kod tej strony też jest publiczny.",
       "open": "Otwórz laboratorium",
       "source": "Kod źródłowy na GitHubie"
-    }
+    },
+    "results": "Co dostarczyłem"
   },
   "playground": {
     "title": "Pięć wzorców",

@@ -57,14 +57,14 @@ test('reduced motion shows the whole tree from the start', async ({ page }) => {
   expect(await leaves(page)).toBeGreaterThan(250);
 });
 
-test('the opening section leads down to the roadmap, and the back button up again', async ({ page, isMobile }) => {
+test('the opening section leads down to the skills, and the back button up again', async ({ page, isMobile }) => {
   test.skip(isMobile, 'The link is for wide screens. On a phone the text itself shows that the page goes on.');
   // Small enough that the sections below are still waiting for their JavaScript.
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('/pl');
   await page.waitForLoadState('networkidle');
   await page.locator('#hero').getByRole('link', { name: 'Zobacz' }).click();
-  const top = () => page.locator('#roadmap').evaluate((e) => Math.abs(e.getBoundingClientRect().top));
+  const top = () => page.locator('#skills').evaluate((e) => Math.abs(e.getBoundingClientRect().top));
   await expect.poll(top).toBeLessThan(120);
   await page.waitForTimeout(500);
   expect(await top()).toBeLessThan(120);

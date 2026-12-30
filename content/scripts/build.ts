@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { compareMessages, typeOf } from '../schema/messages.ts';
-import { contentSchema, locales, type Locale, type PublicContent, type SourceContent } from '../schema/index.ts';
+import { contentSchema, locales, type Locale, type PublicContent, type SourceContent, type Usage } from '../schema/index.ts';
 
 /** Unchanged files keep their timestamp, so a running dev server does not reload for nothing. */
 function writeIfChanged(path: string, text: string) {
@@ -54,6 +54,11 @@ function resolve(value: unknown, locale: Locale): unknown {
   return typeof value === 'string' ? value.trim() : value;
 }
 
+function usageOf({ id, evidence }: SourceContent['technologies']['items'][number], { positions, technologies }: SourceContent): Usage {
+  if (evidence !== 'commercial') return evidence;
+  return positions.some((p) => p.technologies.includes(id) && p.start >= technologies.recentSince) ? 'recent' : 'earlier';
+}
+
 export function toPublic(source: SourceContent, locale: Locale): PublicContent {
   const disclose = source.profile.publication.discloseClientNames;
   const { publication: _, ...profile } = source.profile;
@@ -78,6 +83,7 @@ export function toPublic(source: SourceContent, locale: Locale): PublicContent {
           ...t,
           positions: source.positions.filter((p) => p.technologies.includes(t.id)).map((p) => p.id),
           projects: source.projects.filter((p) => p.technologies.includes(t.id)).map((p) => p.id),
+          usage: usageOf(t, source),
         })),
       },
       positions: source.positions.map((p) => ({

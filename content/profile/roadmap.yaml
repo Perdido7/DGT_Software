@@ -1,7 +1,7 @@
 # The career told as a growing tree, from the roots to the crown.
 # `source` says where the dates come from: education, a list of positions, or today (no dates).
 # `technologies` must be used in those positions. `skills` are plain words for what was learned there.
-# Every value is a proposal drafted from the facts of its stage: see MISSING_INFORMATION.md.
+# The owner reviewed the values on 30 December 2026: see MISSING_INFORMATION.md.
 
 stages:
   - id: education

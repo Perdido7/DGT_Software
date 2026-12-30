@@ -2,26 +2,37 @@
 # "infrastructure and deployment as integral parts of software engineering"). Wording needs owner sign-off:
 # see MISSING_INFORMATION.md, section "Statements written in your voice".
 
-# Who I am today. The path that led here is told in roadmap.yaml.
-about:
-  paragraphs:
-    - en: >-
-        I write .NET services and look after the environments they run in: Kubernetes, Azure and Google Cloud, Terraform
-        and CI/CD. For me infrastructure, deployment and reliability are part of software engineering, not someone
-        else's next step.
-      pl: >-
-        Piszę usługi w .NET i dbam o środowiska, w których działają: Kubernetes, Azure i Google Cloud, Terraform
-        i CI/CD. Infrastruktura, wdrożenie i niezawodność są dla mnie częścią inżynierii oprogramowania, a nie
-        kolejnym krokiem, który wykona ktoś inny.
-    - en: >-
-        I have worked with teams in Europe, the USA, Canada, India and the APAC region, mostly remotely. It taught me to
-        write things down and to explain code to testers and analysts, not only to developers.
-      pl: >-
-        Pracowałem z zespołami z Europy, USA, Kanady, Indii i regionu APAC, głównie zdalnie. Nauczyło mnie to
-        zapisywać ustalenia i tłumaczyć kod także testerom i analitykom, nie tylko programistom.
-  outside:
-    en: Away from work I read about physics, astronomy and geopolitics.
-    pl: Poza pracą czytam o fizyce, astronomii i geopolityce.
+# The opening of the home page: what I do, which parts of the path I cover, and in what kind of projects.
+opening:
+  lead:
+    en: I design and build .NET services and APIs, then run them on Kubernetes in Azure and Google Cloud.
+    pl: Projektuję i buduję usługi oraz API w .NET, a potem utrzymuję je na Kubernetesie w Azure i Google Cloud.
+  path:
+    en: >-
+      I cover the whole path: architecture, implementation, infrastructure in Terraform, CI/CD with GitHub Actions and
+      Jenkins, and support after release. I also build frontends in React and Next.js and use AI tools fluently.
+    pl: >-
+      Prowadzę rozwiązanie przez całą drogę: architektura, implementacja, infrastruktura w Terraform, CI/CD w GitHub
+      Actions i Jenkins oraz wsparcie po wdrożeniu. Tworzę też frontend w React i Next.js i biegle korzystam z narzędzi AI.
+  projects:
+    en: >-
+      I have worked on systems for e-commerce, retail, finance, manufacturing and endpoint security, from microservices
+      to legacy migrations and enterprise integrations.
+    pl: >-
+      Pracowałem przy systemach dla e-commerce, handlu, finansów, produkcji i cyberbezpieczeństwa: od mikroserwisów
+      po migracje starszych rozwiązań i integracje między systemami.
+
+teams:
+  en: >-
+    I have worked with teams in Europe, the USA, Canada, India and the APAC region, mostly remotely. It taught me to
+    write things down and to explain code to testers and analysts, not only to developers.
+  pl: >-
+    Pracowałem z zespołami z Europy, USA, Kanady, Indii i regionu APAC, głównie zdalnie. Nauczyło mnie to
+    zapisywać ustalenia i tłumaczyć kod także testerom i analitykom, nie tylko programistom.
+
+outside:
+  en: Away from work I read about physics, astronomy and geopolitics.
+  pl: Poza pracą czytam o fizyce, astronomii i geopolityce.
 
 lead:
   en: Code is finished when it has been running in production for a while and nobody had to think about it.

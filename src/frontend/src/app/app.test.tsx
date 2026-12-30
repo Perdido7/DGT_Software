@@ -22,9 +22,28 @@ describe.each(['', '/pl'])('pages under "%s/"', (prefix) => {
 });
 
 describe('home page', () => {
-  it('tells the story in order: today, the way there, the proof, the way of working, contact', async () => {
+  it('tells the story in order: today, the skills, the way there, the proof, the way of working, contact', async () => {
     const { container } = await renderAt('/');
-    expect([...container.querySelectorAll('main section')].map((s) => s.id)).toEqual(['hero', 'about', 'roadmap', 'work', 'practice', 'contact']);
+    expect([...container.querySelectorAll('main section')].map((s) => s.id)).toEqual(['hero', 'skills', 'roadmap', 'work', 'practice', 'contact']);
+  });
+
+  it.each(['/', '/pl'])('shows every technology of %s once, and says which ones do not come from a recent role', async (path) => {
+    const { container, ui, content } = await renderAt(path);
+    const leaves = [...container.querySelectorAll('#skills li')];
+    expect(leaves.map((l) => l.querySelector('h3')!.textContent)).toEqual(content.profile.competencies.map((c) => c.title));
+    const shown = { recent: [] as string[], earlier: [] as string[], declared: [] as string[], 'this-site': [] as string[] };
+    for (const [i, leaf] of leaves.entries()) {
+      const labels = { ...ui.skills.groups, declared: content.profile.competencies[i]!.declared ?? ui.skills.groups.declared };
+      for (const line of leaf.querySelectorAll('p')) {
+        const names = line.querySelector('span');
+        const label = names && line.textContent!.replace(names.textContent!, '');
+        const usage = names ? (Object.keys(labels) as (keyof typeof labels)[]).find((key) => label === `${labels[key]}: `)! : 'recent';
+        shown[usage].push(...(names ?? line).textContent!.split(', '));
+      }
+    }
+    for (const [usage, names] of Object.entries(shown)) {
+      expect(names.sort()).toEqual(content.technologies.items.filter((t) => t.usage === usage).map((t) => t.label).sort());
+    }
   });
 
   it('tells the career once, as text in the order of time, and links to the details', async () => {
@@ -55,6 +74,7 @@ describe('home page', () => {
   it.each([
     ['/#playground', 'playground'],
     ['/#technology', 'technology'],
+    ['/#about', 'skills'],
     ['/pl#experience', 'experience'],
     ['/#role-link-group', 'role-link-group'],
   ])('leads an old link %s to the place where the section is now', async (path, id) => {
@@ -124,6 +144,17 @@ describe('language switch', () => {
 });
 
 describe('recruiter page', () => {
+  it('groups the skills like the home page and leaves out what only this site uses', async () => {
+    const { ui, content } = await renderAt('/recruiter');
+    for (const area of content.profile.competencies) {
+      const list = screen.getByText(area.title, { selector: 'dt' }).nextElementSibling!;
+      expect(list).not.toHaveTextContent(ui.skills.groups['this-site']);
+      for (const t of content.technologies.items.filter((x) => area.technologies.includes(x.id))) {
+        if (t.usage !== 'this-site') expect(list).toHaveTextContent(t.label);
+      }
+    }
+  });
+
   it('has contact, roles and all twelve CV files, and no 3D', async () => {
     const { container, content } = await renderAt('/recruiter');
     expect(screen.getByRole('link', { name: content.profile.contact.email })).toBeInTheDocument();

@@ -43,6 +43,8 @@ export function CaseStudies() {
         ))}
       </ul>
 
+      <Results />
+
       <h3 className="mt-16 text-xl">{ui.work.more}</h3>
       <ul className="mt-4 border-b">
         {others.map((p) => (
@@ -60,6 +62,32 @@ export function CaseStudies() {
 
       <LabTeaser />
     </Section>
+  );
+}
+
+function Results() {
+  const { ui, content } = useBundle();
+  const href = useHref();
+  const companies = new Map(content.positions.map((p) => [p.id, p.company]));
+  return (
+    <>
+      <h3 className="mt-16 text-xl">{ui.work.results}</h3>
+      <ul className="mt-5 grid gap-x-8 gap-y-8 border-t pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        {content.profile.achievements.map((a) => (
+          <li key={a.id}>
+            <h4 className="text-lg leading-snug tracking-tight">{a.title}</h4>
+            <p className="mt-2 text-[0.96875rem] text-muted-foreground">{a.text}</p>
+            <p className="mt-2 text-sm">
+              {a.positions.map((id) => (
+                <Link key={id} to={href(`/experience#role-${id}`)} className="link">
+                  {companies.get(id)}
+                </Link>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 

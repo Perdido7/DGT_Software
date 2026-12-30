@@ -44,6 +44,12 @@
   --bark-ridge: oklch(0.66 0.045 70);
   --soil: oklch(0.86 0.025 75);
   --grass: oklch(0.6 0.115 143);
+  --blade: oklch(0.52 0.115 148);
+  --blade-shadow: oklch(0.45 0.1 151);
+  --blade-rib: oklch(0.38 0.085 153);
+  --blade-text: oklch(0.99 0.01 150);
+  --autumn: oklch(0.66 0.145 58);
+  --autumn-rib: oklch(0.45 0.1 45);
 
   --request: oklch(0.5 0.1 222);
   --event: oklch(0.5 0.19 292);
@@ -92,6 +98,12 @@
   --bark-ridge: oklch(0.6 0.045 70);
   --soil: oklch(0.25 0.022 65);
   --grass: oklch(0.5 0.1 147);
+  --blade: oklch(0.49 0.105 149);
+  --blade-shadow: oklch(0.42 0.09 152);
+  --blade-rib: oklch(0.33 0.07 155);
+  --blade-text: oklch(0.97 0.015 150);
+  --autumn: oklch(0.75 0.135 65);
+  --autumn-rib: oklch(0.42 0.09 45);
 
   --request: oklch(0.82 0.115 210);
   --event: oklch(0.74 0.14 293);

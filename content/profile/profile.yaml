@@ -117,54 +117,41 @@ achievements:
       pl: Rozwój funkcji w usługach .NET, Python 3 i Java 11 dla produktów endpoint security, z zespołami z USA, Kanady i Indii.
     positions: [intive-senior]
 
+# The areas of the skills section and of the CVs. Every technology belongs to exactly one of them.
+# The order inside an area is the order of display. Whether it is recent, earlier, declared or used only on this site
+# is not written here: it follows from the positions and from `evidence` and `recentSince` in technologies.yaml.
+# `minor` is left out of the Premium CV, which has to fit on two pages. The site and the ATS CV show everything.
 competencies:
   - id: backend
-    title: { en: "Backend engineering", pl: "Inżynieria backendu" }
-    text:
-      en: .NET services and APIs from data model to production, including older WCF and ASP.NET MVC systems that still matter to the business.
-      pl: Usługi i API w .NET od modelu danych po produkcję, także starsze systemy WCF i ASP.NET MVC, które wciąż są ważne dla biznesu.
+    title: { en: ".NET and backend", pl: ".NET i backend" }
     technologies: [dotnet, csharp, aspnet-core, aspnet-mvc, wcf, python, java]
-  - id: cloud
-    title: { en: "Cloud and platform", pl: "Chmura i platforma" }
-    text:
-      en: Environments in Azure and Google Cloud, Kubernetes operations and infrastructure described in Terraform.
-      pl: Środowiska w Azure i Google Cloud, utrzymanie Kubernetesa i infrastruktura opisana w Terraform.
-    technologies: [azure, gcp, aws, kubernetes, terraform]
-  - id: delivery
-    title: { en: "Delivery and DevOps", pl: "Dostarczanie i DevOps" }
-    text:
-      en: CI/CD with GitHub Actions and Jenkins, trunk-based delivery, release planning and production support.
-      pl: CI/CD w GitHub Actions i Jenkins, trunk-based development, planowanie wydań i wsparcie produkcji.
-    technologies: [github-actions, jenkins, trunk-based]
-  - id: integration
-    title: { en: "Enterprise integration", pl: "Integracja systemów" }
-    text:
-      en: REST, SOAP and webhook integrations with enterprise message standards and Okta-based access control.
-      pl: Integracje REST, SOAP i webhooki zgodne z korporacyjnymi standardami komunikatów, z kontrolą dostępu przez Okta.
-    technologies: [rest, soap, webhooks, graphql, okta]
-  - id: architecture
-    title: { en: "Architecture", pl: "Architektura" }
-    text:
-      en: Microservices, service-oriented and MACH architectures, legacy migration and technical design documentation.
-      pl: Mikroserwisy, architektury usługowe i MACH, migracje systemów legacy oraz techniczna dokumentacja projektowa.
-    technologies: [microservices, soa, mach, event-driven]
   - id: frontend
     title: { en: "Frontend", pl: "Frontend" }
-    text:
-      en: React and Next.js work when a feature needs one person to own it end to end; earlier Angular and Polymer.
-      pl: React i Next.js, gdy funkcja wymaga jednej osoby odpowiedzialnej za całość; wcześniej Angular i Polymer.
-    technologies: [react, nextjs, gatsby, angular, javascript]
-  - id: data
-    title: { en: "Data and testing", pl: "Dane i testy" }
-    text:
-      en: SQL Server schema design and migrations, unit, integration and mutation testing.
-      pl: Projektowanie schematów i migracje SQL Server, testy jednostkowe, integracyjne i mutacyjne.
-    technologies: [sql-server, unit-testing, integration-testing, stryker]
+    technologies: [react, nextjs, gatsby, javascript, css, angular, polymer, typescript, threejs]
+    minor: [css, polymer]
+  - id: cloud
+    title: { en: "Cloud", pl: "Chmura" }
+    technologies: [azure, gcp, kubernetes, aws, container-apps]
+  - id: devops
+    title: { en: "DevOps", pl: "DevOps" }
+    technologies: [terraform, github-actions, jenkins, trunk-based, production-support, docker, health-checks]
+    minor: [production-support]
+  - id: architecture
+    title: { en: "Architecture", pl: "Architektura" }
+    technologies: [microservices, soa, mach, cloud-native, event-driven]
+    minor: [cloud-native]
+  - id: integration
+    title: { en: "Integration and data", pl: "Integracje i dane" }
+    technologies: [rest, soap, webhooks, graphql, contentful, smartiq, sql-server, dynamics, inspire, table-storage]
+    minor: [contentful, smartiq, dynamics, inspire]
+  - id: quality
+    title: { en: "Testing and security", pl: "Testy i bezpieczeństwo" }
+    technologies: [unit-testing, integration-testing, stryker, okta, endpoint-security, playwright, entra-id]
+    minor: [endpoint-security]
   - id: ai
-    title: { en: "AI-assisted engineering", pl: "Praca z narzędziami AI" }
-    text:
-      en: About two years of fluent work with Cursor, GitHub Copilot and Claude, including context building, token control and containers that limit access.
-      pl: Około dwóch lat biegłej pracy z Cursor, GitHub Copilot i Claude, w tym budowanie kontekstu, kontrola tokenów i kontenery ograniczające dostęp.
+    title: { en: "AI tools", pl: "Narzędzia AI" }
+    # Replaces the label of declared technologies in this area.
+    declared: { en: "Fluently, for about two years", pl: "Biegle od około dwóch lat" }
     technologies: [cursor, github-copilot, claude]
 
 education:

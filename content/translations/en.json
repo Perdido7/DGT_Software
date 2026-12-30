@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeTitle": "Dawid Jałoszyński, Senior Software Engineer (.NET, cloud, distributed systems)",
-    "homeDescription": "Portfolio of Dawid Jałoszyński, Senior Software Engineer: who he is today, how he got here since 2013, selected case studies, how he works and CV downloads.",
+    "homeDescription": "Portfolio of Dawid Jałoszyński, Senior Software Engineer: what he can do, how he got here since 2013, selected case studies, how he works and CV downloads.",
     "recruiterTitle": "Recruiter overview: Dawid Jałoszyński, Senior Software Engineer",
     "recruiterDescription": "A 30-second overview of experience, skills and results, with CV downloads and contact details.",
     "privacyTitle": "Privacy notice: Dawid Jałoszyński",
@@ -28,7 +28,8 @@
     "languageLabel": "PL: zmień język na polski",
     "path": "My path",
     "practice": "How I work",
-    "lab": "Lab"
+    "lab": "Lab",
+    "skills": "Skills"
   },
   "cv": {
     "download": "Download CV",
@@ -44,11 +45,17 @@
   "hero": {
     "contact": "Get in touch",
     "photoAlt": "Portrait of Dawid Jałoszyński",
-    "next": "See how I got here"
+    "next": "See what I can do"
   },
-  "about": {
-    "title": "Who I am today",
-    "results": "What I have delivered"
+  "skills": {
+    "title": "What I can do",
+    "intro": "One leaf is one area. Below it are the technologies from my work since {year}. Older ones, and those without a role in my CV, are marked.",
+    "groups": {
+      "earlier": "Earlier",
+      "declared": "In my CV, without a role",
+      "this-site": "Only on this site"
+    },
+    "map": "See on the map where I used what"
   },
   "experience": {
     "title": "Experience",
@@ -113,7 +120,8 @@
       "text": "In the lab you can take a small distributed system apart: stop a worker, overload a gateway, clear a cache. The source code of this site is public too.",
       "open": "Open the lab",
       "source": "Source code on GitHub"
-    }
+    },
+    "results": "What I have delivered"
   },
   "playground": {
     "title": "Five patterns",

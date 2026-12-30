@@ -7,7 +7,7 @@ import { Section } from '@/components/atoms/section';
 export function Practice() {
   const { ui, content } = useBundle();
   const href = useHref();
-  const { lead, decisions, principles, ai } = content.practice;
+  const { lead, decisions, principles, ai, teams, outside } = content.practice;
   const tools = content.technologies.items.filter((t) => ai.technologies.includes(t.id));
   return (
     <Section id="practice" title={ui.practice.title} intro={ui.practice.intro} className="border-t">
@@ -32,7 +32,11 @@ export function Practice() {
       <div className="mt-16 grid gap-x-16 gap-y-10 lg:grid-cols-2">
         <div>
           <p className="text-[clamp(1.4rem,1.1rem+1.2vw,2rem)] leading-[1.25] font-medium tracking-tight">{lead}</p>
-          <p className="mt-6 text-muted-foreground">{decisions}</p>
+          {[decisions, teams, outside].map((text) => (
+            <p key={text} className="mt-6 text-muted-foreground">
+              {text}
+            </p>
+          ))}
           <Link to={href('/experience#areas')} className="link mt-6 inline-flex items-center gap-1.5 font-medium">
             {ui.practice.more}
             <ArrowRightIcon className="size-4" aria-hidden="true" />

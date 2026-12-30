@@ -20,6 +20,7 @@ export function SiteHeader() {
   const language = useLanguageSwitch();
   const isRecruiter = withoutLocale(pathname) === '/recruiter';
   const links = [
+    ['/#skills', ui.nav.skills],
     ['/#roadmap', ui.nav.path],
     ['/#work', ui.nav.work],
     ['/#practice', ui.nav.practice],
@@ -52,11 +53,11 @@ export function SiteHeader() {
       <div className="shell flex h-16 items-center gap-2">
         <Link to={href('/')} className="mr-auto flex items-center gap-2.5 font-semibold tracking-tight" aria-label={ui.nav.home}>
           <Logo />
-          <span className="max-xs:hidden">{content.profile.identity.fullName}</span>
+          <span className="whitespace-nowrap max-xs:hidden">{content.profile.identity.fullName}</span>
         </Link>
         <nav aria-label={ui.nav.main} className="hidden items-center lg:flex">
           {links.map(([to, label]) => (
-            <Link key={to} to={href(to)} onPointerEnter={prefetch(to)} onFocus={prefetch(to)} className="px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <Link key={to} to={href(to)} onPointerEnter={prefetch(to)} onFocus={prefetch(to)} className={cn('px-2 py-2 text-sm whitespace-nowrap xl:px-3 text-muted-foreground transition-colors hover:text-foreground', to === '/#skills' && 'max-xl:hidden')}>
               {label}
             </Link>
           ))}

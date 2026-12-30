@@ -2,6 +2,11 @@
 #   commercial - named in at least one position (positions are derived from content/experience)
 #   declared   - confirmed by the owner or listed in the source CV, without a role that describes it
 #   this-site  - used to build this portfolio; no commercial claim
+
+# A technology is recent when a position that started in this month or later used it. The rest of the commercial ones are
+# shown as earlier. The month has to be the start of a position, so that no role lies on both sides.
+recentSince: 2020-07
+
 domains:
   - { id: backend, title: { en: "Backend", pl: "Backend" } }
   - { id: frontend, title: { en: "Frontend", pl: "Frontend" } }

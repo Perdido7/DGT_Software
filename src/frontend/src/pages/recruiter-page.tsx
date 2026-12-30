@@ -5,14 +5,14 @@ import { CvTable } from '@/components/molecules/cv-table';
 import { Portrait } from '@/components/atoms/portrait';
 import { CvMenu } from '@/components/molecules/cv-menu';
 import { ProfileLinks } from '@/components/molecules/profile-links';
+import { TechnologyGroups } from '@/components/molecules/technology-groups';
 import { analytics } from '@/lib/analytics';
 import { formatPeriod } from '@/lib/format';
 
 export function RecruiterPage() {
   const { ui, content, locale } = useBundle();
-  const { profile, positions, technologies } = content;
+  const { profile, positions } = content;
   const t = ui.recruiter;
-  const label = (id: string) => technologies.items.find((x) => x.id === id)!.label;
   const [recent, earlier] = [positions.slice(0, 3), positions.slice(3)];
   const architecture = positions.flatMap((p) => p.architecture.map((text) => ({ text, company: p.company }))).slice(0, 5);
 
@@ -51,7 +51,9 @@ export function RecruiterPage() {
               {profile.competencies.map((c) => (
                 <div key={c.id} className="contents">
                   <dt className="font-semibold">{c.title}</dt>
-                  <dd className="text-muted-foreground max-sm:-mt-3">{c.technologies.map(label).join(', ')}</dd>
+                  <dd className="max-sm:-mt-3">
+                    <TechnologyGroups area={c} without={['this-site']} />
+                  </dd>
                 </div>
               ))}
             </dl>

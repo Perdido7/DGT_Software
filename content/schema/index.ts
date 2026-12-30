@@ -10,6 +10,8 @@ const httpsUrl = z.url({ protocol: /^https$/ });
 
 export const profileTags = ['backend', 'cloud', 'devops', 'architecture', 'fullstack'] as const;
 export const evidenceLevels = ['commercial', 'declared', 'this-site'] as const;
+/** How a technology may be presented: in a role since `recentSince`, only in older roles, or without a role behind it. */
+export type Usage = 'recent' | 'earlier' | 'declared' | 'this-site';
 export const treeParts = ['roots', 'trunk', 'branch', 'crown'] as const;
 export const nodeKinds = [
   'client', 'gateway', 'service', 'worker', 'broker', 'database', 'cache', 'external', 'cloud', 'security', 'pipeline',
@@ -36,7 +38,7 @@ const profile = z.strictObject({
   summary: z.strictObject({ brief: text, cv: z.array(text), direction: text }),
   targetRoles: z.array(z.string()),
   achievements: z.array(z.strictObject({ id: slug, title: text, text, positions: z.array(slug).min(1) })),
-  competencies: z.array(z.strictObject({ id: slug, title: text, text, technologies: z.array(slug) })),
+  competencies: z.array(z.strictObject({ id: slug, title: text, declared: text.optional(), technologies: z.array(slug).min(1), minor: z.array(slug).optional() })),
   education: z.array(z.strictObject({ degree: text, field: text, school: text, start: month, end: month })),
   courses: z.array(z.strictObject({ title: text, date: month })),
   languages: z.array(z.strictObject({ name: text, level: text })),
@@ -45,7 +47,9 @@ const profile = z.strictObject({
 });
 
 const practice = z.strictObject({
-  about: z.strictObject({ paragraphs: z.array(text), outside: text }),
+  opening: z.strictObject({ lead: text, path: text, projects: text }),
+  teams: text,
+  outside: text,
   lead: text,
   decisions: text,
   ai: z.strictObject({
@@ -58,6 +62,7 @@ const practice = z.strictObject({
 });
 
 const technologies = z.strictObject({
+  recentSince: month,
   domains: z.array(z.strictObject({ id: slug, title: text })),
   items: z.array(
     z.strictObject({ id: slug, label: text, domain: slug, evidence: z.enum(evidenceLevels), note: text }),
@@ -153,6 +158,12 @@ export const contentSchema = z
     c.technologies.relations.forEach((r) => checkTech(`relation ${r.join('-')}`, r));
     c.profile.competencies.forEach((x) => checkTech(`competency ${x.id}`, x.technologies));
     c.projects.forEach((p) => checkTech(`project ${p.id}`, p.technologies));
+    for (const x of c.profile.competencies) for (const id of x.minor ?? []) if (!x.technologies.includes(id)) fail(`competency ${x.id}: minor ${id} is not in its technologies`);
+    for (const id of techIds) {
+      const areas = c.profile.competencies.filter((x) => x.technologies.includes(id));
+      if (areas.length !== 1) fail(`technology ${id} belongs to ${areas.length} competencies instead of one`);
+    }
+    if (!c.positions.some((p) => p.start === c.technologies.recentSince)) fail('recentSince is not the start of a position');
 
     checkTech('practice.ai', c.practice.ai.technologies);
 
@@ -214,7 +225,7 @@ type WithoutClientSecrets<P> = Omit<P, 'client' | 'engagements'> & {
 type R = Resolved<SourceContent>;
 export type Position = WithoutClientSecrets<R['positions'][number]>;
 export type Project = R['projects'][number];
-export type Technology = R['technologies']['items'][number] & { positions: string[]; projects: string[] };
+export type Technology = R['technologies']['items'][number] & { positions: string[]; projects: string[]; usage: Usage };
 export type Diagram = Project['diagram'];
 export type Stage = Omit<R['roadmap']['stages'][number], 'source'> & { positions: string[]; period: { start: string; end: string | null } | null };
 export type NodeKind = (typeof nodeKinds)[number];
@@ -228,7 +239,7 @@ export interface PublicContent {
   profile: Omit<R['profile'], 'publication'>;
   practice: R['practice'];
   roadmap: Stage[];
-  technologies: { domains: R['technologies']['domains']; items: Technology[]; relations: [string, string][] };
+  technologies: { recentSince: string; domains: R['technologies']['domains']; items: Technology[]; relations: [string, string][] };
   positions: Position[];
   projects: Project[];
 }
