@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: what-if stops after the preview
+        description: plan shows the changes. apply shows them and carries them out after a second approval.
         type: choice
-        options: [what-if, deploy]
-        default: what-if
+        options: [plan, apply]
+        default: plan
       image:
-        description: Digest to redeploy (sha256:...), for a rollback. Empty builds the selected commit.
+        description: Digest of a published image (sha256:...), for a rollback. Empty builds the selected commit.
         type: string
         default: ''
 
@@ -21,6 +21,11 @@ concurrency:
 
 env:
   REGISTRY_IMAGE: ghcr.io/${{ github.repository }}
+  TERRAFORM_VERSION: 1.17.3
+  TF_IN_AUTOMATION: 'true'
+  TF_INPUT: 'false'
+  # Terraform exchanges the token of the job for Azure access. No credential is stored anywhere.
+  ARM_USE_OIDC: 'true'
 
 jobs:
   ci:
@@ -58,32 +63,36 @@ jobs:
           digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$target")
           echo "digest=${digest#*@}" >> "$GITHUB_OUTPUT"
 
-  deploy:
-    name: ${{ inputs.mode }}
+  plan:
+    name: Plan
     needs: [ci, publish]
     # On a rollback the first two jobs are skipped, which is neither a failure nor a cancellation.
     if: ${{ !cancelled() && !failure() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    environment:
-      name: production
-      url: ${{ steps.deploy.outputs.url }}
+    timeout-minutes: 15
+    environment: production
     permissions:
       contents: read
       id-token: write
+    outputs:
+      checksum: ${{ steps.save.outputs.checksum }}
     env:
-      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
-      ENTRA_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
-      ENTRA_CLIENT_ID: ${{ vars.ENTRA_CLIENT_ID }}
-      BUDGET_START_DATE: ${{ vars.BUDGET_START_DATE }}
-      CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
-      CUSTOM_DOMAIN_VALIDATION: ${{ vars.CUSTOM_DOMAIN_VALIDATION || 'CNAME' }}
-      # Not credentials. They are secrets only so that public logs mask them.
-      ADMIN_OBJECT_IDS: ${{ secrets.ADMIN_OBJECT_IDS }}
-      BUDGET_EMAIL: ${{ secrets.BUDGET_EMAIL }}
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TF_STATE_STORAGE_ACCOUNT: ${{ secrets.TF_STATE_STORAGE_ACCOUNT }}
+      TF_VAR_entra_client_id: ${{ secrets.ENTRA_CLIENT_ID }}
+      TF_VAR_budget_email: ${{ secrets.BUDGET_EMAIL }}
+      TF_VAR_custom_domain: ${{ vars.CUSTOM_DOMAIN }}
+      TF_VAR_custom_domain_validation: ${{ vars.CUSTOM_DOMAIN_VALIDATION || 'CNAME' }}
+    defaults:
+      run:
+        working-directory: infrastructure/terraform/platform
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with: { terraform_version: '${{ env.TERRAFORM_VERSION }}', terraform_wrapper: false }
       - name: Resolve image
         env:
           DIGEST: ${{ inputs.image || needs.publish.outputs.digest }}
@@ -92,30 +101,70 @@ jobs:
           image="${REGISTRY_IMAGE,,}@$DIGEST"
           docker manifest inspect "$image" > /dev/null \
             || { echo "::error::$image cannot be pulled anonymously. Make the package public, see docs/deployment/production.md."; exit 1; }
-          echo "CONTAINER_IMAGE=$image" >> "$GITHUB_ENV"
+          echo "TF_VAR_container_image=$image" >> "$GITHUB_ENV"
           echo "Image: \`$image\`" >> "$GITHUB_STEP_SUMMARY"
+      - run: terraform init -lockfile=readonly -backend-config="storage_account_name=$TF_STATE_STORAGE_ACCOUNT"
+      - run: terraform plan -out=production.tfplan
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        if: ${{ inputs.mode == 'apply' }}
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      # Not an artifact: anybody can download those from a public repository, and a plan file hides nothing.
+      - name: Save plan in the private state storage
+        id: save
+        if: ${{ inputs.mode == 'apply' }}
+        run: |
+          az storage blob upload --auth-mode login --account-name "$TF_STATE_STORAGE_ACCOUNT" --container-name plans \
+            --name "$GITHUB_RUN_ID.tfplan" --file production.tfplan --overwrite --no-progress --output none
+          echo "checksum=$(sha256sum < production.tfplan)" >> "$GITHUB_OUTPUT"
+
+  apply:
+    name: Apply
+    needs: plan
+    # The approval of this job is the review of the plan above.
+    if: ${{ !cancelled() && needs.plan.result == 'success' && inputs.mode == 'apply' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment:
+      name: production
+      url: ${{ steps.apply.outputs.url }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TF_STATE_STORAGE_ACCOUNT: ${{ secrets.TF_STATE_STORAGE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with: { terraform_version: '${{ env.TERRAFORM_VERSION }}', terraform_wrapper: false }
       - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - name: Preview changes
-        run: >-
-          az deployment group what-if
-          --resource-group "$RESOURCE_GROUP"
-          --parameters infrastructure/bicep/main.bicepparam
-      - name: Deploy
-        id: deploy
-        if: ${{ inputs.mode == 'deploy' }}
-        run: |
-          url=$(az deployment group create \
-            --name "portfolio-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
-            --resource-group "$RESOURCE_GROUP" \
-            --parameters infrastructure/bicep/main.bicepparam \
-            --query properties.outputs.siteUrl.value --output tsv)
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-      - name: Smoke test
-        if: ${{ inputs.mode == 'deploy' }}
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Fetch the reviewed plan
+        working-directory: infrastructure/terraform/platform
         env:
-          SITE_URL: ${{ steps.deploy.outputs.url }}
+          CHECKSUM: ${{ needs.plan.outputs.checksum }}
+        run: |
+          az storage blob download --auth-mode login --account-name "$TF_STATE_STORAGE_ACCOUNT" --container-name plans \
+            --name "$GITHUB_RUN_ID.tfplan" --file production.tfplan --no-progress --output none
+          [[ "$(sha256sum < production.tfplan)" == "$CHECKSUM" ]] || { echo "::error::This is not the reviewed plan."; exit 1; }
+      # Terraform refuses the plan when the state has changed since the review. Start a new run then.
+      - name: Apply
+        id: apply
+        working-directory: infrastructure/terraform/platform
+        run: |
+          terraform init -lockfile=readonly -backend-config="storage_account_name=$TF_STATE_STORAGE_ACCOUNT"
+          terraform apply production.tfplan
+          echo "url=$(terraform output -raw site_url)" >> "$GITHUB_OUTPUT"
+      - name: Smoke test
+        env:
+          SITE_URL: ${{ steps.apply.outputs.url }}
         run: bash infrastructure/scripts/smoke-test.sh "$SITE_URL"
