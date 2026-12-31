@@ -136,7 +136,7 @@ Until you own the domain, leave this section. The site keeps answering on its `*
    | `www.example.com` | `CNAME www` → `cname_target`; `TXT asuid.www` → `txt_asuid` | `CNAME` |
    | `example.com` | `A @` → `a_record`; `TXT asuid` → `txt_asuid` | `HTTP` |
 
-   The CNAME must point directly at the app, without a proxy. If the domain has CAA records, they must allow `digicert.com`. Both are [requirements of the managed certificate](https://learn.microsoft.com/en-us/azure/container-apps/custom-domains-managed-certificates). Wait until the records resolve.
+   The CNAME must point directly at the app, without a proxy. If the domain has CAA records, they must allow `digicert.com`. Both are [requirements of the managed certificate](https://learn.microsoft.com/en-us/azure/container-apps/custom-domains-managed-certificates). If the host already has A, AAAA or CNAME records, replace those records of the host you bind. Leave mail records such as MX and SPF. Wait until the records resolve.
 
 3. Set the variable `CUSTOM_DOMAIN` in the environment `production` to the same host name. For an apex domain, also set `CUSTOM_DOMAIN_VALIDATION` to `HTTP`. For `www`, leave `CUSTOM_DOMAIN_VALIDATION` unset; the default is `CNAME`. Setting the variable does not deploy by itself.
 
