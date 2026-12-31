@@ -30,7 +30,10 @@
 
     function Write-Step($text) { Write-Host "`n== $text" -ForegroundColor Cyan }
 
+    # While the preference is "Stop", Windows PowerShell turns redirected error output of a program into an exception. The
+    # functions that run programs therefore set it to "Continue" for themselves and check the exit code.
     function Get-Azure {
+        $ErrorActionPreference = 'Continue'
         $text = & az @args --only-show-errors --output json
         if ($LASTEXITCODE -ne 0) { throw "The command 'az $args' failed." }
         $value = ($text -join "`n") | ConvertFrom-Json
@@ -38,6 +41,7 @@
     }
 
     function Invoke-Terraform {
+        $ErrorActionPreference = 'Continue'
         & $terraform "-chdir=$stack" @args
         if ($LASTEXITCODE -ne 0) { throw "The command 'terraform $($args[0])' failed. Your files are kept in $root. Run this script again after the cause is fixed." }
     }
@@ -85,6 +89,7 @@
 
     # Returns whether the plan changes anything. Refuses to delete, except a resource that an interrupted run left half-made.
     function Test-Plan {
+        $ErrorActionPreference = 'Continue'
         & $terraform "-chdir=$stack" plan -input=false -detailed-exitcode "-out=$planFile" | ForEach-Object { Write-Host $_ }
         if ($LASTEXITCODE -eq 0) { return $false }
         if ($LASTEXITCODE -ne 2) { throw "The plan failed. Nothing was applied. Your files are kept in $root." }
@@ -98,7 +103,6 @@
         Copy-Item $localState $stateCopy -Force
         Remove-Item (Join-Path $stack 'backend_override.tf')
         for ($attempt = 1; ; $attempt++) {
-            # Windows PowerShell treats redirected error output as an exception while the preference is "Stop".
             $ErrorActionPreference = 'Continue'
             $log = (& $terraform "-chdir=$stack" init -input=false -lockfile=readonly -migrate-state -force-copy "-backend-config=storage_account_name=$account" 2>&1 | Out-String)
             $code = $LASTEXITCODE
