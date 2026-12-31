@@ -4,12 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  workflow_call:
-    inputs:
-      keep-image:
-        description: Keep the tested image as an artifact, so that the deployment ships exactly these bits.
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -112,44 +106,14 @@ jobs:
     name: Container image
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    env:
-      IMAGE: portfolio-platform:${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      # The deployment builds again, because only then the address of the site is known.
+      - uses: ./.github/actions/image
         with:
-          context: .
-          load: true
-          tags: ${{ env.IMAGE }}
-          build-args: |
-            VITE_SITE_URL=${{ vars.SITE_URL }}
-            VITE_ANALYTICS=${{ vars.ANALYTICS || 'on' }}
-          labels: |
-            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.revision=${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-      - name: Smoke test
-        run: bash tests/integration/docker-smoke.sh "$IMAGE"
-      - name: Scan with Trivy
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          image-ref: ${{ env.IMAGE }}
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: '1'
-      - name: Save image
-        if: ${{ inputs.keep-image }}
-        run: docker save "$IMAGE" | gzip > image.tar.gz
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ inputs.keep-image }}
-        with:
-          name: image
-          path: image.tar.gz
-          compression-level: 0
-          retention-days: 1
+          image: portfolio-platform:${{ github.sha }}
+          analytics: ${{ vars.ANALYTICS || 'on' }}
 
   audit:
     name: Dependency audit
@@ -209,3 +173,18 @@ jobs:
           severity: CRITICAL,HIGH
           exit-code: '1'
       - run: shellcheck infrastructure/scripts/*.sh tests/integration/*.sh
+      - name: Test the deployment scripts
+        run: bash tests/integration/deploy-scripts.sh
+
+  setup-script:
+    name: Setup script on Windows
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with: { terraform_version: 1.17.3, terraform_wrapper: false }
+      # Windows PowerShell 5.1, which every Windows has. "pwsh" would be PowerShell 7.
+      - run: tests/integration/bootstrap.ps1
+        shell: powershell
