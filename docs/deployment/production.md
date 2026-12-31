@@ -11,6 +11,15 @@ Terraform is split into two stacks:
 
 The environment belongs to `bootstrap` because it decides the address of the site. The address is therefore known before the first build, and one deployment is enough.
 
+Every Azure resource is in one of two resource groups:
+
+| Group | Contains |
+| --- | --- |
+| `rg-portfolio` | Everything the site needs: Container Apps environment and app, storage, logs, identity of the app, budget |
+| `rg-portfolio-deployment` | Everything the deployment needs: state storage, identity of GitHub Actions |
+
+GitHub Actions may change the first group only. In one common group it could delete the state and change which repository it trusts. The sign-in application belongs to Entra ID and the resource providers belong to the subscription, so neither can be in a group. Role assignments belong to the resource or group that they protect. Azure adds a group of its own (`ME_...`) only for an environment in a [virtual network of the customer](https://learn.microsoft.com/en-us/azure/container-apps/custom-virtual-networks#managed-resources), which is not used here.
+
 Steps 1 to 4 are always needed. Then choose [GitHub Actions](#5a-deploy-with-github-actions) or [your own computer](#5b-deploy-from-your-own-computer). Both use the same code and the same state, so you can switch at any time.
 
 ## You need
@@ -33,6 +42,8 @@ az account show
 ```
 
 Terraform uses this login and this subscription.
+
+Sign in on a computer with a browser. `az login --use-device-code` fails with `AADSTS530035` when the tenant uses [security defaults](https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults#block-device-code-flow), which block that way of signing in. Leave them on.
 
 ## 2. Run bootstrap
 
