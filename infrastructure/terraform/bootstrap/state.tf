@@ -36,7 +36,7 @@ resource "azurerm_storage_account" "state" {
 }
 
 resource "azurerm_storage_container" "state" {
-  for_each = toset(["bootstrap", "platform", "plans"])
+  for_each = toset(["bootstrap", "platform"])
 
   name                  = each.key
   storage_account_id    = azurerm_storage_account.state.id
@@ -44,31 +44,6 @@ resource "azurerm_storage_container" "state" {
 
   lifecycle {
     prevent_destroy = true
-  }
-}
-
-# A saved plan contains every value in clear text and is useless after its run.
-resource "azurerm_storage_management_policy" "state" {
-  storage_account_id = azurerm_storage_account.state.id
-
-  rule {
-    name    = "delete-saved-plans"
-    enabled = true
-
-    filters {
-      blob_types   = ["blockBlob"]
-      prefix_match = ["${azurerm_storage_container.state["plans"].name}/"]
-    }
-
-    actions {
-      base_blob {
-        delete_after_days_since_modification_greater_than = 7
-      }
-
-      version {
-        delete_after_days_since_creation = 7
-      }
-    }
   }
 }
 

@@ -19,7 +19,8 @@ resource "azurerm_consumption_budget_resource_group" "main" {
       operator       = "GreaterThan"
       threshold      = notification.value.percent
       threshold_type = notification.value.type
-      contact_emails = [var.budget_email]
+      contact_roles  = ["Owner"]
+      contact_emails = compact([var.budget_email])
     }
   }
 

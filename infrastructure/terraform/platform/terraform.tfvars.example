@@ -1,9 +1,6 @@
-# For a deployment from your own computer. Copy to terraform.tfvars, which Git ignores.
-# GitHub Actions does not use this file.
+# To plan on your own computer. Copy to terraform.tfvars, which Git ignores. GitHub Actions does not use this file.
 
 container_image = "ghcr.io/perdido7/dgt_software@sha256:<digest>"
-entra_client_id = "<entra_client_id of the bootstrap stack>"
-budget_email    = "owner@example.com"
 
 # custom_domain            = "www.example.com"
 # custom_domain_validation = "CNAME"

@@ -5,7 +5,7 @@ locals {
     Storage__BlobServiceUri          = azurerm_storage_account.main.primary_blob_endpoint
     Storage__ManagedIdentityClientId = azurerm_user_assigned_identity.app.client_id
     Entra__TenantId                  = data.azurerm_client_config.current.tenant_id
-    Entra__ClientId                  = var.entra_client_id
+    Entra__ClientId                  = data.azurerm_resource_group.deployment.tags["signInClientId"]
     Analytics__FilterBots            = tostring(var.filter_bots)
   }
 }
@@ -92,6 +92,11 @@ resource "azurerm_container_app" "main" {
         failure_count_threshold = 3
       }
     }
+  }
+
+  # The pipeline releases images with its own step. Otherwise every build would count as a change of the infrastructure.
+  lifecycle {
+    ignore_changes = [template[0].container[0].image]
   }
 
   # The first replica needs its data roles.

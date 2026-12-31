@@ -78,13 +78,6 @@ override_resource {
   }
 }
 
-override_resource {
-  target = azurerm_storage_container.state["plans"]
-  values = {
-    id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-portfolio-deployment/providers/Microsoft.Storage/storageAccounts/state/blobServices/default/containers/plans"
-  }
-}
-
 run "state_is_private_and_recoverable" {
   assert {
     condition     = !azurerm_storage_account.state.shared_access_key_enabled
@@ -135,9 +128,13 @@ run "github_has_least_privilege" {
   }
 
   assert {
-    condition = toset([for assignment in azurerm_role_assignment.github_state : basename(assignment.scope)]) == toset(["platform", "plans"])
-
+    condition     = endswith(azurerm_role_assignment.github_state.scope, "/containers/platform")
     error_message = "The pipeline must not read the bootstrap state."
+  }
+
+  assert {
+    condition     = azurerm_role_assignment.github_lookup.role_definition_name == "Reader" && endswith(azurerm_role_assignment.github_lookup.scope, "/resourceGroups/rg-portfolio-deployment")
+    error_message = "In the deployment group the pipeline may only look."
   }
 
   assert {
@@ -151,6 +148,13 @@ run "github_has_least_privilege" {
   assert {
     condition     = length(regexall("PrincipalType\\] ForAnyOfAnyValues:StringEqualsIgnoreCase \\{'ServicePrincipal'\\}", azurerm_role_assignment.github_access.condition)) == 2
     error_message = "The pipeline may give roles to service principals only, both when it creates and when it deletes an assignment."
+  }
+}
+
+run "platform_stack_finds_the_sign_in" {
+  assert {
+    condition     = azurerm_resource_group.deployment.tags["signInClientId"] == "44444444-4444-4444-4444-444444444444"
+    error_message = "The platform stack reads the client ID from this tag."
   }
 }
 

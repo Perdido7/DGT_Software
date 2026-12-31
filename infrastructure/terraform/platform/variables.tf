@@ -10,22 +10,12 @@ variable "name_prefix" {
 }
 
 variable "container_image" {
-  description = "Image by digest, for example ghcr.io/<owner>/<name>@sha256:<digest>. A tag can move, a digest cannot."
+  description = "Image for the creation of the app, by digest: ghcr.io/<owner>/<name>@sha256:<digest>. Later images are released by infrastructure/scripts/deploy-image.sh."
   type        = string
 
   validation {
     condition     = can(regex("^[a-z0-9.-]+(/[a-z0-9._-]+)+@sha256:[0-9a-f]{64}$", var.container_image))
     error_message = "Use a lower-case image name followed by @sha256: and 64 hexadecimal digits."
-  }
-}
-
-variable "entra_client_id" {
-  description = "Application (client) ID of the sign-in application, an output of the bootstrap stack."
-  type        = string
-
-  validation {
-    condition     = can(regex("^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$", var.entra_client_id))
-    error_message = "Use the client ID in the form 00000000-0000-0000-0000-000000000000."
   }
 }
 
@@ -98,12 +88,13 @@ variable "budget_amount" {
 
 # Not a credential. "sensitive" keeps the address out of plans, which appear in the public log of GitHub Actions.
 variable "budget_email" {
-  description = "Address that receives the budget alerts."
+  description = "Additional address for the budget alerts. The owners of the resource group are always informed."
   type        = string
+  default     = ""
   sensitive   = true
 
   validation {
-    condition     = can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.budget_email))
+    condition     = var.budget_email == "" || can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.budget_email))
     error_message = "Use one e-mail address."
   }
 }

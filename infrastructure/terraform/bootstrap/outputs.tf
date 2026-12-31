@@ -1,5 +1,5 @@
 output "site_url" {
-  description = "Public address of the site. GitHub variable SITE_URL."
+  description = "Public address of the site."
   value       = "https://${coalesce(var.custom_domain, local.default_host)}"
 }
 
@@ -13,18 +13,8 @@ output "azure_tenant_id" {
   value       = data.azurerm_client_config.current.tenant_id
 }
 
-output "azure_subscription_id" {
-  description = "GitHub secret AZURE_SUBSCRIPTION_ID."
-  value       = data.azurerm_client_config.current.subscription_id
-}
-
-output "entra_client_id" {
-  description = "Application that signs administrators in. GitHub secret ENTRA_CLIENT_ID."
-  value       = azuread_application.signin.client_id
-}
-
 output "tf_state_storage_account" {
-  description = "Storage account of the Terraform state. GitHub secret TF_STATE_STORAGE_ACCOUNT."
+  description = "Storage account of the Terraform state."
   value       = azurerm_storage_account.state.name
 }
 

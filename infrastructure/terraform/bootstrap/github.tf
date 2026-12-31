@@ -66,11 +66,17 @@ resource "azurerm_role_assignment" "github_access" {
   EOT
 }
 
+# Lets the pipeline find the state account and the ID of the sign-in application. Reader gives no access to blobs.
+resource "azurerm_role_assignment" "github_lookup" {
+  scope                = azurerm_resource_group.deployment.id
+  role_definition_name = "Reader"
+  principal_id         = azurerm_user_assigned_identity.github.principal_id
+  principal_type       = "ServicePrincipal"
+}
+
 # Not for the "bootstrap" container: that state describes the rights of this identity.
 resource "azurerm_role_assignment" "github_state" {
-  for_each = toset(["platform", "plans"])
-
-  scope                = azurerm_storage_container.state[each.key].id
+  scope                = azurerm_storage_container.state["platform"].id
   role_definition_name = "Storage Blob Data Contributor"
   principal_id         = azurerm_user_assigned_identity.github.principal_id
   principal_type       = "ServicePrincipal"

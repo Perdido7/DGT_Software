@@ -69,8 +69,13 @@ mock_provider "azapi" {
 
 variables {
   container_image = "ghcr.io/example/portfolio@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
-  entra_client_id = "44444444-4444-4444-4444-444444444444"
-  budget_email    = "owner@example.com"
+}
+
+override_data {
+  target = data.azurerm_resource_group.deployment
+  values = {
+    tags = { signInClientId = "44444444-4444-4444-4444-444444444444" }
+  }
 }
 
 run "cost_is_limited" {
@@ -92,6 +97,24 @@ run "cost_is_limited" {
   assert {
     condition     = length(azurerm_consumption_budget_resource_group.main.notification) == 3 && endswith(azurerm_consumption_budget_resource_group.main.time_period[0].start_date, "-01T00:00:00Z")
     error_message = "The budget needs three alerts and must start on the first day of a month."
+  }
+}
+
+run "budget_informs_the_owner_without_an_address" {
+  assert {
+    condition     = alltrue([for notification in azurerm_consumption_budget_resource_group.main.notification : notification.contact_roles == tolist(["Owner"])])
+    error_message = "Every alert must reach the owners, because the address is optional."
+  }
+}
+
+run "new_image_is_not_a_change_of_the_infrastructure" {
+  variables {
+    container_image = "ghcr.io/example/portfolio@sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+  }
+
+  assert {
+    condition     = azurerm_container_app.main.template[0].container[0].image == "ghcr.io/example/portfolio@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    error_message = "Terraform must leave the image of an existing app alone."
   }
 }
 

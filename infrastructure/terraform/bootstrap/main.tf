@@ -25,7 +25,9 @@ resource "azurerm_resource_group" "platform" {
 resource "azurerm_resource_group" "deployment" {
   name     = "rg-${var.name_prefix}-deployment"
   location = var.location
-  tags     = local.tags
+
+  # The platform stack reads the ID from here, so nobody has to copy it to GitHub. It is public in every sign-in.
+  tags = merge(local.tags, { signInClientId = azuread_application.signin.client_id })
 }
 
 # Here and not in the platform stack, because it decides the address of the site. The sign-in, the build and the
