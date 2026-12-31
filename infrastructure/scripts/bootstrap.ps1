@@ -2,8 +2,9 @@
 #
 #   irm https://raw.githubusercontent.com/Perdido7/DGT_Software/main/infrastructure/scripts/bootstrap.ps1 | iex
 #
-# It applies the Terraform stack "bootstrap" and moves its state to Azure. Running it again is safe: it continues after
-# an error, or applies what has changed in the stack. Works in Windows PowerShell 5.1 and in PowerShell 7.
+# It applies the Terraform stack "bootstrap", registers the resource providers and moves its state to Azure. Running it
+# again is safe: it continues after an error, or applies what has changed in the stack. Works in Windows PowerShell 5.1
+# and in PowerShell 7.
 & {
     Set-StrictMode -Off
     $ErrorActionPreference = 'Stop'
@@ -32,10 +33,14 @@
 
     # While the preference is "Stop", Windows PowerShell turns redirected error output of a program into an exception. The
     # functions that run programs therefore set it to "Continue" for themselves and check the exit code.
-    function Get-Azure {
+    function Invoke-Azure {
         $ErrorActionPreference = 'Continue'
-        $text = & az @args --only-show-errors --output json
+        & az @args --only-show-errors --output json
         if ($LASTEXITCODE -ne 0) { throw "The command 'az $args' failed." }
+    }
+
+    function Get-Azure {
+        $text = Invoke-Azure @args
         $value = ($text -join "`n") | ConvertFrom-Json
         $value # On its own line, because Windows PowerShell returns a JSON array as one object.
     }
@@ -183,6 +188,18 @@
         Write-Step 'Planning and applying'
         if (Test-Plan) { Invoke-Terraform apply -input=false $planFile }
         Remove-Item $planFile
+
+        # Terraform registers these too, but only when the name matches the one Azure returns. The pipeline cannot register a provider.
+        Write-Step 'Registering the resource providers'
+        foreach ($namespace in 'Microsoft.App', 'Microsoft.Consumption', 'microsoft.insights', 'Microsoft.ManagedIdentity', 'Microsoft.OperationalInsights', 'Microsoft.Storage') {
+            $registration = (Get-Azure provider show --namespace $namespace).registrationState
+            if ($registration -ne 'Registered') {
+                Write-Host "Registering $namespace"
+                Invoke-Azure provider register --namespace $namespace --wait | Out-Null
+                $registration = (Get-Azure provider show --namespace $namespace).registrationState
+                if ($registration -ne 'Registered') { throw "The provider $namespace is still $registration." }
+            }
+        }
 
         if (-not $stateAccount) {
             Write-Step 'Moving the state to Azure'

@@ -30,6 +30,17 @@ function az {
         'storage account list*' { '[{"name":"stateaccount"}]' }
         'ad app list*' { $azure.apps }
         'resource list*' { '[{"name":"one"},{"name":"two"}]' }
+        'provider show*' {
+            $namespace = $args[[array]::IndexOf([object[]]$args, '--namespace') + 1]
+            $state = if ($azure.registeredNamespaces -contains $namespace) { 'Registered' } else { $azure.providerState }
+            "{`"registrationState`":`"$state`"}"
+        }
+        'provider register*' {
+            $namespace = $args[[array]::IndexOf([object[]]$args, '--namespace') + 1]
+            $azure.registered += , $namespace
+            $azure.registeredNamespaces += , $namespace
+            '{}'
+        }
         default { throw "Unexpected: az $args" }
     }
 }
@@ -51,7 +62,7 @@ function Reset {
     if (Test-Path $work) { Remove-Item $work -Recurse -Force }
     $script:remote = (Join-Path $work 'azure.tfstate') -replace '\\', '/'
     $script:folder = Join-Path $work 'portfolio-bootstrap'
-    $script:azure = @{ role = 'Owner'; directoryRole = '62e90394-69f5-4237-9190-012177145e10'; groups = @(); tag = 'portfolio-platform'; apps = '[]'; answer = 'yes'; refusals = 0; waits = 0 }
+    $script:azure = @{ role = 'Owner'; directoryRole = '62e90394-69f5-4237-9190-012177145e10'; groups = @(); tag = 'portfolio-platform'; apps = '[]'; answer = 'yes'; refusals = 0; waits = 0; providerState = 'Registered'; registered = @(); registeredNamespaces = @() }
     New-Item (Join-Path $work 'infrastructure/scripts'), (Join-Path $work 'infrastructure/terraform/bootstrap') -ItemType Directory -Force | Out-Null
     Copy-Item (Join-Path $PSScriptRoot '../../infrastructure/scripts/bootstrap.ps1') (Join-Path $work 'infrastructure/scripts')
     Copy-Item (Join-Path $PSScriptRoot '../../infrastructure/terraform/bootstrap/backend_override.tf.example') (Join-Path $work 'infrastructure/terraform/bootstrap')
@@ -92,6 +103,14 @@ check 'no local state is left' 0 (Get-LocalState)
 check 'no plan is left' $false (Test-Path (Join-Path $folder 'stack/bootstrap.tfplan'))
 check 'prints the client ID' $true ($log -match 'AZURE_CLIENT_ID\s+client-id')
 check 'prints the identity check' $true ($log -match 'az identity show --resource-group rg-portfolio-deployment --name id-portfolio-github --query name --output tsv')
+$versions = Get-Content (Join-Path $PSScriptRoot '../../infrastructure/terraform/bootstrap/versions.tf') -Raw
+check 'registers microsoft.insights' $true ($versions -cmatch '"microsoft.insights"')
+check 'does not use the wrong Insights casing' $false ($versions -cmatch '"Microsoft.Insights"')
+Reset
+$azure.providerState = 'NotRegistered'
+$log = Invoke-Script
+check 'registers a missing provider' '' (Get-Stop $log)
+check 'registers microsoft.insights' $true ($azure.registered -ccontains 'microsoft.insights')
 check 'the plan after the move is empty' $false ($log -match 'please report')
 
 $log = Invoke-Script

@@ -22,10 +22,11 @@ terraform {
 
 provider "azurerm" {
   # Registers what both stacks use. The deployment identity has no rights on the subscription, so it could not.
+  # Azure returns this namespace as "microsoft.insights". The provider compares names exactly and skips a name it does not see.
   resource_providers_to_register = [
     "Microsoft.App",
     "Microsoft.Consumption",
-    "Microsoft.Insights",
+    "microsoft.insights",
     "Microsoft.ManagedIdentity",
     "Microsoft.OperationalInsights",
     "Microsoft.Storage",

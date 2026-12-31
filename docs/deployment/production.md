@@ -1,6 +1,6 @@
 # Production deployment
 
-The site is not deployed yet. After the setup script, Azure has the two resource groups and the Container Apps environment. The container app itself appears only after the first successful deployment.
+The first deployment created the platform resources and then stopped before the diagnostic setting, because `microsoft.insights` was not registered. The site is not confirmed live until a smoke test passes.
 
 After a setup that you do once, every push to `main` is deployed by GitHub Actions without you.
 
@@ -27,7 +27,7 @@ After the setup script, and before the first deployment:
 | `rg-portfolio` | `cae-portfolio` only. That is the Container Apps environment, not the app. The portal lists it under Container Apps. |
 | `rg-portfolio-deployment` | `id-portfolio-github` and one storage account whose name starts with `stportfoliotf`. Neither is a container app. |
 
-The first successful deployment then adds `ca-portfolio`, `id-portfolio`, one storage account, `log-portfolio` and `budget-portfolio` to `rg-portfolio`.
+The first deployment adds `ca-portfolio`, `id-portfolio`, one storage account, `log-portfolio` and `budget-portfolio` to `rg-portfolio`. The diagnostic setting `container-logs` is created only after `microsoft.insights` is registered. A later run reads the Terraform state and creates only what is still missing.
 
 Resources can cost money. See the [cost estimate](cost-estimate.md).
 
@@ -45,10 +45,12 @@ This runs [`bootstrap.ps1`](../../infrastructure/scripts/bootstrap.ps1). It need
 
 1. checks your roles, shows the subscription and stops if a resource group or application with our names already exists;
 2. asks you to type `yes`, the only question;
-3. applies the stack, moves the Terraform state into the new storage account and checks that it arrived;
+3. applies the stack, registers the resource providers, moves the Terraform state into the new storage account and checks that it arrived;
 4. prints the values for step 2.
 
 If it stops, run it again after the cause is fixed. It continues where it was. Until the state is in Azure, its only copy is in the folder `portfolio-bootstrap` in your home folder, so do not delete that folder before the script has finished.
+
+The script also registers the Azure resource providers that the platform stack needs, including `microsoft.insights`. GitHub Actions cannot do that. If a deployment stops with `Please register the subscription with Microsoft.Insights`, run this script again, then start **Deploy** again.
 
 To use another subscription, run `az account set --subscription "<name>"` first.
 
