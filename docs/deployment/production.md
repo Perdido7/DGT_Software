@@ -1,6 +1,6 @@
 # Production deployment
 
-The first deployment created the platform resources and then stopped before the diagnostic setting, because `microsoft.insights` was not registered. The site is not confirmed live until a smoke test passes.
+The site is deployed. Its current address is the `*.azurecontainerapps.io` host of `ca-portfolio`. A custom domain is optional and is added only after the steps below.
 
 After a setup that you do once, every push to `main` is deployed by GitHub Actions without you.
 
@@ -123,20 +123,24 @@ To add administrators, see [the settings of the bootstrap stack](maintenance.md#
 
 ## Custom domain
 
-1. Set `custom_domain` in the [settings of the bootstrap stack](maintenance.md#change-the-bootstrap-stack) and run the script again. This allows the sign-in on the new host. The script prints the values for step 2.
+The current setup binds **one** host name. The simplest choice is `www`, for example `www.example.com`. The bare domain, for example `example.com`, also works, with other DNS records. Binding both at once is not supported.
 
-2. Create the DNS records:
+Until you own the domain, leave this section. The site keeps answering on its `*.azurecontainerapps.io` address. DNS records, the GitHub variable and the certificate wait until the domain is yours and you can edit its DNS.
+
+1. After you own the domain, put the host name into `portfolio-bootstrap/stack/terraform.tfvars` in your home folder, as in the [settings of the bootstrap stack](maintenance.md#change-the-bootstrap-stack). Use a lower-case host name without `https://` and without a path. Then run the [setup script](#1-connect-azure) again. This allows the sign-in on the new host. The script prints `cname_target`, `a_record` and `txt_asuid`. Those values come from Azure. Do not invent them.
+
+2. At the DNS host of the domain, create the records for the host you chose:
 
    | Host | Records | Validation |
    | --- | --- | --- |
    | `www.example.com` | `CNAME www` → `cname_target`; `TXT asuid.www` → `txt_asuid` | `CNAME` |
    | `example.com` | `A @` → `a_record`; `TXT asuid` → `txt_asuid` | `HTTP` |
 
-   The CNAME must point directly at the app, without a proxy. If the domain has CAA records, they must allow `digicert.com`. Both are [requirements of the managed certificate](https://learn.microsoft.com/en-us/azure/container-apps/custom-domains-managed-certificates).
+   The CNAME must point directly at the app, without a proxy. If the domain has CAA records, they must allow `digicert.com`. Both are [requirements of the managed certificate](https://learn.microsoft.com/en-us/azure/container-apps/custom-domains-managed-certificates). Wait until the records resolve.
 
-3. Set the variable `CUSTOM_DOMAIN` in the environment `production` and, for an apex domain, `CUSTOM_DOMAIN_VALIDATION` to `HTTP`.
+3. Set the variable `CUSTOM_DOMAIN` in the environment `production` to the same host name. For an apex domain, also set `CUSTOM_DOMAIN_VALIDATION` to `HTTP`. For `www`, leave `CUSTOM_DOMAIN_VALIDATION` unset; the default is `CNAME`. Setting the variable does not deploy by itself.
 
-4. Repeat [step 3](#3-put-the-address-into-the-cvs) with the new address. The push deploys it.
+4. Repeat [step 3](#3-put-the-address-into-the-cvs) with the new address, or start **Deploy** by hand. The next deploy builds the site with the new address, adds the host name and asks Azure for the managed certificate. The `*.azurecontainerapps.io` address keeps working.
 
 Keep the DNS records. The certificate renews only while they are correct.
 
