@@ -83,7 +83,7 @@ jobs:
           tee -a "$GITHUB_STEP_SUMMARY" < settings.md
           echo "ready=$ready" >> "$GITHUB_OUTPUT"
       - name: Require a successful CI run of this commit
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.image == '' }}
+        if: ${{ steps.settings.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.image == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

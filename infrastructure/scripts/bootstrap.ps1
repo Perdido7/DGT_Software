@@ -202,6 +202,9 @@
         Write-Host "  AZURE_CLIENT_ID   $($output.azure_client_id.value)"
         Write-Host "  AZURE_TENANT_ID   $($output.azure_tenant_id.value)"
         Write-Host "`nAddress of the site after its first deployment: $($output.site_url.value)"
+        if ($output.dns.value -and $output.site_url.value -notlike '*.azurecontainerapps.io') {
+            Write-Host "DNS records, see docs/deployment/production.md: cname_target $($output.dns.value.cname_target), a_record $($output.dns.value.a_record), txt_asuid $($output.dns.value.txt_asuid)"
+        }
     }
     catch {
         Write-Host "`nSTOPPED: $($_.Exception.Message)" -ForegroundColor Red
