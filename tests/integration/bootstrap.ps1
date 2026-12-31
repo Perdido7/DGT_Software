@@ -91,6 +91,7 @@ check 'the state has moved' 2 @((Get-Content $remote -Raw | ConvertFrom-Json).re
 check 'no local state is left' 0 (Get-LocalState)
 check 'no plan is left' $false (Test-Path (Join-Path $folder 'stack/bootstrap.tfplan'))
 check 'prints the client ID' $true ($log -match 'AZURE_CLIENT_ID\s+client-id')
+check 'prints the identity check' $true ($log -match 'az identity show --resource-group rg-portfolio-deployment --name id-portfolio-github --query name --output tsv')
 check 'the plan after the move is empty' $false ($log -match 'please report')
 
 $log = Invoke-Script

@@ -1,6 +1,6 @@
 # Production deployment
 
-Nothing has been deployed yet. Terraform and the scripts pass their tests without Azure; the first real run shows whether Azure accepts everything.
+The site is not deployed yet. After the setup script, Azure has the two resource groups and the Container Apps environment. The container app itself appears only after the first successful deployment.
 
 After a setup that you do once, every push to `main` is deployed by GitHub Actions without you.
 
@@ -19,6 +19,15 @@ Every Azure resource is in one of two resource groups:
 | `rg-portfolio-deployment` | Everything the deployment needs: state storage, identity of GitHub Actions |
 
 GitHub Actions may change the first group only. In one common group it could delete the state and change which repository it trusts. The sign-in application belongs to Entra ID and the resource providers belong to the subscription, so neither can be in a group. Role assignments belong to the resource or group that they protect. Azure adds a group of its own (`ME_...`) only for an environment in a [virtual network of the customer](https://learn.microsoft.com/en-us/azure/container-apps/custom-virtual-networks#managed-resources), which is not used here.
+
+After the setup script, and before the first deployment:
+
+| Group | Names |
+| --- | --- |
+| `rg-portfolio` | `cae-portfolio` only. That is the Container Apps environment, not the app. The portal lists it under Container Apps. |
+| `rg-portfolio-deployment` | `id-portfolio-github` and one storage account whose name starts with `stportfoliotf`. Neither is a container app. |
+
+The first successful deployment then adds `ca-portfolio`, `id-portfolio`, one storage account, `log-portfolio` and `budget-portfolio` to `rg-portfolio`.
 
 Resources can cost money. See the [cost estimate](cost-estimate.md).
 
@@ -61,6 +70,16 @@ Under **Environment secrets** add the values that the script printed:
 | `BUDGET_EMAIL` | no | One more address for cost alerts. Azure always informs the owners of the subscription. |
 
 Neither ID is a password. They are secrets so that GitHub hides them in the public logs. The pipeline looks up everything else in Azure: subscription, state storage, sign-in application and the address of the site.
+
+`AZURE_CLIENT_ID` is the client ID of `id-portfolio-github`. It is not the subscription ID, not the tenant ID, not an object ID, and not the client ID of `portfolio-analytics-admin`. The names of the secrets must be exactly `AZURE_CLIENT_ID` and `AZURE_TENANT_ID`, on the environment `production`.
+
+If Deploy stops at `azure/login` with `AADSTS700016`, Entra ID did not find that application in that tenant. Confirm the two secret names, then run:
+
+```bash
+az identity show --resource-group rg-portfolio-deployment --name id-portfolio-github --query name --output tsv
+```
+
+The command prints `id-portfolio-github` when the identity exists. If it does, run the setup script again, replace the two secrets with the values it prints, and start Deploy again. Do not paste the values into a chat or an issue.
 
 **Required reviewers** in the same place decide whether you are asked. While you are listed there, every deployment waits for your approval twice, before **Prepare** and before **Deploy**. A waiting run also holds back all later ones. Remove the rule for deployments without you, and approve or cancel a run that is already waiting under **Actions → Deploy**.
 

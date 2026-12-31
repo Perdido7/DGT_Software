@@ -60,6 +60,7 @@ When the daily cap is reached, collection stops until the next day. The live vie
 | `/admin` answers 404 | Entra settings are missing | Check that the group `rg-portfolio-deployment` has the tag `signInClientId`. If not, run the [setup script](#change-the-bootstrap-stack), then deploy again |
 | The new revision does not start | The image cannot be pulled, or the start fails | Read the system log, then the console log. The old revision keeps serving. |
 | No events are counted | Do Not Track, a script blocker or the bot filter | Try another browser, look for `202` in its network view |
+| GitHub cannot sign in to Azure, `AADSTS700016` | The client ID is not an application in that tenant, or the tenant ID is another directory | Confirm the secret names. Check that `id-portfolio-github` exists. Replace the secrets with the values printed by the [setup script](production.md#1-connect-azure). See [production.md](production.md#2-configure-github) |
 | GitHub cannot sign in to Azure, `AADSTS700213` | The token has another subject than the trust, for example after the repository was renamed | Correct `github_repository` in `variables.tf` of the [bootstrap stack](#change-the-bootstrap-stack), push, and run the script |
 | Deploy stops with "deletes or replaces" | The plan would delete something | Read the plan. To accept it, start the workflow by hand with **allow-destroy** |
 | `state blob is already locked` | Another run is active, or one was interrupted | Wait for it. If none is running, use `terraform force-unlock <lock id>` with the ID from the message |

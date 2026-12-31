@@ -205,6 +205,9 @@
         Write-Host "https://github.com/$repository/settings/environments > production > Environment secrets`n"
         Write-Host "  AZURE_CLIENT_ID   $($output.azure_client_id.value)"
         Write-Host "  AZURE_TENANT_ID   $($output.azure_tenant_id.value)"
+        Write-Host "`nAZURE_CLIENT_ID is the client ID of id-portfolio-github, not the subscription ID and not the ID of $signInApp."
+        Write-Host "The identity exists if this prints id-portfolio-github:"
+        Write-Host "  az identity show --resource-group $deploymentGroup --name id-portfolio-github --query name --output tsv"
         Write-Host "`nAddress of the site after its first deployment: $($output.site_url.value)"
         if ($output.dns.value -and $output.site_url.value -notlike '*.azurecontainerapps.io') {
             Write-Host "DNS records, see docs/deployment/production.md: cname_target $($output.dns.value.cname_target), a_record $($output.dns.value.a_record), txt_asuid $($output.dns.value.txt_asuid)"
