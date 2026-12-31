@@ -25,7 +25,7 @@ Option 3. A part is added when a requirement fails without it. Skills that this 
 | Private network | Entra authorization on the public endpoint | confidential data is stored |
 | Key Vault | No secrets exist | the first secret appears |
 | Sign-in with authorization code | ID token only ([threat model](../architecture/threat-model.md#sign-in-without-a-client-secret)) | the application calls another API |
-| Staging environment | A reviewed Terraform plan, a smoke test and rollback by image digest | a second person depends on the site |
+| Staging environment | A pipeline that stops before it deletes anything, a smoke test and rollback by image digest | a second person depends on the site |
 | Kubernetes, microservices | One container ([0001](0001-modular-monolith.md)) | several teams or different scaling needs |
 | Repository and mediator layers | Endpoints that call the store | the same logic is needed from two places |
 

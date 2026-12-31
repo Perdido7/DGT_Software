@@ -14,18 +14,18 @@ The Azure resources were first described in Bicep, with two shell scripts for th
 
 ## Decision
 
-Option 2, and Bicep is removed. There are two stacks. The owner runs `bootstrap` once with his own rights. The pipeline runs `platform` with rights on one resource group.
+Option 2, and Bicep is removed. There are two stacks. The owner runs `bootstrap` once with his own rights. The pipeline runs `platform` with rights on one resource group. How both are started is decided in [ADR 0009](0009-automatic-deployment.md).
 
 Two choices follow from this split:
 
 - **The Container Apps environment is in `bootstrap`.** Its domain is part of the address of the site, which the sign-in, the build and the CVs need. In `platform` it would be known only after the first deployment, and everything would have to be deployed twice.
 - **The identity of the pipeline is a managed identity in a separate resource group.** In the group that it manages it could change its own trust.
 
-The first state has no storage account to go to. The first run therefore writes it to the owner's computer and then moves it into the account it has just created.
+The first state has no storage account to go to. The setup script therefore writes it to the owner's computer and then moves it into the account it has just created.
 
 ## Consequences
 
-- The reviewed plan is the plan that is applied. A Bicep what-if is a forecast, and the deployment calculates again.
+- The plan that was checked is the plan that is applied. A Bicep what-if is a forecast, and the deployment calculates again.
 - The scripts for the application and the trust are replaced by resources that a plan checks for drift.
 - Limits such as the number of replicas, private blobs and the scope of roles are covered by tests that need no Azure account.
 - **Negative:** the state must be protected. It contains the storage keys, even though the accounts refuse them, and the e-mail address for alerts. It has its own account without shared keys, with versions and soft delete.
