@@ -10,7 +10,7 @@ After an answer, edit the YAML file in the table and run `npm run content && npm
 | --- | --- | --- | --- |
 | 1 | Answered on 30 December 2026: the owner confirmed that the client names may be public. | `publication.discloseClientNames` in `content/profile/profile.yaml` | Names are shown. `false` replaces all of them with general descriptions. |
 | 2 | Is the LinkedIn address `linkedin.com/in/dawidjaloszynski` correct? The PDF breaks it across two lines. | `contact.linkedin` in `profile.yaml` | The joined address is used. |
-| 3 | What is the address of the site? It is known after the Terraform bootstrap, as the output `site_url`. | `contact.website` in `profile.yaml` for the CVs, `VITE_SITE_URL` at build time for the site; both are step 3 in [production.md](docs/deployment/production.md) | The CVs have no website link. The site has no canonical URLs, link previews or sitemap. |
+| 3 | What is the address of the site? The setup script prints it. | `contact.website` in `profile.yaml` for the CVs, step 3 in [production.md](docs/deployment/production.md). The deployment finds the address for the site itself. | The CVs have no website link. |
 | 4 | Do you accept launching analytics without a consent banner? Polish law has no exemption for audience measurement. | [privacy.md](docs/architecture/privacy.md); `VITE_ANALYTICS=off` builds the site without it | Built in and switched on. Nothing is deployed. |
 | 5 | Do the statements written in your voice sound like you? The eight values are done: you reviewed them on 30 December 2026. | See "Statements written in your voice" below | Published as drafts. |
 

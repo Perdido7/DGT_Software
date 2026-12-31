@@ -96,7 +96,14 @@ tflint --recursive --config "$PWD/.tflint.hcl"
 trivy config --severity HIGH,CRITICAL .
 ```
 
-None of this needs an Azure account: the tests mock the providers. Whether Azure accepts the resources is known after a real `plan`; see [production.md](production.md).
+The scripts of the deployment have their own tests. The second one runs in Windows PowerShell and in PowerShell 7:
+
+```bash
+bash tests/integration/deploy-scripts.sh
+pwsh tests/integration/bootstrap.ps1
+```
+
+None of this needs an Azure account: the tests mock the providers and the Azure CLI. Whether Azure accepts the resources is known after a real `plan`; see [production.md](production.md).
 
 ## What differs from production
 

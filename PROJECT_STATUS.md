@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 30 December 2026.
+Last updated: 31 December 2026.
 
 **State:** complete and tested locally. Not deployed. Nothing in Azure or Entra ID has been created. The code is on [GitHub](https://github.com/Perdido7/DGT_Software).
 
@@ -19,9 +19,9 @@ To continue work, read [README.md](README.md) for the commands, then "Pending" b
 - [x] First-party analytics without cookies, with a protected dashboard, CSV export, monthly report and campaign links
 - [x] ASP.NET Core API: Entra ID sign-in, admin policy, rate limits, security headers, health checks
 - [x] Hardened container image and Docker Compose
-- [x] Terraform for Azure and Entra ID, GitHub Actions for CI, CodeQL and deployment
+- [x] Terraform for Azure and Entra ID, GitHub Actions for CI, CodeQL and automatic deployment, one script for the setup
 - [x] Unit, integration, browser and accessibility tests
-- [x] Architecture, threat model, privacy review, eight decision records, deployment, cost and maintenance documents
+- [x] Architecture, threat model, privacy review, nine decision records, deployment, cost and maintenance documents
 
 ## Current
 
@@ -32,7 +32,7 @@ Nothing is in progress. The next step belongs to the owner.
 These steps need the owner's decision or account:
 
 1. Answer questions 2, 4 and 5 in [MISSING_INFORMATION.md](MISSING_INFORMATION.md).
-2. Approve the deployment and follow [production.md](docs/deployment/production.md).
+2. Run the setup script and add two secrets in GitHub, steps 1 and 2 in [production.md](docs/deployment/production.md). After that every push to `main` is deployed, so decide question 4 first.
 3. After the first deployment, measure the cold start and compare the first bill with [cost-estimate.md](docs/deployment/cost-estimate.md).
 
 ## Decisions
@@ -67,7 +67,9 @@ Run on 30 December 2026 on a shared Linux machine without a GPU.
 | Trivy scan of the image | no HIGH or CRITICAL findings |
 | `npm audit`, NuGet audit | no known vulnerabilities |
 | Terraform format, validation, TFLint, Trivy (HIGH and CRITICAL), actionlint, shellcheck | clean |
-| Terraform tests with mocked providers | 13 passed |
+| Terraform tests with mocked providers | 16 passed |
+| Deployment scripts: plan decisions with real Terraform plans, release of the image with a stub of the Azure CLI | 14 checks passed |
+| Setup script: real Terraform and a real move of the state, with a stand-in for Azure | 35 checks passed |
 
 ### GitHub
 
@@ -103,8 +105,8 @@ First visit of `/pl` on a phone, compressed: 436.4 KB before, 439.7 KB after. HT
 
 - Azure: deployment, managed identity, scaling, custom domain, real cold start, real cost
 - Sign-in with a real Entra ID tenant. The OpenID Connect flow and the policy are covered by integration tests.
-- The Deploy workflow. `deploy.yml` has never run; it has only been checked with actionlint.
-- Terraform against real Azure. Even `plan` needs a login, so only the code itself was checked. The custom domain and the first move of the state are the least certain parts.
+- The Deploy workflow beyond its first step, which needs the connection to Azure.
+- Terraform and the setup script against real Azure. The custom domain, the move of the state into a storage account and the first release of an image are the least certain parts.
 - `docker compose up --build` exactly as written, because containers cannot reach each other on the test machine. The same images passed on a shared network.
 - DOCX files in Microsoft Word. They were checked in LibreOffice.
 - 3D on real graphics hardware, and any physical phone or Safari

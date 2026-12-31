@@ -24,7 +24,7 @@ flowchart LR
     owner -- "reads the dashboard" --> platform
     owner -- "signs in" --> entra
     platform -- "trusts ID tokens of" --> entra
-    owner -- "pushes code, approves a deployment" --> github
+    owner -- "pushes code" --> github
     github -- "deploys" --> platform
 ```
 
@@ -186,7 +186,7 @@ sequenceDiagram
 ```mermaid
 flowchart TB
     subgraph gh["GitHub"]
-        actions["Actions: CI, then manual deploy"]
+        actions["Actions: CI, then deploy"]
         ghcr["Container Registry<br/>public image, pulled by digest"]
     end
     subgraph rg["Azure resource group, Poland Central"]
@@ -214,7 +214,7 @@ flowchart TB
     app -- "console and system logs" --> logs
 ```
 
-The owner creates both groups, the Container Apps environment, the content of the deployment group and the sign-in application once, with his own rights. GitHub Actions creates everything else and has no rights outside the platform group, except to its own state ([ADR 0008](../adr/0008-terraform-instead-of-bicep.md)).
+The owner creates both groups, the Container Apps environment, the content of the deployment group and the sign-in application once, with one script and his own rights. GitHub Actions creates everything else after every push to `main`. Outside the platform group it may only write its own state and read the settings of the deployment group ([ADR 0008](../adr/0008-terraform-instead-of-bicep.md), [ADR 0009](../adr/0009-automatic-deployment.md)).
 
 There is one environment and one region. A regional outage takes the site down; the generated CVs and all sources remain in Git.
 
