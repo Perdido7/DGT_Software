@@ -105,7 +105,7 @@ First visit of `/pl` on a phone, compressed: 436.4 KB before, 439.7 KB after. HT
 
 - Azure: deployment, managed identity, scaling, custom domain, real cold start, real cost
 - Sign-in with a real Entra ID tenant. The OpenID Connect flow and the policy are covered by integration tests.
-- The Deploy workflow beyond its first step, which needs the connection to Azure.
+- The jobs of the Deploy workflow. It starts by itself after CI and skips outdated commits, but its first job waits for the approval that the environment `production` requires. The rest needs the connection to Azure.
 - Terraform and the setup script against real Azure. The custom domain, the move of the state into a storage account and the first release of an image are the least certain parts.
 - `docker compose up --build` exactly as written, because containers cannot reach each other on the test machine. The same images passed on a shared network.
 - DOCX files in Microsoft Word. They were checked in LibreOffice.

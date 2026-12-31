@@ -62,7 +62,7 @@ Under **Environment secrets** add the values that the script printed:
 
 Neither ID is a password. They are secrets so that GitHub hides them in the public logs. The pipeline looks up everything else in Azure: subscription, state storage, sign-in application and the address of the site.
 
-**Required reviewers** in the same place decide whether you are asked. While you are listed there, every deployment waits for your approval twice, before **Prepare** and before **Deploy**. Remove the rule for deployments without you.
+**Required reviewers** in the same place decide whether you are asked. While you are listed there, every deployment waits for your approval twice, before **Prepare** and before **Deploy**. A waiting run also holds back all later ones. Remove the rule for deployments without you, and approve or cancel a run that is already waiting under **Actions → Deploy**.
 
 Optional variables:
 
